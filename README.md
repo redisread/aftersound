@@ -6,7 +6,7 @@
 余响是一个极简的经典作品摘句收藏：每部电影 / 每本书只保留 **简介 + 人物 + 五句话 + 豆瓣**。  
 当前收录 12 部电影、129 本书；音乐（`music`）已在数据模型、导航筛选与动效中预留，暂不支持。
 
-- 线上地址（规划）：https://yuxiang.jiahongw.com
+- 线上地址（规划）：https://aftersound.jiahongw.com
 - 产品与工程规格：[docs/SPEC.md](./docs/SPEC.md)
 - UI 设计稿：[docs/design.html](./docs/design.html)
 
@@ -19,7 +19,7 @@
 ## 技术栈
 
 - Astro 7 + TypeScript + Zod 4，静态预渲染
-- Cloudflare Workers Static Assets，自定义域名 `yuxiang.jiahongw.com`
+- Cloudflare Workers Static Assets，自定义域名 `aftersound.jiahongw.com`
 - Vitest 单测 + Playwright E2E
 - GitHub Actions：PR 跑 `npm run verify`，`main` 合并后自动 `wrangler deploy`
 

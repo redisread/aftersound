@@ -3,7 +3,7 @@
 > 书、电影与音乐里的五句话。  
 > 散场之后，还在响的话。
 
-本文件是新仓库 `redisread/yuxiang` 的执行真源。完整 UI 设计稿见 [docs/design.html](./design.html)（Eta artifact《余响 · 产品设计（书 + 电影 · 预留音乐）》v2）；tldraw 设计板 id `6hj2vqdw`。
+本文件是新仓库 `redisread/aftersound` 的执行真源。完整 UI 设计稿见 [docs/design.html](./design.html)（Eta artifact《余响 · 产品设计（书 + 电影 · 预留音乐）》v2）；tldraw 设计板 id `6hj2vqdw`。
 
 ## 1. 产品定位
 
@@ -112,7 +112,7 @@ src/
   styles/       # tokens.css、global.css
 public/         # covers/、fonts/、favicon、manifest、sw.js
 tests/e2e/      # home.spec.ts、guide.spec.ts、work.spec.ts
-wrangler.jsonc  # name: yuxiang；custom domain: yuxiang.jiahongw.com；assets ./dist
+wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；assets ./dist
 ```
 
 ## 7. CI / 自动部署
@@ -120,8 +120,8 @@ wrangler.jsonc  # name: yuxiang；custom domain: yuxiang.jiahongw.com；assets .
 - GitHub Actions，Node 24，`npm ci`。
 - PR 到 `main`：`npm run verify`（lint、typecheck、test、build、E2E）+ Wrangler dry-run。
 - push 到 `main`：先 verify，通过后 `npx wrangler deploy --strict`；使用 repo secrets `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`（已在新仓库配置好）。
-- Worker 名 `yuxiang`，自定义域名 `yuxiang.jiahongw.com`（`jiahongw.com` zone 已确认可用；若后续改用其他域名，只需改 `wrangler.jsonc` 的 routes 与 `Layout.astro` / manifest 里的站点 URL）。
-- 部署后 smoke：`curl -fsS https://yuxiang.jiahongw.com/` 返回 200 且包含「余响」。
+- Worker 名 `aftersound`，自定义域名 `aftersound.jiahongw.com`（`jiahongw.com` zone 已确认可用；若后续改用其他域名，只需改 `wrangler.jsonc` 的 routes 与 `Layout.astro` / manifest 里的站点 URL）。
+- 部署后 smoke：`curl -fsS https://aftersound.jiahongw.com/` 返回 200 且包含「余响」。
 - 不保留旧项目的 `daily-movie.jiahongw.com` / `daily-book.jiahongw.com` 路由；旧站待新站验收后再由用户决定下线/重定向时间。
 
 ## 8. 数据待补（内容侧，可与开发并行）
