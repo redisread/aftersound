@@ -4,7 +4,7 @@ test('home shows the random work experience', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/余响/);
   await expect(page.getByRole('navigation', { name: '主导航' })).toContainText('导航');
-  await expect(page.getByRole('button', { name: /换一部/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /换一部|换一本/ })).toBeVisible();
   await expect(page.locator('.home__quote')).toBeVisible();
 });
 
