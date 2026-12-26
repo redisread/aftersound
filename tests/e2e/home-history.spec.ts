@@ -14,6 +14,7 @@ test('home previous and next controls follow random history', async ({ page }) =
   const secondTitle = await title.textContent();
   expect(secondTitle).not.toBe(firstTitle);
   await expect(previous).toBeEnabled();
+  await expect(next).toBeDisabled();
   await expect(status).toHaveText(`已换到《${secondTitle}》`);
 
   await previous.click();
@@ -22,6 +23,7 @@ test('home previous and next controls follow random history', async ({ page }) =
   await expect(page.locator('[data-random-root]')).toHaveAttribute('data-random-stage', 'resolved', { timeout: 4_000 });
   await expect(title).toHaveText(firstTitle ?? '');
   await expect(status).toHaveText(`已换到《${firstTitle}》`);
+  await expect(previous).toBeDisabled();
   await expect(next).toBeEnabled();
 
   await next.click();
@@ -29,4 +31,6 @@ test('home previous and next controls follow random history', async ({ page }) =
   await expect(next).toBeDisabled({ timeout: 500 });
   await expect(page.locator('[data-random-root]')).toHaveAttribute('data-random-stage', 'resolved', { timeout: 4_000 });
   await expect(title).toHaveText(secondTitle ?? '');
+  await expect(previous).toBeEnabled();
+  await expect(next).toBeDisabled();
 });
