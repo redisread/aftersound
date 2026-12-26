@@ -48,7 +48,7 @@ type Work = {
   synopsis: string; // 简介 ≤ 160 字
   cover: { url?: string; bg?: string; title?: string; author?: string };
   people: { role: string; name: string; avatar?: string }[]; // 主演+角色 / 作者·译者
-  quotes: { text: string; speaker?: string; source?: string; timestamp?: string }[]; // 3–10 条，目标 5 条
+  quotes: { text: string; speaker?: string; source?: string; timestamp?: string }[]; // 1–10 条（现状 2–5 条），目标 5 条
   doubanUrl?: string;
   publishedDate?: string;
   // 媒介专属元数据
