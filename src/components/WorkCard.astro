@@ -1,0 +1,30 @@
+---
+import WorkCover from './WorkCover.astro';
+import type { Work } from '../schemas/work';
+interface Props { work: Work; index?: number; }
+const { work, index = 0 } = Astro.props;
+const kindLabel = work.kind === 'film' ? '影' : work.kind === 'book' ? '书' : '音乐';
+---
+<a class="work-card" href={`/work/${work.id}/`} data-work-card data-kind={work.kind} data-search-text={[
+  work.title, work.titleOriginal, work.creator.name, ...work.genres, ...work.quotes.map((quote) => quote.text),
+].filter(Boolean).join(' ')} style={`--delay: ${Math.min(index * 30, 240)}ms`}>
+  <WorkCover work={work} />
+  <div class="work-card__body">
+    <div class="work-card__top"><span class:list={['pill', `pill--${work.kind}`]}>{kindLabel}</span><span class="meta">{work.year}</span></div>
+    <h2>{work.title}</h2>
+    <p>{work.creator.role} · {work.creator.name}</p>
+    <blockquote>“{work.quotes[0]?.text}”</blockquote>
+  </div>
+</a>
+
+<style>
+  .work-card { display: block; border-bottom: 1px solid var(--line); padding-bottom: 1rem; opacity: 0; animation: card-in .45s ease var(--delay) forwards; }
+  .work-card:hover { color: var(--ink); }
+  .work-card .work-cover { margin-bottom: 1rem; }
+  .work-card__top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .work-card h2 { margin: .6rem 0 .1rem; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+  .work-card p { margin: 0; color: var(--muted); font-size: .74rem; }
+  .work-card blockquote { margin: .75rem 0 0; overflow: hidden; color: var(--muted); font-family: var(--serif); font-size: .85rem; line-height: 1.55; text-overflow: ellipsis; white-space: nowrap; }
+  @keyframes card-in { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .work-card { opacity: 1; animation: none; } }
+</style>
