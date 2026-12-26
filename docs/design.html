@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>余响 · 产品设计（书 + 电影 · 预留音乐）</title>
+<style>
+:root{
+  --paper:#F3EDE0; --ink:#1A1712; --vermilion:#C4442A; --tungsten:#F0DEBC;
+  --blackout:#14120F; --muted:#7A7166; --line:#D8CCB8; --white:#FBF8F1;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --latin:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#EFE9DC;color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(243,237,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topbar .b{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.topbar .b small{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted);margin-left:8px}
+.topbar nav{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.topbar nav a{text-decoration:none;white-space:nowrap}
+.topbar nav a:hover{color:var(--vermilion)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--vermilion);margin:0 0 12px}
+.eyebrow.grey{color:var(--muted)}
+h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.25;margin:0 0 12px;letter-spacing:.01em}
+.lead{font-size:15px;color:var(--muted);max-width:720px;margin:0 0 32px}
+h3{font-family:var(--serif);font-size:20px;margin:0 0 10px}
+p{margin:0 0 12px}
+.serif{font-family:var(--serif)}
+.mono{font-family:var(--mono)}
+.hl{color:var(--vermilion)}
+
+/* hero */
+.hero{background:var(--blackout);color:var(--paper);border-radius:4px;padding:56px 56px 48px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;position:relative;overflow:hidden}
+.hero .eyebrow{color:#9c9488}
+.hero .name{font-family:var(--serif);font-size:108px;line-height:1;font-weight:600;letter-spacing:.02em;position:relative;display:inline-block}
+.hero .name i{font-style:normal;color:var(--vermilion);font-family:var(--latin);font-size:96px;position:absolute;top:-8px;right:-52px}
+.hero .en{font-family:var(--mono);font-size:12px;letter-spacing:.34em;color:#9c9488;margin-top:18px}
+.hero .tag{font-family:var(--serif);font-size:26px;margin-top:22px;color:var(--paper)}
+.hero .desc{font-family:var(--serif);font-size:15.5px;line-height:1.9;color:#b8af9f;margin-top:16px;max-width:440px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;border:1px solid #3a352d;color:#c9c0b0;padding:6px 12px;border-radius:999px}
+.hero .chip.red{border-color:var(--vermilion);color:#f0b6a8}
+.hero-side{display:flex;flex-direction:column;gap:22px}
+.brandcard{background:var(--paper);color:var(--ink);border-radius:3px;padding:24px 26px}
+.brandcard .n{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.1}
+.brandcard .e{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--muted);margin-top:6px}
+.brandcard hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.brandcard .t{font-family:var(--serif);font-size:14.5px}
+.brandcard .e2{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:8px}
+.mark{display:flex;gap:14px;align-items:center}
+.mark .q{width:56px;height:56px;border-radius:50%;background:var(--paper);color:var(--ink);font-family:var(--latin);font-size:38px;display:flex;align-items:center;justify-content:center;flex:none;padding-top:14px}
+.mark .tx{font-size:13px;color:#c9c0b0;line-height:1.6}
+.changes{font-size:12.5px;line-height:1.9;color:#b8af9f}
+.changes .h{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#9c9488;margin-bottom:6px}
+.changes b{font-family:var(--serif);font-weight:500;color:var(--paper)}
+.changes .del{color:#9c9488}
+
+/* generic cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:28px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.num{font-family:var(--mono);font-size:11px;color:var(--vermilion);letter-spacing:.1em}
+.rule{height:1px;background:var(--line);border:0;margin:20px 0}
+.note{font-size:12.5px;color:var(--muted);line-height:1.8}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);white-space:nowrap}
+
+/* naming table */
+.ntable{display:grid;grid-template-columns:110px 90px minmax(0,1fr);font-size:14px}
+.ntable > div{padding:14px 12px;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.ntable .hd{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+.ntable .nm{font-family:var(--serif);font-size:20px;font-weight:600}
+.ntable .rec{color:var(--vermilion)}
+.ntable .row-sel{background:rgba(196,68,42,.05)}
+
+/* model schema */
+.code{background:var(--blackout);color:#e9e2d2;font-family:var(--mono);font-size:12.5px;line-height:1.75;padding:22px 24px;border-radius:3px;overflow-x:auto;white-space:pre;margin:0}
+.code .c{color:#8f8779}
+.code .k{color:#e8a191}
+.mtbl{display:grid;gap:0;margin-top:8px}
+.mrow{display:grid;grid-template-columns:130px repeat(3,minmax(0,1fr));gap:0 14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.mrow .f{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+.mrow .m{color:var(--muted)}
+.mhead .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--vermilion)}
+@media(max-width:720px){
+  .mrow{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .mrow .f{color:var(--vermilion);font-size:10.5px;margin-bottom:2px}
+  .mrow .m::before{content:attr(data-l) "：";font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em}
+}
+
+/* desktop mockups */
+.desktop-wrap{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:var(--paper);margin-top:20px}
+.desk{width:1200px;background:var(--paper);color:var(--ink);font-family:var(--sans);padding:0 48px;transform-origin:top left;position:relative}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.dh .brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.05em;line-height:1}
+.dh .brand small{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--muted);margin-left:10px;vertical-align:middle}
+.dh .nav{display:flex;gap:40px;font-family:var(--serif);font-size:15px;color:var(--muted)}
+.dh .nav .on{color:var(--ink);position:relative}
+.dh .nav .on::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:var(--vermilion)}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.cap2{font-size:12px;color:var(--muted);margin-top:4px}
+
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:60px;padding:42px 0 20px}
+.home-main .eyebrow{margin-bottom:14px}
+.home-main h1{font-family:var(--serif);font-weight:600;font-size:68px;line-height:1.08;margin:0;letter-spacing:.01em}
+.home-main .orig{font-family:var(--latin);font-style:italic;font-size:21px;color:var(--muted);margin-top:12px}
+.home-main .meta{font-size:13.5px;color:var(--muted);margin-top:12px;letter-spacing:.02em}
+.dash{width:52px;height:2px;background:var(--vermilion);margin:26px 0 22px}
+.home-main blockquote{font-family:var(--serif);font-size:34px;line-height:1.48;margin:0;font-weight:500}
+.home-main .attrib{font-family:var(--serif);font-size:15px;color:var(--muted);margin-top:14px}
+.home-main .lines{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);margin-top:38px}
+.btns{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border-radius:999px;font-size:14px;white-space:nowrap;border:1px solid var(--ink);cursor:default}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--vermilion);border-color:var(--vermilion);color:#fff}
+.hint{font-size:12px;color:var(--muted);margin-top:14px}
+.home-side{display:flex;flex-direction:column;justify-content:flex-start}
+
+/* poster */
+.poster{width:300px;height:450px;background:var(--blackout);color:var(--paper);position:relative;margin-left:24px;padding:26px 30px 22px 44px;display:flex;flex-direction:column;overflow:hidden}
+.poster.film::before,.poster.film::after{content:"";position:absolute;top:14px;bottom:14px;width:10px;background:repeating-linear-gradient(to bottom,#F3EDE0 0 12px,transparent 12px 30px)}
+.poster.film::before{left:10px}
+.poster.film::after{right:10px}
+.poster .sun{position:absolute;top:44px;right:36px;width:62px;height:62px;border-radius:50%;background:var(--vermilion)}
+.poster .bar{width:36px;height:3px;background:var(--vermilion);margin-bottom:14px}
+.poster .pt{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.2;position:relative}
+.poster .po{font-family:var(--latin);font-style:italic;font-size:15px;color:#b8af9f;margin-top:14px;line-height:1.35}
+.poster .pm{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#9c9488;margin-top:12px}
+.poster .ps{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#7f776a;margin-top:auto}
+.poster.book{margin-left:0;padding:24px 26px 22px 36px}
+.poster.book .spine{position:absolute;left:16px;top:16px;bottom:16px;width:1px;background:#3a352d}
+.poster.book .frame{position:absolute;inset:16px 16px 16px 32px;border:1px solid #3a352d;pointer-events:none}
+.poster.book .pt{font-size:54px;margin-top:36px}
+.poster.book .pa{font-family:var(--serif);font-size:18px;color:var(--paper);margin-top:16px}
+.poster.book .sun{top:auto;bottom:120px;right:52px;width:46px;height:46px}
+.home-foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding:20px 0 28px;margin-top:18px}
+.home-foot .fl{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.1em;margin-bottom:4px}
+.home-foot .fv{font-family:var(--serif);font-size:19px}
+.home-foot .fc{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
+.home-foot .r{text-align:right}
+
+/* index desk */
+.ix-top{display:flex;justify-content:space-between;align-items:flex-end;padding:34px 0 22px}
+.ix-top h1{font-family:var(--serif);font-size:58px;line-height:1.05;margin:0;font-weight:600}
+.ix-top .sub{font-size:14px;color:var(--muted);margin-top:12px}
+.ix-stat{text-align:right}
+.ix-stat .n{font-family:var(--serif);font-size:52px;line-height:1;font-weight:600}
+.ix-stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);margin-top:6px}
+.ix-bar{display:flex;align-items:center;gap:22px;padding-bottom:18px}
+.ix-search{flex:none;width:330px;height:40px;border:1px solid var(--line);background:var(--white);display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--muted)}
+.ix-filters{display:flex;gap:26px;font-family:var(--serif);font-size:15px;color:var(--muted);align-items:center}
+.ix-filters .on{color:var(--ink);position:relative;padding-bottom:10px;border-bottom:2px solid var(--vermilion)}
+.ix-filters .soon{color:#a79e90}
+.ix-count{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em}
+.ix-body{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:36px;align-items:start}
+.ix-head{display:grid;grid-template-columns:32px 32px minmax(0,1fr) 230px;gap:0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--vermilion);padding:8px 0 10px;border-bottom:1px solid var(--line)}
+.ix-row{display:grid;grid-template-columns:32px 32px minmax(0,1fr) 230px;gap:0 10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);position:relative}
+.ix-row.sel{background:linear-gradient(to right,rgba(216,204,184,.32),rgba(216,204,184,.18));box-shadow:inset 3px 0 0 var(--vermilion);padding-left:10px;margin-left:-10px}
+.ix-row .n{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:21px;font-family:var(--serif);font-size:11.5px;border:1px solid var(--ink);line-height:1}
+.badge.dark{background:var(--ink);color:var(--paper)}
+.ix-row .t{font-family:var(--serif);font-size:20px;line-height:1.3}
+.ix-row .o{font-family:var(--latin);font-style:italic;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ix-row .m{font-size:12.5px;line-height:1.55}
+.ix-row .m span{display:block;color:var(--muted);font-size:11.5px}
+.ix-pg{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted);padding:16px 0 28px}
+.ix-pg b{font-family:var(--sans);font-weight:400;color:var(--ink);font-size:12.5px}
+.ix-prev{border:1.5px solid var(--ink);background:var(--paper);padding:20px 22px 24px}
+.ix-prev .sl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--vermilion);margin-bottom:16px}
+.ix-prev .top{display:flex;gap:18px}
+.ix-cover{width:124px;height:186px;background:var(--blackout);color:var(--paper);flex:none;padding:14px 12px 10px 16px;position:relative;overflow:hidden}
+.ix-cover .in{position:absolute;inset:8px 8px 8px 12px;border:1px solid #3a352d}
+.ix-cover .ct{font-family:var(--serif);font-size:22px;font-weight:600;position:relative;margin-top:14px}
+.ix-cover .cbar{width:16px;height:2px;background:var(--vermilion);margin:8px 0}
+.ix-cover .ca{font-family:var(--serif);font-size:9.5px;position:relative}
+.ix-cover .co{font-family:var(--mono);font-size:6px;letter-spacing:.08em;color:#9c9488;position:relative;margin-top:6px}
+.ix-cover .cs{position:absolute;right:16px;bottom:34px;width:20px;height:20px;border-radius:50%;background:var(--vermilion)}
+.ix-prev .pm{flex:1;min-width:0;font-size:12px}
+.ix-prev .pm .y{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
+.ix-prev .pm .g{font-family:var(--serif);font-size:18px;margin:3px 0 8px}
+.ix-prev .pm dl{margin:0;display:grid;grid-template-columns:42px 1fr;gap:5px 8px;font-size:11.5px}
+.ix-prev .pm dt{color:var(--muted);font-size:10.5px}
+.ix-prev .pm dd{margin:0}
+.ix-prev .pm .rate{font-family:var(--serif);font-size:20px;color:var(--vermilion);line-height:1.1}
+.ix-prev .pt{font-family:var(--serif);font-size:28px;margin-top:20px;font-weight:600}
+.ix-prev .po{font-family:var(--latin);font-style:italic;font-size:13px;color:var(--muted)}
+.ix-prev .pmeta{font-size:12px;color:var(--muted);margin-top:5px}
+.ix-prev .pq{margin-top:16px;font-family:var(--serif);font-size:18px;line-height:1.55}
+.ix-prev .pq i{font-family:var(--latin);font-style:normal;color:var(--vermilion);font-size:26px;line-height:0;vertical-align:-4px;margin-right:4px}
+.ix-prev .pqs{font-family:var(--serif);font-size:11.5px;color:var(--muted);margin-top:8px}
+.ix-prev .pbtns{display:flex;gap:8px;margin-top:18px}
+.ix-prev .btn{height:40px;padding:0 18px;font-size:12.5px}
+.ix-prev .hint{font-size:11px;line-height:1.7;margin-top:14px}
+
+/* detail desk */
+.dt-back{display:flex;justify-content:space-between;padding:22px 0 18px;font-size:12.5px;color:var(--muted)}
+.dt-back .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+.dt-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start;padding-bottom:12px}
+.dt-cover{width:300px;height:450px}
+.dt-cover.poster{margin-left:0}
+.dt-main .eyebrow{margin-bottom:12px}
+.dt-main h1{font-family:var(--serif);font-size:72px;line-height:1.05;font-weight:600;margin:0}
+.dt-main .orig{font-family:var(--latin);font-style:italic;font-size:22px;color:var(--muted);margin-top:10px}
+.dt-metas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.dt-metas .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.dt-metas .v{font-family:var(--serif);font-size:17px;margin-top:4px}
+.dt-main hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.sec-l{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--vermilion);margin-bottom:10px}
+.dt-story{font-family:var(--serif);font-size:17.5px;line-height:1.9}
+.dt-auth{display:flex;gap:40px;align-items:baseline}
+.dt-auth .n{font-family:var(--serif);font-size:23px;font-weight:600}
+.dt-auth .r{font-size:12.5px;color:var(--muted)}
+.dt-next{font-family:var(--serif);font-size:13px;color:var(--muted);padding:14px 0 28px}
+
+/* quotes desk */
+.qdesk{background:var(--blackout);color:var(--paper);padding:40px 48px 36px}
+.qdesk .qt{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#9c9488}
+.qdesk h2{font-family:var(--serif);font-size:44px;color:var(--paper);margin:26px 0 10px}
+.qdesk .qsub{font-family:var(--serif);font-size:15px;color:#9c9488}
+.qdesk .qbar{width:40px;height:3px;background:var(--vermilion);margin:20px 0 8px}
+.qrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding:20px 0 18px;border-bottom:1px solid #2a261f}
+.qrow .qn{font-family:var(--mono);font-size:11px;color:#e07a63;padding-top:12px}
+.qrow .qq{font-family:var(--serif);font-size:30px;line-height:1.4;font-weight:500}
+.qrow .qa{font-family:var(--serif);font-size:13.5px;color:#9c9488;margin-top:8px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;gap:16px;flex-wrap:wrap}
+.qdesk .btn.outline{background:transparent;color:var(--paper);border-color:#6a6257}
+.qdesk .qrate{font-family:var(--serif);font-size:13px;color:#9c9488}
+.qdesk .qnote{font-size:12.5px;color:#9c9488;margin-top:18px}
+.qfoot2{display:flex;justify-content:space-between;font-family:var(--serif);font-size:13.5px;margin-top:22px;color:#9c9488}
+.qfoot2 .nx{color:var(--paper)}
+
+/* motion */
+.timeline{display:flex;margin-top:8px;height:10px;border-radius:2px;overflow:hidden;gap:2px}
+.timeline div{height:100%}
+.tl-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:8px}
+.sb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:16px}
+.sbf{background:var(--blackout);border:1px solid #3a352d;height:150px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.sbl{font-family:var(--mono);font-size:10px;color:var(--vermilion);letter-spacing:.08em;margin-bottom:6px}
+.sbc{font-size:12px;color:var(--muted);line-height:1.65;margin-top:10px}
+.sb h4{font-family:var(--serif);font-size:18px;margin:30px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sb h4 span{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:400;letter-spacing:.08em}
+.gate{width:44px;height:68px;border:1px solid #6a6257;position:relative}
+.gate::after{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:2px;background:var(--vermilion)}
+.strip{display:flex;gap:8px;align-items:center}
+.strip i{display:block;width:34px;height:78px;background:#4a4438}
+.strip i:nth-child(2){background:var(--paper);height:88px}
+.snap{width:52px;height:84px;background:var(--paper);position:relative}
+.snap::after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:var(--vermilion)}
+.reveal{width:60px;height:86px;border:1px solid var(--paper);padding:8px}
+.reveal b{display:block;font-family:var(--mono);font-size:9px;color:#e07a63;font-weight:400}
+.reveal i{display:block;height:3px;background:var(--paper);margin-top:12px}
+.reveal i+i{width:60%;background:#8f8779;margin-top:6px}
+.cards{position:relative;width:90px;height:86px}
+.cards i{position:absolute;display:block;width:56px;height:74px;background:var(--paper)}
+.cards i:nth-child(1){left:0;top:12px}
+.cards i:nth-child(2){left:14px;top:6px}
+.cards i:nth-child(3){left:28px;top:0}
+.cards i:nth-child(3)::after{content:"";position:absolute;left:0;top:0;width:18px;height:6px;background:var(--vermilion)}
+.riffle{display:flex;gap:6px;align-items:center}
+.riffle i{display:block;width:36px;height:74px;background:var(--paper)}
+.riffle i:nth-child(even){margin-top:10px;background:#d9cfba}
+.slot{width:60px;height:84px;border:1px dashed #6a6257;position:relative}
+.slot i{position:absolute;inset:3px;background:var(--paper)}
+.slot i::before{content:"";position:absolute;left:0;top:0;width:16px;height:6px;background:var(--vermilion)}
+.music-note{border:1px solid #3a352d;border-radius:3px;padding:14px 18px;font-size:13px;color:#b8af9f;margin-top:18px;background:var(--blackout)}
+.music-note b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--vermilion);margin-right:8px;font-weight:400}
+
+/* mobile mockups */
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,300px));gap:26px;justify-content:center;margin-top:8px}
+.phone{background:var(--paper);border:1.5px solid var(--ink);border-radius:24px;padding:18px 16px 16px;font-size:12px;position:relative;min-width:0}
+.phone.dark{background:var(--blackout);color:var(--paper);border-color:#3a352d}
+.ph{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.phone.dark .ph{border-color:#2a261f}
+.ph .b{font-family:var(--serif);font-size:20px;font-weight:600}
+.ph .n{font-family:var(--serif);font-size:12px;display:flex;gap:14px;color:var(--muted)}
+.ph .n .on{color:var(--ink);position:relative}
+.ph .n .on::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--vermilion)}
+.phone.dark .ph .n .on{color:var(--paper)}
+.phone .plabel{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--vermilion);margin-bottom:8px}
+.phone h4{font-family:var(--serif);font-size:36px;margin:0;line-height:1.1;font-weight:600}
+.phone .porig{font-family:var(--latin);font-style:italic;color:var(--muted);font-size:12px;margin-top:4px}
+.phone .pmeta{color:var(--muted);font-size:11px;margin-top:8px;line-height:1.6}
+.mini-cover{width:116px;height:174px;background:var(--blackout);color:var(--paper);position:relative;padding:14px 10px 10px 16px;flex:none;overflow:hidden}
+.mini-cover .f{position:absolute;inset:8px 8px 8px 12px;border:1px solid #3a352d}
+.mini-cover .t{font-family:var(--serif);font-size:20px;font-weight:600;position:relative}
+.mini-cover .bar{width:14px;height:2px;background:var(--vermilion);margin:6px 0}
+.mini-cover .a{font-family:var(--serif);font-size:8.5px;position:relative}
+.mini-cover .s{position:absolute;right:14px;bottom:28px;width:18px;height:18px;border-radius:50%;background:var(--vermilion)}
+.ph-hero{display:flex;gap:14px;margin-top:14px}
+.ph-hero .q{font-family:var(--serif);font-size:17px;line-height:1.55;flex:1;min-width:0}
+.ph-hero .qs{font-family:var(--serif);font-size:10px;color:var(--muted);margin-top:8px}
+.ph-hero .ql{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--muted);margin-top:14px}
+.phone .btn{height:38px;padding:0 16px;font-size:11.5px}
+.phone .btns{gap:8px;margin-top:18px}
+.phone .hint{font-size:10.5px;margin-top:10px}
+.ph-list{margin-top:14px}
+.ph-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.ph-row.sel{background:rgba(216,204,184,.32);box-shadow:inset 2px 0 0 var(--vermilion);padding-left:6px;margin-left:-6px}
+.ph-row .t{font-family:var(--serif);font-size:15px;line-height:1.3}
+.ph-row .o{font-family:var(--latin);font-style:italic;font-size:10px;color:var(--muted)}
+.ph-row .m{font-size:9.5px;color:var(--muted);margin-top:1px}
+.ph-search{border:1px solid var(--line);background:var(--white);height:34px;display:flex;align-items:center;padding:0 10px;font-size:11px;color:var(--muted);margin:12px 0 10px}
+.ph-filters{display:flex;gap:14px;font-family:var(--serif);font-size:11px;color:var(--muted);margin-bottom:6px}
+.ph-filters .on{color:var(--ink);border-bottom:2px solid var(--vermilion);padding-bottom:5px}
+.ph-pg{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted);padding-top:10px}
+.ph-quote{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;padding:11px 0;border-bottom:1px solid #2a261f}
+.ph-quote .n{font-family:var(--mono);font-size:9px;color:#e07a63;padding-top:4px}
+.ph-quote .q{font-family:var(--serif);font-size:15.5px;line-height:1.45}
+.ph-quote .a{font-family:var(--serif);font-size:10px;color:#9c9488;margin-top:4px}
+.phone .ph-caption{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:12px}
+
+/* tokens */
+.swatches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.sw{border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--paper)}
+.sw .c{height:64px}
+.sw .i{padding:8px 10px}
+.sw .n{font-family:var(--serif);font-size:13px}
+.sw .h{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+.type-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:13px}
+.type-row .k{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.comp{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px}
+
+/* roadmap */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:24px}
+.step .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--vermilion)}
+.step h3{margin-top:8px}
+.step ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.8}
+.decisions{display:grid;gap:0;margin-top:8px}
+.dec{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dec .q{font-family:var(--serif);font-size:16px;font-weight:600}
+.dec .o{color:var(--muted);font-size:13px;line-height:1.75}
+.dec .o b{color:var(--vermilion);font-weight:500}
+footer{padding:40px 0 56px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding:40px 28px}
+  .hero .name{font-size:86px}
+  .hero .name i{font-size:72px;right:-42px}
+  .grid3,.steps{grid-template-columns:1fr}
+  .swatches{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .wrap{padding:0 16px}
+  section{padding:48px 0}
+  h2{font-size:28px}
+  .grid2{grid-template-columns:1fr}
+  .ntable{grid-template-columns:80px 70px minmax(0,1fr);font-size:13px}
+  .ntable .nm{font-size:17px}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dec{grid-template-columns:1fr;gap:4px}
+  .sb{grid-template-columns:1fr 1fr}
+  .type-row{grid-template-columns:1fr;gap:2px}
+  .topbar nav{display:none}
+  .hero .name{font-size:72px}
+  .hero .name i{font-size:60px;right:-34px;top:-2px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="in">
+    <div class="b">余响<small>YUXIANG · AFTERSOUND</small></div>
+    <nav>
+      <a href="#naming">命名</a>
+      <a href="#model">统一模型</a>
+      <a href="#home">首页</a>
+      <a href="#index">导航</a>
+      <a href="#detail">详情</a>
+      <a href="#quotes">五句话</a>
+      <a href="#motion">动效</a>
+      <a href="#mobile">移动端</a>
+      <a href="#tokens">视觉</a>
+      <a href="#plan">落地</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section style="padding-top:36px">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">MERGED PRODUCT · 书 + 电影 · 预留音乐 · 2026.12</div>
+        <div class="name">余响<i>“</i></div>
+        <div class="en">Y U X I A N G &nbsp;—&nbsp; A F T E R S O U N D</div>
+        <div class="tag">散场之后，还在响的话。</div>
+        <div class="desc">书页合上，银幕暗下，音乐停止——总有一两句话还在响。<br>余响收集书、电影（以及将来的音乐）里，值得多想一会儿的五句话。</div>
+        <div class="chips">
+          <span class="chip red">合并 daily-movie × daily-book</span>
+          <span class="chip">141 部作品</span>
+          <span class="chip">电影 12 · 书 129</span>
+          <span class="chip">音乐 · 预留</span>
+          <span class="chip">无 API</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="brandcard">
+          <div class="n">余响</div>
+          <div class="e">YUXIANG</div>
+          <hr>
+          <div class="t">散场之后，还在响的话。</div>
+          <div class="e2">AFTERSOUND</div>
+        </div>
+        <div class="mark">
+          <div class="q">“</div>
+          <div class="tx">标识：一个引号，一句话。<br>引号 = 留不住的句子；余响 = 读完还在响。</div>
+        </div>
+        <div class="changes">
+          <div class="h">合并与更名 / CHANGES</div>
+          <b>每日电影 + 每日一书 → 余响</b><br>
+          <b>片库 / 书籍库 → 导航</b><br>
+          <b>选片 / 今日 → 随机</b><br>
+          <b>片语（v1）→ 余响</b><br>
+          <span class="del">删除：API · 为什么看这部 · 原始策展笔记 · 编辑的话 · 正文渲染</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAMING -->
+  <section id="naming">
+    <div class="eyebrow">01 / 命名</div>
+    <h2>为什么不叫「每日一书一影」</h2>
+    <p class="lead">「每日」描述的是更新节奏，不是用户拿它做什么。合并之后产品要能装下书、电影，和未来的音乐——名字必须对媒介保持沉默。</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>三种媒介，都会结束</h3>
+        <p class="note">散场、合上书、停下音乐之后，留下来的才值得留。</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>不挑媒介</h3>
+        <p class="note">今天装电影与书，明天装音乐，不用改名，不用改 Logo。</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>五句话，不是五段推荐</h3>
+        <p class="note">只有简介、人物、五句话与豆瓣。不写「为什么看」，不加编者按。</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px;padding:8px 18px">
+      <div class="ntable">
+        <div class="hd">候选</div><div class="hd">判断</div><div class="hd">理由</div>
+        <div class="row-sel"><div class="nm rec">余响</div></div><div class="row-sel">推荐</div><div class="row-sel">英文 AFTERSOUND 自然；对书、电影、音乐都成立；口语里也说得出口：「这句话有余响。」</div>
+        <div><div class="nm">拾句</div></div><div>备选</div><div>只覆盖「句子」，与将来的音乐（歌词）也能兼容，但对电影的整体气质偏窄。</div>
+        <div><div class="nm">句读</div></div><div>备选</div><div>文气最足，但辨识度依赖读音（jù dòu / jù dú），搜索与口口相传吃亏。</div>
+        <div><div class="nm">留白之后</div></div><div>旧案</div><div>与 v1 的 Moment 重叠；偏视觉留白，不像内容产品的名字。</div>
+        <div><div class="nm">片语</div></div><div>旧案</div><div>偏电影（「片」），合并书之后会产生误读，不再合适。</div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">一句话定位：<strong class="serif" style="font-size:16px;color:var(--ink)">书、电影与音乐里的五句话。</strong> &nbsp; 域名可沿用 daily-movie.jiahongw.com 或后续统一迁移，产品名与域名解耦。</p>
+  </section>
+
+  <!-- MODEL -->
+  <section id="model">
+    <div class="eyebrow">02 / 统一模型</div>
+    <h2>一部作品 = 简介 + 人物 + 五句话 + 豆瓣</h2>
+    <p class="lead">先把电影与书合并进同一个 <span class="mono">Work</span> 模型；音乐只是再加一个 <span class="mono">kind</span>，不改结构。</p>
+    <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start">
+      <div>
+        <pre class="code"><span class="c">// src/schemas/work.ts（Zod 4，discriminatedUnion on kind）</span>
+Work {
+  id, kind: <span class="k">'film' | 'book' | 'music'?</span>,
+  title, titleOriginal?,
+  creator: { role, name },        <span class="c">// 导演 / 作者 / 音乐人</span>
+  year, genres[], rating,          <span class="c">// 豆瓣 10 分制</span>
+  synopsis,                        <span class="c">// 简介 ≤ 160 字</span>
+  cover: image | { title, author },
+  people[]: { role, name },        <span class="c">// 主演·角色 / 作者·译者 / 词曲</span>
+  quotes[5]: { text, speaker?, source? },
+  douban?: url                     <span class="c">// 缺省 → 按 kind 搜索豆瓣</span>
+}</pre>
+        <div class="card" style="margin-top:16px">
+          <h3 style="font-size:16px">四条硬规则</h3>
+          <p class="note" style="margin:0">
+            ① 一个内容目录 <span class="mono">src/data/works/{film,book,music}/&lt;id&gt;.md</span>，靠 <span class="mono">kind</span> 区分。<br>
+            ② 五句话是硬约束：每部 5 条；书已有 121 / 129 达标，电影需补齐。<br>
+            ③ 署名规则：电影 = 角色 · 时间码；书 = 作者或书中人物 · 章节页码；音乐 = 歌手 · 时间码。<br>
+            ④ 删除书籍的 <span class="mono">editorNote</span> 与 <span class="mono">body</span> 渲染，和电影侧删除「为什么看这部」「策展笔记」是同一原则。
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mtbl">
+          <div class="mrow mhead"><div class="f">字段</div><div class="m" style="color:var(--vermilion)">电影 FILM</div><div class="m" style="color:var(--vermilion)">书 BOOK</div><div class="m" style="color:var(--vermilion)">音乐 MUSIC（预留）</div></div>
+          <div class="mrow"><div class="f">kind</div><div class="m" data-l="电影">film</div><div class="m" data-l="书">book</div><div class="m" data-l="音乐">music</div></div>
+          <div class="mrow"><div class="f">主创 creator</div><div class="m" data-l="电影">导演</div><div class="m" data-l="书">作者</div><div class="m" data-l="音乐">音乐人</div></div>
+          <div class="mrow"><div class="f">人物 people</div><div class="m" data-l="电影">主演 3–5 + 角色</div><div class="m" data-l="书">作者 · 译者（可选）</div><div class="m" data-l="音乐">词曲 · 演奏（预留）</div></div>
+          <div class="mrow"><div class="f">元数据</div><div class="m" data-l="电影">年份 · 时长 · 类型</div><div class="m" data-l="书">出版年 · 页数 · 类别</div><div class="m" data-l="音乐">年份 · 时长 · 风格</div></div>
+          <div class="mrow"><div class="f">句子署名</div><div class="m" data-l="电影">角色 · 时间码</div><div class="m" data-l="书">作者/人物 · 章节页码</div><div class="m" data-l="音乐">歌手 · 时间码/段落</div></div>
+          <div class="mrow"><div class="f">外链</div><div class="m" data-l="电影">豆瓣电影（搜索兜底）</div><div class="m" data-l="书">豆瓣读书（搜索兜底）</div><div class="m" data-l="音乐">豆瓣音乐（搜索兜底）</div></div>
+          <div class="mrow"><div class="f">随机动效</div><div class="m" data-l="电影">胶片过片 · 片门落定</div><div class="m" data-l="书">目录抽卡 · 卡片落定</div><div class="m" data-l="音乐">黑胶落针（预留）</div></div>
+          <div class="mrow" style="border-bottom:0"><div class="f">封面</div><div class="m" data-l="电影">海报 2:3</div><div class="m" data-l="书">版式封面 2:3</div><div class="m" data-l="音乐">方形封面 1:1（预留）</div></div>
+        </div>
+        <p class="note" style="margin:14px 0 0">音乐上线时只新增数据与适配器：<span class="mono">kind: 'music'</span>、<span class="mono">people</span>、封面比例 1:1、豆瓣音乐与黑胶动效。现在就把「作品」而不是「电影」当作一等公民。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="eyebrow">03 / 首页</div>
+    <h2>随机抽到一部作品：电影在放映，书在翻阅</h2>
+    <p class="lead">一套模板，两个媒介态。每次打开或点「换一部 / 换一本」，从全部 141 部里随机抽一部；文案动词随 <span class="mono">kind</span> 切换。右上角导航固定三项：随机 · 导航 · 关于。</p>
+
+    <div class="eyebrow grey" style="margin-top:8px">A · 电影态</div>
+    <div class="desktop-wrap"><div class="desk">
+      <div class="dh"><div class="brand">余响<small>YUXIANG</small></div><div class="nav"><span class="on">随机</span><span>导航</span><span>关于</span></div></div>
+      <div class="home-grid">
+        <div class="home-main">
+          <div class="eyebrow">● 正在放映 · 电影</div>
+          <h1>肖申克的救赎</h1>
+          <div class="orig">The Shawshank Redemption</div>
+          <div class="meta">弗兰克·德拉邦特 · 1994 · 剧情 · 142 分钟 · 豆瓣 9.7</div>
+          <div class="dash"></div>
+          <blockquote>“希望是好事，也许是人间至善，<br>而美好的事物永不消逝。”</blockquote>
+          <div class="attrib">—— 瑞德 · Red</div>
+          <div class="lines">05 LINES · 电影《肖申克的救赎》</div>
+          <div class="btns"><span class="btn dark">看简介与五句话 →</span><span class="btn ghost">↻ 换一部</span></div>
+          <div class="hint">点击「换一部」：胶片过片动画（见 06）</div>
+        </div>
+        <div class="home-side">
+          <div class="poster film">
+            <div class="sun"></div>
+            <div class="bar"></div>
+            <div class="pt">肖申克的<br>救赎</div>
+            <div class="po">The Shawshank<br>Redemption</div>
+            <div class="pm">1994 · FRANK DARABONT</div>
+            <div class="ps">SLIDE 04 / 141</div>
+          </div>
+          <div class="cap">余响 · SLIDE 04 / 141</div>
+          <div class="cap2">电影 · 5 句话 · 豆瓣 9.7</div>
+        </div>
+      </div>
+      <div class="home-foot">
+        <div><div class="fl">← 上一部</div><div class="fv">天堂电影院</div></div>
+        <div class="fc">NO. 04 / 141</div>
+        <div class="r"><div class="fl">下一部 →</div><div class="fv">阿甘正传</div></div>
+      </div>
+    </div></div>
+
+    <div class="eyebrow grey" style="margin-top:40px">B · 书态</div>
+    <div class="desktop-wrap"><div class="desk">
+      <div class="dh"><div class="brand">余响<small>YUXIANG</small></div><div class="nav"><span class="on">随机</span><span>导航</span><span>关于</span></div></div>
+      <div class="home-grid">
+        <div class="home-main">
+          <div class="eyebrow">● 正在翻阅 · 书</div>
+          <h1 style="font-size:78px">罪与罚</h1>
+          <div class="orig">Crime and Punishment</div>
+          <div class="meta">陀思妥耶夫斯基 · 1866 · 俄国文学 · 576 页 · 豆瓣 9.3</div>
+          <div class="dash" style="margin-top:24px"></div>
+          <blockquote>“我不是向你下跪，<br>我是向人类的苦难下跪。”</blockquote>
+          <div class="attrib">—— 陀思妥耶夫斯基 · 第五章</div>
+          <div class="lines">05 LINES · 书《罪与罚》</div>
+          <div class="btns"><span class="btn dark">看简介与五句话 →</span><span class="btn ghost">↻ 换一本</span></div>
+          <div class="hint">点击「换一本」：目录抽卡动画（见 06）</div>
+        </div>
+        <div class="home-side">
+          <div class="poster book">
+            <div class="spine"></div><div class="frame"></div>
+            <div class="bar"></div>
+            <div class="pt">罪与罚</div>
+            <div class="pa">陀思妥耶夫斯基</div>
+            <div class="po" style="font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em">CRIME AND PUNISHMENT</div>
+            <div class="sun"></div>
+            <div class="ps">1866 · 576 PAGES &nbsp;·&nbsp; SLIDE 09 / 141</div>
+          </div>
+          <div class="cap">余响 · SLIDE 09 / 141</div>
+          <div class="cap2">书 · 5 句话 · 豆瓣 9.3</div>
+        </div>
+      </div>
+      <div class="home-foot">
+        <div><div class="fl">← 上一本</div><div class="fv">百年孤独</div></div>
+        <div class="fc">NO. 09 / 141</div>
+        <div class="r"><div class="fl">下一本 →</div><div class="fv">1984</div></div>
+      </div>
+    </div></div>
+    <p class="note" style="margin-top:14px">书态沿用同一首页模板，只换三处：媒介标签（正在翻阅 · 书）、动词（换一本）、封面。书籍不需要外链图片，封面用版式封面（深底 + 书名 + 作者）现场生成；电影保留豆瓣海报图。</p>
+  </section>
+
+  <!-- INDEX -->
+  <section id="index">
+    <div class="eyebrow">04 / 导航</div>
+    <h2>电影与书，同一个入口</h2>
+    <p class="lead">原「片库」与「书籍库」合并为「导航」。类型标签（影 / 书）区分媒介；筛选为 全部 · 电影 · 书 · 音乐·即将；搜索覆盖片名、书名、作者、导演与句子；悬停预览，点击进入详情。</p>
+    <div class="desktop-wrap"><div class="desk">
+      <div class="dh"><div class="brand">余响<small>YUXIANG</small></div><div class="nav"><span>随机</span><span class="on">导航</span><span>关于</span></div></div>
+      <div class="ix-top">
+        <div><div class="eyebrow" style="margin-bottom:8px">THE GUIDE / 导航 · 收录 141 部</div><h1>导航</h1><div class="sub">12 部电影 · 129 本书 · 每一部留下五句话。</div></div>
+        <div class="ix-stat"><div class="n">141</div><div class="l">WORKS · 作品</div></div>
+      </div>
+      <div class="ix-bar">
+        <div class="ix-search">⌕ 搜索片名、书名、作者、导演或台词…</div>
+        <div class="ix-filters"><span class="on">全部 141</span><span>电影 12</span><span>书 129</span><span class="soon">音乐 · 即将</span></div>
+        <div class="ix-count">共 141 部 · 第 1 / 8 页</div>
+      </div>
+      <div class="ix-body">
+        <div>
+          <div class="ix-head"><div>#</div><div>型</div><div>作品 / TITLE</div><div>主创 · 年份 · 类型</div></div>
+          <div class="ix-row"><div class="n">01</div><div><span class="badge dark">影</span></div><div><div class="t">肖申克的救赎</div><div class="o">The Shawshank Redemption</div></div><div class="m">电影 · 1994 · 弗兰克·德拉邦特<span>142 分钟 · 豆瓣 9.7</span></div></div>
+          <div class="ix-row sel"><div class="n">02</div><div><span class="badge">书</span></div><div><div class="t">罪与罚</div><div class="o">Crime and Punishment</div></div><div class="m">书 · 1866 · 陀思妥耶夫斯基<span>576 页 · 豆瓣 9.3</span></div></div>
+          <div class="ix-row"><div class="n">03</div><div><span class="badge">书</span></div><div><div class="t">1984</div><div class="o">1984</div></div><div class="m">书 · 1949 · 乔治·奥威尔<span>328 页 · 豆瓣 9.4</span></div></div>
+          <div class="ix-row"><div class="n">04</div><div><span class="badge dark">影</span></div><div><div class="t">教父</div><div class="o">The Godfather</div></div><div class="m">电影 · 1972 · 弗朗西斯·科波拉<span>175 分钟 · 豆瓣 9.3</span></div></div>
+          <div class="ix-row"><div class="n">05</div><div><span class="badge">书</span></div><div><div class="t">百年孤独</div><div class="o">Cien años de soledad</div></div><div class="m">书 · 1967 · 加西亚·马尔克斯<span>360 页 · 豆瓣 9.3</span></div></div>
+          <div class="ix-row"><div class="n">06</div><div><span class="badge dark">影</span></div><div><div class="t">天堂电影院</div><div class="o">Nuovo Cinema Paradiso</div></div><div class="m">电影 · 1988 · 朱塞佩·托纳多雷<span>155 分钟 · 豆瓣 9.5</span></div></div>
+          <div class="ix-row"><div class="n">07</div><div><span class="badge">书</span></div><div><div class="t">了不起的盖茨比</div><div class="o">The Great Gatsby</div></div><div class="m">书 · 1925 · F·斯科特·菲茨杰拉德<span>180 页 · 豆瓣 9.0</span></div></div>
+          <div class="ix-row"><div class="n">08</div><div><span class="badge dark">影</span></div><div><div class="t">阿甘正传</div><div class="o">Forrest Gump</div></div><div class="m">电影 · 1994 · 罗伯特·泽米吉斯<span>142 分钟 · 豆瓣 9.5</span></div></div>
+          <div class="ix-row"><div class="n">09</div><div><span class="badge">书</span></div><div><div class="t">万历十五年</div><div class="o">1587, A Year of No Significance</div></div><div class="m">书 · 1981 · 黄仁宇<span>280 页 · 豆瓣 8.9</span></div></div>
+          <div class="ix-pg"><span>共 141 部 · 第 1 / 8 页</span><b>下一页 →</b></div>
+        </div>
+        <div class="ix-prev">
+          <div class="sl">SELECTED · 当前悬停 / 预览</div>
+          <div class="top">
+            <div class="ix-cover"><div class="in"></div><div class="ct">罪与罚</div><div class="cbar"></div><div class="ca">陀思妥耶夫斯基</div><div class="co">CRIME AND PUNISHMENT</div><div class="cs"></div></div>
+            <div class="pm">
+              <div class="y">1866</div>
+              <div class="g">俄国文学</div>
+              <dl>
+                <dt>作者</dt><dd>陀思妥耶夫斯基</dd>
+                <dt>页数</dt><dd>576 页</dd>
+                <dt>豆瓣</dt><dd><span class="rate">9.3</span></dd>
+                <dt>句子</dt><dd>5 句</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="pt">罪与罚</div>
+          <div class="po">Crime and Punishment</div>
+          <div class="pmeta">陀思妥耶夫斯基 · 1866 · 576 页</div>
+          <div class="pq"><i>“</i>我不是向你下跪，<br>我是向人类的苦难下跪。</div>
+          <div class="pqs">—— 陀思妥耶夫斯基 · 第五章</div>
+          <div class="pbtns"><span class="btn dark">看简介与五句话 →</span><span class="btn ghost">豆瓣 ↗</span></div>
+          <div class="hint">悬停任一行即预览；点击进入详情。电影行显示海报、导演、主演与台词。</div>
+        </div>
+      </div>
+    </div></div>
+    <p class="note" style="margin-top:14px">「音乐 · 即将」以不可点的弱化态出现在筛选栏：告诉回访者这里会长出第三种媒介，但不做空页面、不做占位数据。</p>
+  </section>
+
+  <!-- DETAIL -->
+  <section id="detail">
+    <div class="eyebrow">05 / 详情</div>
+    <h2>电影与书共用一套详情模板</h2>
+    <p class="lead">顺序一致：封面 → 标题与元数据 → 故事 → 人物 → 两个按钮（看五句话 / 豆瓣）。区别只在字段名与署名规则：电影署名角色 + 时间码，书署名作者或人物 + 章节页码。</p>
+    <div class="desktop-wrap"><div class="desk">
+      <div class="dh"><div class="brand">余响<small>YUXIANG</small></div><div class="nav"><span>随机</span><span>导航</span><span>关于</span></div></div>
+      <div class="dt-back"><span>← 导航</span><span class="no">NO. 09 / 141</span></div>
+      <div class="dt-grid">
+        <div>
+          <div class="dt-cover poster book">
+            <div class="spine"></div><div class="frame"></div>
+            <div class="bar"></div>
+            <div class="pt" style="margin-top:28px">罪与罚</div>
+            <div class="pa">陀思妥耶夫斯基</div>
+            <div class="po" style="font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em">CRIME AND PUNISHMENT</div>
+            <div class="sun"></div>
+            <div class="ps">1866 · 576 PAGES &nbsp;·&nbsp; SLIDE 09 / 141</div>
+          </div>
+          <div class="cap">余响 · SLIDE 09 / 141</div>
+          <div class="cap2">版式封面（书）· 2:3</div>
+        </div>
+        <div class="dt-main">
+          <div class="eyebrow">书 · 1866 · 俄国文学</div>
+          <h1>罪与罚</h1>
+          <div class="orig">Crime and Punishment</div>
+          <div class="dt-metas">
+            <div><div class="l">作者</div><div class="v">陀思妥耶夫斯基</div></div>
+            <div><div class="l">出版年</div><div class="v">1866</div></div>
+            <div><div class="l">页数</div><div class="v">576 页</div></div>
+            <div><div class="l">类别</div><div class="v">俄国文学</div></div>
+            <div><div class="l">豆瓣评分</div><div class="v">9.3</div></div>
+          </div>
+          <hr>
+          <div class="sec-l">故事 / STORY</div>
+          <div class="dt-story">穷大学生拉斯柯尔尼科夫因贫困辍学，为了生计杀死放高利贷的老太婆；杀人后他饱受良心谴责，在索尼娅的感召下最终选择自首。小说深刻探讨罪与罚、善与恶、自由意志与道德责任，是心理现实主义的巅峰之作。</div>
+          <hr>
+          <div class="sec-l">作者 / AUTHOR</div>
+          <div class="dt-auth"><div class="n">陀思妥耶夫斯基</div><div class="r">作者</div></div>
+          <div class="btns" style="margin-top:26px"><span class="btn dark">看五句话 ↓</span><span class="btn ghost">在豆瓣查看 ↗</span></div>
+          <div class="hint">豆瓣读书 · 新窗口打开</div>
+          <hr>
+          <div class="dt-next">下一节 · 五句话，和写下它们的人 ↓</div>
+        </div>
+      </div>
+    </div></div>
+    <p class="note" style="margin-top:14px">电影详情的字段变体：导演 / 年份 / 时长 / 类型 / 豆瓣评分，人物区为「主演 3–5 + 角色」，按钮为「在豆瓣查看 ↗」指向豆瓣电影。缺 <span class="mono">doubanUrl</span> 时按 <span class="mono">kind</span> 跳对应豆瓣搜索（电影 / 读书 / 音乐）。</p>
+  </section>
+
+  <!-- QUOTES -->
+  <section id="quotes">
+    <div class="eyebrow">06 / 五句话</div>
+    <h2>读完还在响的那五句话</h2>
+    <p class="lead">详情页第二屏是整站唯一的高对比深色区块，让句子成为主角。书与电影同一版式、同一字级、同一节奏；只有署名行不同。</p>
+    <div class="desktop-wrap" style="background:var(--blackout)"><div class="qdesk">
+      <div class="qt"><span>五句话 / FIVE LINES</span><span>05 LINES · 书《罪与罚》</span></div>
+      <h2>有些话，值得多停留一会儿。</h2>
+      <div class="qsub">《罪与罚》· 5 句话 · 陀思妥耶夫斯基</div>
+      <div class="qbar"></div>
+      <div class="qrow"><div class="qn">01</div><div><div class="qq">“我不是向你下跪，我是向人类的苦难下跪。”</div><div class="qa">—— 陀思妥耶夫斯基 · 第五章</div></div></div>
+      <div class="qrow"><div class="qn">02</div><div><div class="qq">“人只要有良心，就永远不会安宁。”</div><div class="qa">—— 陀思妥耶夫斯基 · 第六章</div></div></div>
+      <div class="qrow"><div class="qn">03</div><div><div class="qq">“贫穷不是罪过，但贫穷使人丧失尊严。”</div><div class="qa">—— 陀思妥耶夫斯基 · 第一章</div></div></div>
+      <div class="qrow"><div class="qn">04</div><div><div class="qq">“真正的惩罚不在法庭，而在人的内心。”</div><div class="qa">—— 陀思妥耶夫斯基 · 尾声</div></div></div>
+      <div class="qrow" style="border-bottom:0"><div class="qn">05</div><div><div class="qq">“人之所以不幸，是因为不知道自己是幸福的。”</div><div class="qa">—— 陀思妥耶夫斯基 · 第四章</div></div></div>
+      <div class="qfoot"><span class="btn outline">去豆瓣读书看《罪与罚》↗</span><span class="qrate">豆瓣 9.3 / 10</span></div>
+      <div class="qnote">五句话全部来自原文，标注章节页码；不写推荐语，不加解读。</div>
+      <div class="qfoot2"><span>← 上一本 百年孤独</span><span>导航</span><span class="nx">下一本 1984 →</span></div>
+    </div></div>
+    <p class="note" style="margin-top:14px">电影版示例：《肖申克的救赎》五句话署名「—— 瑞德 · Red」「—— 安迪 · Andy」并附时间码；音乐版将是「—— 歌手 · 时间码」。版式完全复用。</p>
+  </section>
+
+  <!-- MOTION -->
+  <section id="motion">
+    <div class="eyebrow">07 / 随机动效</div>
+    <h2>同一时间轴，两种媒介质感，一个音乐预留位</h2>
+    <p class="lead">随机不换页：先选出目标，再在 2.16 秒内把结果落定。电影是胶片过片（沿用 v1 的「胶片老虎机 · 片门落定」），书是卡片目录抽卡；共享按钮状态机、压暗、回弹、闪帧与无障碍路径。</p>
+    <div class="card" style="padding:24px">
+      <div class="timeline">
+        <div style="flex:180;background:#8f8779"></div>
+        <div style="flex:720;background:var(--ink)"></div>
+        <div style="flex:550;background:#8f8779"></div>
+        <div style="flex:50;background:var(--vermilion)"></div>
+        <div style="flex:660;background:var(--ink)"></div>
+      </div>
+      <div class="tl-labels"><span>0ms 压暗 · 启动</span><span>180ms 高速 · 24fps 顿挫</span><span>900ms 减速 · 目标先定</span><span>1450ms 落定</span><span>1500–2160ms 显影</span></div>
+
+      <div class="sb">
+        <div><div class="sbl">0 ms · 压暗</div><div class="sbf"><div class="gate"></div></div><div class="sbc">整页压暗，片门亮起红点；按钮变成「放映中…」。</div></div>
+        <div><div class="sbl">180–900 ms · 过片</div><div class="sbf"><div class="strip"><i></i><i></i><i></i></div></div><div class="sbc">胶片高速过片 ≈4000px/s，24fps 顿挫，片门轻抖 ±0.5px。</div></div>
+        <div><div class="sbl">900–1450 ms · 减速</div><div class="sbf"><div class="strip"><i style="background:none;border:1px solid #6a6257"></i><i></i><i style="background:none;border:1px solid #6a6257"></i></div></div><div class="sbc">减速，目标先定；模糊在 8 帧内消失。</div></div>
+        <div><div class="sbl">1450 ms · 落定</div><div class="sbf"><div class="snap"></div></div><div class="sbc">过冲 6px → 回弹 120ms，闪帧 70ms。</div></div>
+        <div><div class="sbl">1500–2160 ms · 显影</div><div class="sbf"><div class="reveal"><b>01</b><i></i><i></i></div></div><div class="sbc">海报 8px 模糊 → 清晰，片名 / 台词上浮 8px。</div></div>
+      </div>
+      <h4 style="font-family:var(--serif);font-size:18px;margin:26px 0 0;display:flex;justify-content:space-between;gap:12px"><span>A · 电影 · 胶片老虎机 · 片门落定</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:400">用于 12 部电影</span></h4>
+
+      <div class="sb">
+        <div><div class="sbl">0 ms · 拉亮</div><div class="sbf"><div class="cards"><i></i><i></i><i></i></div></div><div class="sbc">卡片抽屉亮起，其余压暗；按钮变成「翻页中…」。</div></div>
+        <div><div class="sbl">180–900 ms · 翻卡</div><div class="sbf"><div class="riffle"><i></i><i></i><i></i><i></i></div></div><div class="sbc">卡片快速翻动（riffle），24fps 顿挫，纸纹微尘。</div></div>
+        <div><div class="sbl">900–1450 ms · 减速</div><div class="sbf"><div class="strip"><i style="background:none;border:1px solid #6a6257;height:70px"></i><i></i><i style="background:none;border:1px solid #6a6257;height:70px"></i></div></div><div class="sbc">减速，目标卡先定；两边退回卡盒。</div></div>
+        <div><div class="sbl">1450 ms · 落定</div><div class="sbf"><div class="slot"><i></i></div></div><div class="sbc">落进卡槽：过冲 6px → 回弹，轻闪 80ms。</div></div>
+        <div><div class="sbl">1500–2100 ms · 显影</div><div class="sbf"><div class="reveal"><b>书</b><i></i><i></i></div></div><div class="sbc">封面 8px 模糊 → 清晰，书名 / 作者上浮 8px。</div></div>
+      </div>
+      <h4 style="font-family:var(--serif);font-size:18px;margin:26px 0 0;display:flex;justify-content:space-between;gap:12px"><span>B · 书 · 卡片目录 · 抽卡落定</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:400">用于 129 本书</span></h4>
+
+      <div class="music-note"><b>C / 音乐（预留）</b>黑胶落针：转盘加速 → 唱针落下 → 波形与歌词亮起。按钮「换一首」、筛选「音乐」、1:1 封面与数据结构已预留，本期不实现。</div>
+      <div class="note" style="margin-top:14px">
+        共用层：整页压暗 → 回弹 → 闪帧；<span class="mono">prefers-reduced-motion</span> 时改为 150ms 交叉淡化 + aria-live「已换到《…》」。<br>
+        质感层：电影 = 颗粒 / 片门抖动 / 划痕 / 暗角 / 暖光束；书 = 纸纹 / 卡片边缘阴影 / 墨点 / 灯下微尘。<br>
+        禁用清单（来自调研）：CRT 扫描线、色散、整屏高频闪烁、整屏漏光、VHS 故障、打字机、8→1 倒计时、整页抖动。
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE -->
+  <section id="mobile">
+    <div class="eyebrow">08 / 移动端</div>
+    <h2>一列到底，四个关键屏</h2>
+    <p class="lead">书首页 · 导航 · 书详情 · 五句话。结构与桌面端同序，只裁掉次要信息。</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="ph"><span class="b">余响</span><span class="n"><span class="on">随机</span><span>导航</span></span></div>
+          <div class="plabel">● 正在翻阅 · 书</div>
+          <h4>罪与罚</h4>
+          <div class="porig">Crime and Punishment</div>
+          <div class="pmeta">陀思妥耶夫斯基 · 1866<br>俄国文学 · 576 页 · 豆瓣 9.3</div>
+          <div class="ph-hero">
+            <div class="mini-cover"><div class="f"></div><div class="t">罪与罚</div><div class="bar"></div><div class="a">陀思妥耶夫斯基</div><div class="s"></div></div>
+            <div><div class="q" style="font-family:var(--serif);font-size:16px;line-height:1.55">“我不是向你下跪，我是向人类的苦难下跪。”</div><div class="qs">—— 陀思妥耶夫斯基 · 第五章</div><div class="ql">05 LINES · 书</div></div>
+          </div>
+          <div class="btns"><span class="btn dark">看简介与五句话 →</span><span class="btn ghost">↻ 换一本</span></div>
+          <div class="hint">换一本 = 目录抽卡动画</div>
+          <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:10px;display:flex;justify-content:space-between;font-family:var(--serif);font-size:11.5px;color:var(--muted)"><span>← 百年孤独</span><span class="mono" style="font-size:9px">09 / 141</span><span style="color:var(--ink)">1984 →</span></div>
+        </div>
+        <div class="ph-caption">M1 · 书首页</div>
+      </div>
+      <div>
+        <div class="phone">
+          <div class="ph"><span class="b">余响</span><span class="n"><span>随机</span><span class="on">导航</span></span></div>
+          <h4 style="font-size:32px">导航</h4>
+          <div class="pmeta">141 部 · 12 电影 · 129 书</div>
+          <div class="ph-search">⌕ 搜索片名、书名、作者、台词…</div>
+          <div class="ph-filters"><span class="on">全部 141</span><span>电影 12</span><span>书 129</span><span>音乐·即将</span></div>
+          <div class="ph-list">
+            <div class="ph-row"><span class="badge dark">影</span><div><div class="t">肖申克的救赎</div><div class="o">The Shawshank Redemption</div><div class="m">电影 · 1994 · 弗兰克·德拉邦特</div></div></div>
+            <div class="ph-row sel"><span class="badge">书</span><div><div class="t">罪与罚</div><div class="o">Crime and Punishment</div><div class="m">书 · 1866 · 陀思妥耶夫斯基</div></div></div>
+            <div class="ph-row"><span class="badge">书</span><div><div class="t">1984</div><div class="o">1984</div><div class="m">书 · 1949 · 乔治·奥威尔</div></div></div>
+            <div class="ph-row"><span class="badge dark">影</span><div><div class="t">教父</div><div class="o">The Godfather</div><div class="m">电影 · 1972 · 弗朗西斯·科波拉</div></div></div>
+            <div class="ph-row"><span class="badge">书</span><div><div class="t">百年孤独</div><div class="o">Cien años de soledad</div><div class="m">书 · 1967 · 加西亚·马尔克斯</div></div></div>
+            <div class="ph-row"><span class="badge dark">影</span><div><div class="t">天堂电影院</div><div class="o">Nuovo Cinema Paradiso</div><div class="m">电影 · 1988 · 朱塞佩·托纳多雷</div></div></div>
+          </div>
+          <div class="ph-pg"><span>共 141 部 · 第 1 / 8 页</span><span style="color:var(--ink)">下一页 →</span></div>
+        </div>
+        <div class="ph-caption">M2 · 导航</div>
+      </div>
+      <div>
+        <div class="phone">
+          <div class="ph"><span class="b">余响</span><span class="n"><span>随机</span><span>导航</span></span></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:10px"><span>← 导航</span><span class="mono">NO. 09 / 141</span></div>
+          <div style="display:flex;gap:12px">
+            <div class="mini-cover" style="width:100px;height:150px"><div class="f"></div><div class="t" style="font-size:17px">罪与罚</div><div class="bar"></div><div class="a" style="font-size:7.5px">陀思妥耶夫斯基</div><div class="s" style="width:15px;height:15px"></div></div>
+            <div style="min-width:0">
+              <div class="plabel">书 · 1866</div>
+              <h4 style="font-size:30px">罪与罚</h4>
+              <div class="porig">Crime and Punishment</div>
+              <div class="pmeta" style="margin-top:6px">作者 陀思妥耶夫斯基<br>出版年 1866<br>576 页 · 豆瓣 9.3</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px">
+            <div class="plabel">故事 / STORY</div>
+            <div class="serif" style="font-size:12.5px;line-height:1.75">穷大学生拉斯柯尔尼科夫因贫困辍学，为了生计杀死放高利贷的老太婆；杀人后他饱受良心谴责，在索尼娅的感召下最终选择自首。小说深刻探讨罪与罚、善与恶、自由意志与道德责任。</div>
+          </div>
+          <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">
+            <div class="plabel">作者 / AUTHOR</div>
+            <div class="serif" style="font-size:17px;font-weight:600">陀思妥耶夫斯基</div>
+            <div style="font-size:10px;color:var(--muted)">作者</div>
+          </div>
+          <div class="btns"><span class="btn dark">看五句话 ↓</span><span class="btn ghost">豆瓣查看 ↗</span></div>
+          <div class="hint">豆瓣读书 · 新窗口打开</div>
+          <div class="hint" style="font-family:var(--serif)">下一节 · 五句话，和写下它们的人 ↓</div>
+        </div>
+        <div class="ph-caption">M3 · 书详情</div>
+      </div>
+      <div>
+        <div class="phone dark">
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#9c9488"><span>五句话 / FIVE LINES</span><span>书《罪与罚》</span></div>
+          <div style="font-family:var(--serif);font-size:25px;line-height:1.3;margin-top:12px;font-weight:600">有些话，值得<br>多停留一会儿。</div>
+          <div style="font-family:var(--serif);font-size:11.5px;color:#9c9488;margin-top:8px">《罪与罚》· 5 句话</div>
+          <div style="width:26px;height:2px;background:var(--vermilion);margin:12px 0 4px"></div>
+          <div class="ph-quote"><span class="n">01</span><div><div class="q">“我不是向你下跪，我是向人类的苦难下跪。”</div><div class="a">—— 陀思妥耶夫斯基 · 第五章</div></div></div>
+          <div class="ph-quote"><span class="n">02</span><div><div class="q">“人只要有良心，就永远不会安宁。”</div><div class="a">—— 陀思妥耶夫斯基 · 第六章</div></div></div>
+          <div class="ph-quote"><span class="n">03</span><div><div class="q">“贫穷不是罪过，但贫穷使人丧失尊严。”</div><div class="a">—— 陀思妥耶夫斯基 · 第一章</div></div></div>
+          <div class="ph-quote"><span class="n">04</span><div><div class="q">“真正的惩罚不在法庭，而在人的内心。”</div><div class="a">—— 陀思妥耶夫斯基 · 尾声</div></div></div>
+          <div class="ph-quote" style="border-bottom:0"><span class="n">05</span><div><div class="q">“人之所以不幸，是因为不知道自己是幸福的。”</div><div class="a">—— 陀思妥耶夫斯基 · 第四章</div></div></div>
+          <div class="btns"><span class="btn outline" style="height:38px;padding:0 18px;border-color:#6a6257;color:var(--paper);background:transparent">去豆瓣读书看《罪与罚》↗</span></div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--serif);font-size:11px;color:#9c9488;margin-top:14px"><span>← 百年孤独</span><span style="color:var(--paper)">1984 →</span></div>
+        </div>
+        <div class="ph-caption">M4 · 五句话</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOKENS -->
+  <section id="tokens">
+    <div class="eyebrow">09 / 视觉系统</div>
+    <h2>旧纸 · 墨黑 · 朱砂：沿用，不重做</h2>
+    <p class="lead">书与电影共用一个视觉系统，不做「书一套、电影一套」。唯一新增是类型标签（影 / 书）与版式封面组件。</p>
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#F3EDE0"></div><div class="i"><div class="n">纸 Paper</div><div class="h">#F3EDE0</div></div></div>
+      <div class="sw"><div class="c" style="background:#1A1712"></div><div class="i"><div class="n">墨 Ink</div><div class="h">#1A1712</div></div></div>
+      <div class="sw"><div class="c" style="background:#C4442A"></div><div class="i"><div class="n">朱砂</div><div class="h">#C4442A</div></div></div>
+      <div class="sw"><div class="c" style="background:#F0DEBC"></div><div class="i"><div class="n">钨丝</div><div class="h">#F0DEBC</div></div></div>
+      <div class="sw"><div class="c" style="background:#14120F"></div><div class="i"><div class="n">黑场</div><div class="h">#14120F</div></div></div>
+      <div class="sw"><div class="c" style="background:#7A7166"></div><div class="i"><div class="n">灰</div><div class="h">#7A7166</div></div></div>
+      <div class="sw"><div class="c" style="background:#D8CCB8"></div><div class="i"><div class="n">线</div><div class="h">#D8CCB8</div></div></div>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card">
+        <h3>字体</h3>
+        <div class="type-row"><div class="k">标题 / 句子</div><div class="serif" style="font-size:22px">Noto Serif SC — 散场之后，还在响的话。</div></div>
+        <div class="type-row"><div class="k">西文标题 / 原名</div><div style="font-family:var(--latin);font-style:italic;font-size:19px">Cormorant Garamond Italic — Crime and Punishment</div></div>
+        <div class="type-row"><div class="k">元信息 / 标签</div><div class="mono" style="font-size:12px;letter-spacing:.08em">MONO — 05 LINES · 1866 · 576 PAGES</div></div>
+        <div class="type-row" style="border-bottom:0"><div class="k">正文</div><div style="font-size:14px">系统无衬线 — 只用于元数据、说明与按钮。</div></div>
+      </div>
+      <div class="card">
+        <h3>组件</h3>
+        <div class="comp">
+          <span class="btn dark" style="height:42px;font-size:13px">看简介与五句话 →</span>
+          <span class="btn ghost" style="height:42px;font-size:13px">↻ 换一本</span>
+          <span class="btn red" style="height:42px;font-size:13px">在豆瓣查看 ↗</span>
+        </div>
+        <div class="comp" style="margin-top:16px">
+          <span class="badge dark">影</span><span class="badge">书</span>
+          <span class="pill">音乐 · 即将</span>
+          <span class="pill" style="color:var(--vermilion);border-color:var(--vermilion)">正在翻阅 · 书</span>
+        </div>
+        <div class="comp" style="margin-top:16px">
+          <div class="mini-cover" style="width:80px;height:120px;padding:10px 8px 8px 12px"><div class="f"></div><div class="t" style="font-size:14px">罪与罚</div><div class="bar" style="width:10px"></div><div class="a" style="font-size:6px">陀思妥耶夫斯基</div></div>
+          <div class="poster film" style="width:80px;height:120px;margin:0;padding:10px 8px 8px 22px"><div class="bar" style="width:10px;margin-bottom:4px"></div><div class="pt" style="font-size:12px">肖申克的救赎</div><div class="ps" style="font-size:5px">SLIDE 04</div></div>
+          <div class="note" style="flex:1;min-width:160px">版式封面（书）与海报（电影）都是 2:3。书封面由书名 + 作者 + 朱砂图形现场生成；音乐将来为 1:1。</div>
+        </div>
+        <div class="note" style="margin-top:14px">圆角：按钮 999px · 标签 4px · 封面 2px；无阴影、无渐变按钮；朱砂只做唯一强调色。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan">
+    <div class="eyebrow">10 / 落地</div>
+    <h2>分三步走，音乐位现在就留好</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="k">P1 · 合并</div>
+        <h3>书 + 电影上线</h3>
+        <ul>
+          <li>统一 <span class="mono">Work</span> 模型与 <span class="mono">works/{film,book}</span> 目录</li>
+          <li>迁移 12 部电影 + 129 本书，删除书籍 API 与编者按 / 正文渲染</li>
+          <li>首页双态 + 导航页混排 + 统一详情 / 五句话</li>
+          <li>书：目录抽卡动效；电影：胶片过变动效；reduced-motion 兜底</li>
+        </ul>
+      </div>
+      <div class="step">
+        <div class="k">P2 · 补齐</div>
+        <h3>五句话达标</h3>
+        <ul>
+          <li>8 本不足 5 句的书补齐（4 本 2 句、2 本 3 句、2 本 4 句）</li>
+          <li>12 部电影补齐到 5 句，并统一署名（角色 · 时间码）</li>
+          <li>为每部作品补 <span class="mono">doubanUrl</span>，缺省走搜索兜底</li>
+          <li>书摘补 speaker（人物）时可显示书中说话者</li>
+        </ul>
+      </div>
+      <div class="step">
+        <div class="k">P3 · 音乐（预留）</div>
+        <h3>只加一个适配器</h3>
+        <ul>
+          <li><span class="mono">kind: 'music'</span>；方形封面 1:1；豆瓣音乐外链</li>
+          <li>导航筛选「音乐 · 即将」点亮为可点</li>
+          <li>首页动词「换一首」；动效：黑胶转盘 + 落针</li>
+          <li>不改模型、不改详情模板、不改五句话版式</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h3>需要你拍板的 5 件事</h3>
+      <div class="decisions">
+        <div class="dec"><div class="q">产品名</div><div class="o"><b>推荐「余响 / AFTERSOUND」</b>；备选「拾句」「句读」。旧名「片语」偏电影，不再合适。</div></div>
+        <div class="dec"><div class="q">随机范围</div><div class="o"><b>推荐全部 141 部混抽</b>（电影与书都可能出现，首页随 <span class="mono">kind</span> 换动词）；备选：先选媒介再随机。混抽更符合「一本书一部电影都值得偶遇」，也提前验证音乐位。</div></div>
+        <div class="dec"><div class="q">导航</div><div class="o"><b>已定「随机 · 导航 · 关于」</b>；关于页写清数据来源、五句话原则与版权说明，不放任何推荐语。</div></div>
+        <div class="dec"><div class="q">音乐入口</div><div class="o"><b>推荐导航筛选里保留不可点的「音乐 · 即将」</b>；备选：完全不露出，上线再说。</div></div>
+        <div class="dec"><div class="q">下一步</div><div class="o">确认名字与以上取舍后，我把合并拆成任务上任务板：P1 数据模型迁移 / 页面与动效 / 引索与搜索 / 清理旧 API 与旧文案，P2 内容补齐。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    余响 · 产品设计（书 + 电影 · 预留音乐）· v2 · 2026.12 · 设计稿对应 tldraw 画布 <span class="mono">6hj2vqdw</span><br>
+    本稿取代 v1《片语 · 改版设计说明》与《片语 · UI 设计稿》的命名、导航与详情方案；视觉 token 与电影侧「胶片老虎机」动效沿用。
+  </footer>
+</div>
+
+<script>
+(function(){
+  function fit(){
+    document.querySelectorAll('.desktop-wrap').forEach(function(w){
+      var inner = w.firstElementChild;
+      if(!inner) return;
+      var s = Math.min(1, w.clientWidth / 1200);
+      inner.style.transform = 'scale(' + s + ')';
+      inner.style.width = '1200px';
+      w.style.height = (inner.offsetHeight * s) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+})();
+</script>
+</body>
+</html>
