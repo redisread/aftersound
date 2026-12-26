@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('work details', () => {
+  test('film detail renders story, people, five-line attribution, and Douban fallback', async ({ page }) => {
+    await page.goto('/work/the-shawshank-redemption/');
+    await expect(page.locator('.detail__cover .work-cover')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('肖申克的救赎');
+    await expect(page.locator('.detail__meta')).toContainText('弗兰克·德拉邦特');
+    await expect(page.locator('.detail__top .meta')).toContainText('1994');
+    await expect(page.getByRole('heading', { name: '简介' })).toBeVisible();
+    await expect(page.locator('.detail__synopsis')).toContainText('年轻的银行家安迪·杜佛兰');
+    await expect(page.getByRole('heading', { name: '主演' })).toBeVisible();
+    await expect(page.locator('.people li')).toHaveCount(3);
+    await expect(page.getByRole('heading', { name: '五句话，留在心里。' })).toBeVisible();
+    await expect(page.locator('.quote-item')).toHaveCount(3);
+    await expect(page.locator('.quote-item').first().locator('p')).toHaveText('安迪 · 01:23:45');
+
+    const douban = page.getByRole('link', { name: /去豆瓣看看/ });
+    await expect(douban).toHaveAttribute('target', '_blank');
+    await expect(douban).toHaveAttribute('href', /douban\.com\/search\?q=/);
+  });
+
+  test('book detail renders book metadata, people, source attribution, and fallback', async ({ page }) => {
+    await page.goto('/work/1984/');
+    await expect(page.locator('.detail__cover .work-cover')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('1984');
+    await expect(page.locator('.detail__meta')).toContainText('乔治·奥威尔');
+    await expect(page.locator('.detail__top .meta')).toContainText('1949');
+    await expect(page.getByRole('heading', { name: '简介' })).toBeVisible();
+    await expect(page.locator('.detail__synopsis')).toContainText('在大洋国');
+    await expect(page.getByRole('heading', { name: '人物' })).toBeVisible();
+    await expect(page.locator('.people li')).toHaveCount(1);
+    await expect(page.locator('.quote-item').first().locator('p')).toHaveText('乔治·奥威尔 · 第一部');
+    await expect(page.getByRole('link', { name: /去豆瓣看看/ })).toHaveAttribute('target', '_blank');
+  });
+});

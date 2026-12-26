@@ -63,11 +63,11 @@ export function createMotionController<T extends MotionWork>({
     busy = true;
     currentWork = work;
     clearTimers();
-    setButton(adapter, true);
     setState(MOTION_STATES.starting);
     // Resolve the target before adding the animation class. No intermediate random content is shown.
     adapter.prepare(root);
     prepare(work);
+    setButton(adapter, true);
     root.classList.remove('is-animating', 'is-reduced');
     void root.offsetWidth;
 
