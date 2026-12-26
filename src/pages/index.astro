@@ -115,7 +115,6 @@ function kindLabel(kind: string) {
   const position = document.querySelector<HTMLElement>('[data-random-position]');
   const trigger = document.querySelector<HTMLButtonElement>('[data-random-trigger]')!;
   const liveRegion = document.querySelector<HTMLElement>('[data-motion-status]')!;
-  const reveal = document.querySelector<HTMLElement>('[data-random-reveal]');
   const workById = new Map(workIndex.map((work) => [work.id, work]));
   const history: string[] = [];
   let historyCursor = -1;
@@ -183,6 +182,7 @@ function kindLabel(kind: string) {
     root,
     button: trigger,
     liveRegion,
+    busyControls: [previous, next].filter((button): button is HTMLButtonElement => Boolean(button)),
     getReducedMotion: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     prepare: (work) => renderWork(work, pendingSource),
   });
@@ -225,10 +225,6 @@ function kindLabel(kind: string) {
     root.dataset.motionTrack = first.kind;
     trigger.setAttribute('aria-label', first.kind === 'film' ? '换一部' : '换一本');
     if (actionLabel) actionLabel.textContent = first.kind === 'film' ? '换一部' : '换一本';
-    if (reveal) {
-      reveal.setAttribute('aria-hidden', 'true');
-      reveal.classList.remove('is-active', 'is-playing');
-    }
   }
 
   trigger.addEventListener('click', chooseRandom);
@@ -254,7 +250,7 @@ function kindLabel(kind: string) {
   .home__history button { border: 0; padding: 0; background: transparent; color: inherit; }
   .home__history button:not(:disabled):hover { color: var(--vermilion); }
   .home__history button:disabled { cursor: not-allowed; opacity: .35; }
-  .home__cover-wrap { width: min(100%, 25rem); justify-self: end; }
+  .home__cover-wrap { position: relative; width: min(100%, 25rem); justify-self: end; }
   .home__cover { position: relative; overflow: hidden; aspect-ratio: 2 / 3; background: var(--cover-bg); color: var(--paper); }
   .home__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .home__cover-type { display: flex; height: 100%; flex-direction: column; padding: 1.4rem; background: var(--cover-bg); }
@@ -288,7 +284,6 @@ function kindLabel(kind: string) {
   .home.is-animating[data-motion-track='film'] .home__cover { box-shadow: inset 0 0 4rem rgba(0,0,0,.58); }
   .home.is-animating[data-motion-track='film'] .home__cover img { animation: film-image-reveal 2160ms linear both; }
   .home.is-animating[data-motion-track='book'] .home__cover-type { background-image: radial-gradient(rgba(216,204,184,.12) 0 1px, transparent 1px); background-size: 5px 5px; }
-  .home.is-animating[data-motion-track='film'] .home__cover-wrap::after { animation-name: gate-on; }
   .home.is-animating[data-motion-track='film'] .home__cover-wrap::before { mix-blend-mode: screen; }
   .home.is-reduced .home__hero { animation: reduced-crossfade 150ms ease both; }
   .motion-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

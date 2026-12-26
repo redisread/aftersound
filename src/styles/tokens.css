@@ -69,4 +69,5 @@ img { max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .001ms !important; transition-delay: 0s !important; }
 }

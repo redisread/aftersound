@@ -7,6 +7,7 @@ type MotionControllerOptions<T extends MotionWork> = {
   root: HTMLElement;
   button: HTMLButtonElement;
   liveRegion: HTMLElement;
+  busyControls?: HTMLButtonElement[];
   getReducedMotion: () => boolean;
   prepare: (work: T) => void;
   onComplete?: (work: T, reduced: boolean) => void;
@@ -16,6 +17,7 @@ export function createMotionController<T extends MotionWork>({
   root,
   button,
   liveRegion,
+  busyControls,
   getReducedMotion,
   prepare,
   onComplete,
@@ -34,6 +36,7 @@ export function createMotionController<T extends MotionWork>({
     const label = button.querySelector<HTMLElement>('[data-random-action-label]');
     if (label) label.textContent = isBusy ? adapter.labels.busy : adapter.labels.idle;
     button.toggleAttribute('disabled', isBusy);
+    busyControls?.forEach((control) => control.toggleAttribute('disabled', isBusy));
   };
 
   const clearTimers = () => {
