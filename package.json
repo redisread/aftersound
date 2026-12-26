@@ -21,7 +21,6 @@
     "deploy:dry-run": "npm run build && wrangler deploy --dry-run"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.2.5",
     "@astrojs/rss": "^4.0.19",
     "astro": "^7.2.9",
     "yaml": "^2.9.0",
