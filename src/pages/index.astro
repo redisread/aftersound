@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import RandomReveal from '../components/RandomReveal.astro';
 import { works } from '../data/works';
 
 const fallback = works[0];
@@ -71,11 +70,13 @@ function kindLabel(kind: string) {
       <span>从散场或合上书页开始，思考还会继续。</span>
     </section>
   </main>
+  <p class="motion-status" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
   <footer class="site-footer"><span>© {new Date().getFullYear()} AFTERSOUND</span><span>书 · 电影 · 五句话</span><a href="/about/">关于</a></footer>
-  <RandomReveal />
 </Layout>
 
 <script>
+  import { createMotionController } from '../motion/controller';
+
   type RandomWork = {
     id: string;
     kind: 'film' | 'book' | 'music';
@@ -92,7 +93,7 @@ function kindLabel(kind: string) {
   const indexElement = document.querySelector('#random-index');
   const workIndex = JSON.parse(indexElement?.textContent ?? '[]') as RandomWork[];
   const initialId = document.querySelector<HTMLElement>('[data-random-root]')?.dataset.workId ?? '';
-  const root = document.querySelector<HTMLElement>('[data-random-root]');
+  const root = document.querySelector<HTMLElement>('[data-random-root]')!;
   const title = document.querySelector<HTMLElement>('[data-random-title]');
   const original = document.querySelector<HTMLElement>('[data-random-original]');
   const kicker = document.querySelector<HTMLElement>('[data-random-kicker]');
@@ -112,12 +113,13 @@ function kindLabel(kind: string) {
   const previous = document.querySelector<HTMLButtonElement>('[data-random-prev]');
   const next = document.querySelector<HTMLButtonElement>('[data-random-next]');
   const position = document.querySelector<HTMLElement>('[data-random-position]');
-  const triggers = [...document.querySelectorAll<HTMLButtonElement>('[data-random-trigger]')];
-  const reveal = document.querySelector<HTMLElement>('[data-random-reveal]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const trigger = document.querySelector<HTMLButtonElement>('[data-random-trigger]')!;
+  const liveRegion = document.querySelector<HTMLElement>('[data-motion-status]')!;
   const workById = new Map(workIndex.map((work) => [work.id, work]));
   const history: string[] = [];
   let historyCursor = -1;
+  let pendingSource = 'random';
+
 
   function labelFor(kind: RandomWork['kind']) {
     return kind === 'film' ? '影' : kind === 'book' ? '书' : '音乐';
@@ -156,10 +158,8 @@ function kindLabel(kind: string) {
   }
 
   function renderWork(work: RandomWork, source: string) {
-    if (!root || !work) return;
     root.dataset.kind = work.kind;
     root.dataset.workId = work.id;
-    root.dataset.randomStage = 'resolved';
     if (title) title.textContent = work.title;
     if (original) {
       original.textContent = work.titleOriginal;
@@ -170,7 +170,6 @@ function kindLabel(kind: string) {
     if (quote) quote.textContent = work.quote;
     if (credit) credit.textContent = work.speaker;
     if (entry) entry.href = `/work/${work.id}/`;
-    if (actionLabel) actionLabel.textContent = work.kind === 'film' ? '换一部' : '换一本';
     if (captionKind) captionKind.textContent = `${work.kind === 'film' ? 'FILM' : 'BOOK'} / RANDOM`;
     updateCover(work);
     updateHistoryControls();
@@ -179,25 +178,41 @@ function kindLabel(kind: string) {
     }));
   }
 
+  const controller = createMotionController<RandomWork>({
+    root,
+    button: trigger,
+    liveRegion,
+    busyControls: [previous, next].filter((button): button is HTMLButtonElement => Boolean(button)),
+    getReducedMotion: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    prepare: (work) => renderWork(work, pendingSource),
+  });
+
+  function transitionTo(work: RandomWork, source: string) {
+    pendingSource = source;
+    controller.request(work);
+  }
+
   function commitRandom(work: RandomWork) {
-    if (!work) return;
+    if (!work || controller.isBusy()) return;
     history.splice(historyCursor + 1);
     history.push(work.id);
     historyCursor = history.length - 1;
-    renderWork(work, 'random');
+    transitionTo(work, 'random');
   }
 
   function chooseRandom() {
+    if (controller.isBusy()) return;
     const currentId = history[historyCursor] ?? initialId;
     commitRandom(randomWork(currentId));
   }
 
   function moveHistory(step: -1 | 1) {
+    if (controller.isBusy()) return;
     const target = historyCursor + step;
     const work = workById.get(history[target]);
     if (!work) return;
     historyCursor = target;
-    renderWork(work, step < 0 ? 'previous' : 'next');
+    transitionTo(work, step < 0 ? 'previous' : 'next');
   }
 
   function initialize() {
@@ -205,17 +220,17 @@ function kindLabel(kind: string) {
     history.push(first.id);
     historyCursor = 0;
     renderWork(first, 'initial');
-    if (reveal) {
-      reveal.setAttribute('aria-hidden', 'true');
-      reveal.classList.remove('is-active', 'is-playing');
-    }
+    root.dataset.randomStage = 'resolved';
+    root.dataset.motionState = 'idle';
+    root.dataset.motionTrack = first.kind;
+    trigger.setAttribute('aria-label', first.kind === 'film' ? '换一部' : '换一本');
+    if (actionLabel) actionLabel.textContent = first.kind === 'film' ? '换一部' : '换一本';
   }
 
-  triggers.forEach((button) => button.addEventListener('click', chooseRandom));
+  trigger.addEventListener('click', chooseRandom);
   previous?.addEventListener('click', () => moveHistory(-1));
   next?.addEventListener('click', () => moveHistory(1));
   window.addEventListener('aftersound:random-request', chooseRandom);
-  void reducedMotion;
   initialize();
 </script>
 
@@ -235,7 +250,7 @@ function kindLabel(kind: string) {
   .home__history button { border: 0; padding: 0; background: transparent; color: inherit; }
   .home__history button:not(:disabled):hover { color: var(--vermilion); }
   .home__history button:disabled { cursor: not-allowed; opacity: .35; }
-  .home__cover-wrap { width: min(100%, 25rem); justify-self: end; }
+  .home__cover-wrap { position: relative; width: min(100%, 25rem); justify-self: end; }
   .home__cover { position: relative; overflow: hidden; aspect-ratio: 2 / 3; background: var(--cover-bg); color: var(--paper); }
   .home__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .home__cover-type { display: flex; height: 100%; flex-direction: column; padding: 1.4rem; background: var(--cover-bg); }
@@ -250,4 +265,40 @@ function kindLabel(kind: string) {
   .home__manifesto p { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 1rem; }
   .home__manifesto span { font-size: .65rem; }
   @media (max-width: 700px) { .home__hero { grid-template-columns: 1fr; min-height: auto; gap: 3rem; } .home__cover-wrap { width: min(72vw, 20rem); justify-self: start; } .home__manifesto { align-items: flex-start; flex-direction: column; gap: .6rem; } }
+
+  /* Shared 0 → 2160ms track. Each adapter only changes the tactile layer. */
+  .home { position: relative; isolation: isolate; --deceleration-ease: cubic-bezier(.12, .78, .08, 1); }
+  .home::before { position: fixed; z-index: 5; inset: 0; pointer-events: none; background: var(--blackout); content: ''; opacity: 0; }
+  .home > * { position: relative; z-index: 1; }
+  .home.is-animating::before { animation: motion-blackout 2160ms linear both; }
+  .home.is-animating[data-motion-track='film'] .home__cover-wrap::before,
+  .home.is-animating[data-motion-track='book'] .home__cover-wrap::before { position: absolute; z-index: 3; inset: 0; pointer-events: none; content: ''; opacity: 0; }
+  .home.is-animating[data-motion-track='film'] .home__cover-wrap::before { background: repeating-linear-gradient(to right, rgba(243,237,224,.4) 0 2.1rem, transparent 2.1rem 4.2rem); animation: film-pass 720ms steps(18, end) 180ms 1 both; }
+  .home.is-animating[data-motion-track='book'] .home__cover-wrap::before { background-image: radial-gradient(rgba(216,204,184,.2) 0 1px, transparent 1px); background-size: 5px 5px; animation: paper-riffle 720ms steps(18, end) 180ms 1 both; }
+  .home.is-animating[data-motion-track='film'] .home__cover-wrap::after { position: absolute; z-index: 4; top: 30%; left: 50%; width: 2.75rem; height: 4.25rem; border: 1px solid #6a6257; pointer-events: none; content: ''; opacity: 0; transform: translateX(-50%); animation: gate-on 2160ms linear both; }
+  .home.is-animating[data-motion-track='book'] .home__cover-wrap::after { position: absolute; z-index: 4; inset: 0; border: 1px dashed rgba(240,222,188,.65); pointer-events: none; content: ''; opacity: 0; animation: slot-settle 2160ms linear both; }
+  .home.is-animating[data-motion-track='film'] .home__cover-wrap::after { box-shadow: inset 0 0 0 1px transparent; }
+  .home.is-animating[data-motion-track='film'] .home__cover,
+  .home.is-animating[data-motion-track='book'] .home__cover { animation: cover-reveal 2160ms linear both; }
+  .home.is-animating .home__copy { animation: copy-reveal 2160ms linear both; }
+  .home.is-animating[data-motion-track='film'] .home__cover { box-shadow: inset 0 0 4rem rgba(0,0,0,.58); }
+  .home.is-animating[data-motion-track='film'] .home__cover img { animation: film-image-reveal 2160ms linear both; }
+  .home.is-animating[data-motion-track='book'] .home__cover-type { background-image: radial-gradient(rgba(216,204,184,.12) 0 1px, transparent 1px); background-size: 5px 5px; }
+  .home.is-animating[data-motion-track='film'] .home__cover-wrap::before { mix-blend-mode: screen; }
+  .home.is-reduced .home__hero { animation: reduced-crossfade 150ms ease both; }
+  .motion-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  @keyframes motion-blackout { 0%, 8.333% { opacity: 0; } 12% { opacity: .65; } 69% { opacity: .65; } 100% { opacity: 0; } }
+  @keyframes film-pass { 0% { opacity: 0; transform: translateX(-90%); } 8% { opacity: .38; } 92% { opacity: .38; } 100% { opacity: 0; transform: translateX(90%); } }
+  @keyframes paper-riffle { 0% { opacity: 0; transform: translateX(-1.5rem) rotate(-3deg); } 10% { opacity: .45; } 90% { opacity: .45; } 100% { opacity: 0; transform: translateX(1.5rem) rotate(3deg); } }
+  @keyframes gate-on { 0%, 8.333% { opacity: 0; transform: translateX(-50%); } 12% { opacity: 1; transform: translateX(-50%) translateY(0); } 20% { opacity: 1; transform: translateX(-50%) translateY(.5px); } 28% { opacity: 1; transform: translateX(-50%) translateY(-.5px); } 36% { opacity: 1; transform: translateX(-50%) translateY(.5px); } 69% { opacity: 1; transform: translateX(-50%) translateY(0); } 70% { opacity: .82; transform: translateX(-50%); } 100% { opacity: 0; transform: translateX(-50%); } }
+  @keyframes slot-settle { 0%, 8.333% { opacity: 0; transform: translateY(-.4rem); } 12%, 69% { opacity: .7; transform: translateY(0); } 67.59% { transform: translateY(.4rem); } 73.15% { transform: translateY(0); } 100% { opacity: 0; } }
+  @keyframes cover-reveal { 0%, 8.333% { filter: blur(0); opacity: 1; transform: translateY(0) scale(1); } 12% { filter: blur(8px); opacity: .42; transform: translateY(-.5rem) scale(1.04); } 41.666% { filter: blur(8px); opacity: .48; transform: translateY(-.25rem) scale(1.04); } 67.13% { filter: blur(0); opacity: 1; transform: translateY(0) scale(1.04); } 67.59% { transform: translateY(6px) scale(1.04); } 73.15% { transform: translateY(0) scale(1.04); } 100% { filter: blur(0); opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes film-image-reveal { 0%, 41.666% { filter: blur(8px); } 67.13% { filter: blur(0); } 100% { filter: blur(0); } }
+  @keyframes copy-reveal { 0%, 69.44% { opacity: .35; transform: translateY(8px); } 76% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(0); } }
+  @keyframes reduced-crossfade { from { opacity: .35; } to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home.is-animating::before, .home.is-animating .home__cover-wrap::before, .home.is-animating .home__cover-wrap::after, .home.is-animating .home__cover, .home.is-animating .home__cover img, .home.is-animating .home__copy { animation: none; }
+  }
 </style>

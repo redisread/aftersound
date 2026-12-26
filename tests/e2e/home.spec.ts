@@ -22,3 +22,23 @@ test('work detail has five-line section and douban link', async ({ page }) => {
   await expect(page.locator('.quote-item')).toHaveCount(4);
   await expect(page.getByRole('link', { name: /去豆瓣看看/ })).toHaveAttribute('target', '_blank');
 });
+
+test('random motion updates busy label and announces the settled target', async ({ page }) => {
+  await page.goto('/');
+  const trigger = page.locator('[data-random-trigger]');
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-label', /放映中…|翻页中…/);
+  await expect(page.locator('[data-random-root]')).toHaveAttribute('data-random-stage', 'resolved', { timeout: 4_000 });
+  await expect(page.locator('[data-motion-status]')).toHaveText(/^已换到《.+》$/);
+  await expect(trigger).toHaveAttribute('aria-label', /换一部|换一本/);
+});
+
+test('reduced motion crossfades and announces within the short path', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const trigger = page.locator('[data-random-trigger]');
+  await trigger.click();
+  await expect(page.locator('[data-random-root]')).toHaveAttribute('data-random-stage', 'resolved', { timeout: 1_000 });
+  await expect(page.locator('[data-motion-status]')).toHaveText(/^已换到《.+》$/);
+  await expect(trigger).toHaveAttribute('aria-label', /换一部|换一本/);
+});
