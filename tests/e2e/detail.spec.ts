@@ -17,7 +17,7 @@ test.describe('work details', () => {
 
     const douban = page.getByRole('link', { name: /去豆瓣看看/ });
     await expect(douban).toHaveAttribute('target', '_blank');
-    await expect(douban).toHaveAttribute('href', /douban\.com\/search\?q=/);
+    await expect(douban).toHaveAttribute('href', /^https:\/\/search\.douban\.com\/movie\/subject_search\?search_text=.*&cat=1002$/);
   });
 
   test('book detail renders book metadata, people, source attribution, and fallback', async ({ page }) => {
@@ -31,6 +31,8 @@ test.describe('work details', () => {
     await expect(page.getByRole('heading', { name: '人物' })).toBeVisible();
     await expect(page.locator('.people li')).toHaveCount(1);
     await expect(page.locator('.quote-item').first().locator('p')).toHaveText('乔治·奥威尔 · 第一部');
-    await expect(page.getByRole('link', { name: /去豆瓣看看/ })).toHaveAttribute('target', '_blank');
+    const douban = page.getByRole('link', { name: /去豆瓣看看/ });
+    await expect(douban).toHaveAttribute('target', '_blank');
+    await expect(douban).toHaveAttribute('href', /^https:\/\/search\.douban\.com\/book\/subject_search\?search_text=.*&cat=1001$/);
   });
 });

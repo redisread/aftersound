@@ -37,8 +37,10 @@ export function getWorksByKind(kind: WorkKind): Work[] {
 
 export function getDoubanSearchUrl(work: Work): string {
   if (work.doubanUrl) return work.doubanUrl;
-  const detail = work.kind === 'film' ? work.creator.name : work.creator.name;
-  return `https://www.douban.com/search?q=${encodeURIComponent(`${work.title} ${detail}`)}`;
+  const query = encodeURIComponent(`${work.title} ${work.creator.name}`);
+  if (work.kind === 'film') return `https://search.douban.com/movie/subject_search?search_text=${query}&cat=1002`;
+  if (work.kind === 'book') return `https://search.douban.com/book/subject_search?search_text=${query}&cat=1001`;
+  return `https://www.douban.com/search?q=${query}`;
 }
 
 export function workSearchText(work: Work): string {
