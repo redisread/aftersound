@@ -1,0 +1,61 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import WorkCover from '../../components/WorkCover.astro';
+import QuoteList from '../../components/QuoteList.astro';
+import { getDoubanSearchUrl, works } from '../../data/works';
+
+export function getStaticPaths() {
+  return works.map((work) => ({ params: { id: work.id }, props: { work } }));
+}
+
+const { work } = Astro.props;
+const kindLabel = work.kind === 'film' ? '电影' : work.kind === 'book' ? '书' : '音乐';
+const creatorLabel = work.kind === 'film' ? '导演' : work.kind === 'book' ? '作者' : '音乐人';
+const previous = works[(works.indexOf(work) - 1 + works.length) % works.length];
+const next = works[(works.indexOf(work) + 1) % works.length];
+---
+<Layout title={`${work.title} · 余响`} description={work.synopsis} image={work.cover.url}>
+  <SiteHeader />
+  <main>
+    <section class="detail page-shell">
+      <div class="detail__cover"><WorkCover work={work} eager /></div>
+      <div class="detail__copy">
+        <div class="detail__top"><span class:list={['pill', `pill--${work.kind}`]}>{kindLabel}</span><span class="meta">{work.year} / {work.rating.toFixed(1)} 豆瓣</span></div>
+        <h1 class="display">{work.title}</h1>
+        {work.titleOriginal && <p class="detail__original">{work.titleOriginal}</p>}
+        <p class="detail__meta">{creatorLabel} · {work.creator.name}<br />{work.genres.join(' / ')}{work.meta?.duration ? ` · ${work.meta.duration} 分钟` : ''}{work.meta?.pages ? ` · ${work.meta.pages} 页` : ''}</p>
+        <div class="detail__rule"></div>
+        <h2>故事</h2>
+        <p class="detail__synopsis" data-story>{work.synopsis}</p>
+        <h2>{work.kind === 'film' ? '主演' : '人物'}</h2>
+        <ul class="people">{work.people.map((person) => <li><strong>{person.name}</strong><span>{person.role}</span></li>)}</ul>
+        <div class="detail__actions"><a class="btn btn--solid" href={getDoubanSearchUrl(work)} target="_blank" rel="noopener noreferrer">去豆瓣看看 ↗</a><a class="btn btn--ghost" href="#quotes">看五句话 ↓</a></div>
+      </div>
+    </section>
+    <div id="quotes"><QuoteList work={work} /></div>
+    <nav class="detail-nav page-shell" aria-label="切换作品"><a href={`/work/${previous.id}/`}><span>← 上一部</span><strong>{previous.title}</strong></a><a href="/browse/"><span>返回导航</span><strong>全部作品</strong></a><a href={`/work/${next.id}/`}><span>下一部 →</span><strong>{next.title}</strong></a></nav>
+  </main>
+  <footer class="site-footer"><span>© {new Date().getFullYear()} AFTERSOUND</span><span>{kindLabel} · {work.title}</span><a href="/">随机</a></footer>
+</Layout>
+
+<style>
+  .detail { display: grid; grid-template-columns: minmax(16rem, .7fr) minmax(0, 1.3fr); align-items: center; gap: clamp(3rem, 9vw, 9rem); padding-top: clamp(4rem, 9vw, 8rem); padding-bottom: clamp(5rem, 10vw, 9rem); }
+  .detail__cover { width: min(100%, 26rem); }
+  .detail__copy { max-width: 38rem; }
+  .detail__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .detail h1 { margin: 1.6rem 0 0; font-size: clamp(3.2rem, 7vw, 6.5rem); }
+  .detail__original { margin: .8rem 0 0; color: var(--muted); font-family: var(--latin); font-size: 1.2rem; font-style: italic; }
+  .detail__meta { margin: 1.2rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.9; }
+  .detail__rule { width: 3rem; height: 2px; margin: 2.5rem 0 2rem; background: var(--vermilion); }
+  .detail h2 { margin: 1.7rem 0 .5rem; font-family: var(--serif); font-size: 1rem; font-weight: 600; }
+  .detail__synopsis { max-width: 34rem; margin: 0; color: var(--muted); font-family: var(--serif); font-size: 1rem; line-height: 1.9; }
+  .people { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+  .people li { display: grid; gap: .08rem; } .people strong { font-family: var(--serif); font-size: .92rem; font-weight: 500; } .people span { color: var(--muted); font-size: .7rem; }
+  .detail__actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2.5rem; }
+  .detail-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 2rem; padding-bottom: 4rem; }
+  .detail-nav a { display: grid; gap: .35rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .detail-nav a:nth-child(2) { text-align: center; } .detail-nav a:last-child { text-align: right; }
+  .detail-nav span { color: var(--muted); font-family: var(--mono); font-size: .63rem; } .detail-nav strong { font-family: var(--serif); font-size: .95rem; font-weight: 500; }
+  @media (max-width: 700px) { .detail { grid-template-columns: 1fr; gap: 3rem; } .detail__cover { width: min(72vw, 20rem); } .detail-nav { grid-template-columns: 1fr 1fr; } .detail-nav a:nth-child(2) { display: none; } .detail-nav a:last-child { text-align: right; } }
+</style>

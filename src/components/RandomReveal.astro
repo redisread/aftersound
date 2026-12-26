@@ -1,0 +1,26 @@
+<div class="random-reveal" data-random-reveal aria-hidden="true">
+  <div class="random-reveal__frame">
+    <span class="random-reveal__label">AFTERSOUND / RANDOM</span>
+    <strong data-random-title>换一部，换一本。</strong>
+    <span class="random-reveal__film" aria-hidden="true"></span>
+  </div>
+</div>
+
+<style>
+  .random-reveal { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; background: rgba(20, 18, 15, .96); color: var(--paper); opacity: 0; pointer-events: none; transition: opacity 150ms ease; }
+  .random-reveal.is-active { opacity: 1; pointer-events: auto; }
+  .random-reveal__frame { position: relative; display: grid; place-items: center; gap: 1rem; width: min(82vw, 30rem); padding: 3rem 1.5rem; border: 1px solid #534b40; overflow: hidden; text-align: center; }
+  .random-reveal__frame::before, .random-reveal__frame::after { position: absolute; right: 0; left: 0; height: 1px; background: var(--vermilion); content: ''; opacity: .65; }
+  .random-reveal__frame::before { top: 28%; } .random-reveal__frame::after { bottom: 28%; }
+  .random-reveal__label { color: var(--tungsten); font-family: var(--mono); font-size: .65rem; letter-spacing: .18em; }
+  .random-reveal__frame strong { font-family: var(--serif); font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 500; }
+  .random-reveal__film { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 35px, rgba(255,255,255,.04) 35px 36px); mix-blend-mode: screen; }
+  .random-reveal.is-playing .random-reveal__frame { animation: gate .9s steps(8, end) both; }
+  .random-reveal.is-playing .random-reveal__film { animation: film-pass 1s linear infinite; }
+  @keyframes gate { 0% { transform: scale(.94); filter: brightness(.6); } 55% { transform: scale(1.02); filter: brightness(1.35); } 100% { transform: scale(1); filter: brightness(1); } }
+  @keyframes film-pass { to { transform: translateX(36px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .random-reveal { transition: opacity 150ms ease !important; }
+    .random-reveal.is-playing .random-reveal__frame, .random-reveal.is-playing .random-reveal__film { animation: none; }
+  }
+</style>

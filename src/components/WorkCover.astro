@@ -1,0 +1,33 @@
+---
+import type { Work } from '../schemas/work';
+interface Props { work: Work; eager?: boolean; class?: string; }
+const { work, eager = false, class: className = '' } = Astro.props;
+const isBook = work.kind === 'book';
+---
+<div class:list={['work-cover', `work-cover--${work.kind}`, className]} style={`--cover-bg: ${work.cover.bg}`}>
+  {isBook ? (
+    <div class="work-cover__type">
+      <span class="work-cover__small">余响 · BOOK {work.year}</span>
+      <strong>{work.cover.title ?? work.title}</strong>
+      <span>{work.cover.author ?? work.creator.name}</span>
+      <i aria-hidden="true">·</i>
+    </div>
+  ) : work.cover.url ? (
+    <img src={work.cover.url} alt={`《${work.title}》封面`} loading={eager ? 'eager' : 'lazy'} width="600" height="900" />
+  ) : (
+    <div class="work-cover__type"><strong>{work.title}</strong><span>{work.creator.name}</span></div>
+  )}
+  <span class="work-cover__kind" aria-hidden="true">{isBook ? '书' : '影'}</span>
+</div>
+
+<style>
+  .work-cover { position: relative; overflow: hidden; aspect-ratio: 2 / 3; background: var(--cover-bg); color: var(--paper); }
+  .work-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .work-cover:hover img { transform: scale(1.04); }
+  .work-cover__type { display: flex; height: 100%; flex-direction: column; padding: 1.4rem; background: var(--cover-bg); }
+  .work-cover__type strong { margin: auto 0 .6rem; font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 600; line-height: 1.25; }
+  .work-cover__type span:not(.work-cover__small) { font-family: var(--serif); font-size: .9rem; opacity: .78; }
+  .work-cover__small { color: var(--tungsten); font-family: var(--mono); font-size: .55rem; letter-spacing: .1em; }
+  .work-cover__type i { margin-top: 1.5rem; color: var(--vermilion); font-size: 2rem; font-style: normal; }
+  .work-cover__kind { position: absolute; top: .8rem; left: .8rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid currentColor; border-radius: 50%; color: var(--paper); font-family: var(--serif); font-size: .72rem; }
+</style>

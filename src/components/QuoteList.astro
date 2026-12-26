@@ -1,0 +1,33 @@
+---
+import type { Work } from '../schemas/work';
+import { quoteAttribution } from '../data/works';
+interface Props { work: Work; }
+const { work } = Astro.props;
+---
+<section class="quote-section" aria-labelledby="quotes-title">
+  <div class="page-shell">
+    <p class="eyebrow">THE AFTERSOUND / {work.quotes.length} LINES</p>
+    <h2 id="quotes-title" class="display">五句话，留在心里。</h2>
+    <ol class="quote-list">
+      {work.quotes.map((quote, index) => (
+        <li class="quote-item">
+          <span class="quote-item__number">0{index + 1}</span>
+          <blockquote>“{quote.text}”</blockquote>
+          <p data-quote-attribution>{quoteAttribution(work, quote)}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .quote-section { padding: clamp(4rem, 10vw, 9rem) 0; background: var(--blackout); color: var(--paper); }
+  .quote-section .eyebrow { color: var(--tungsten); }
+  .quote-section h2 { margin: 1rem 0 3.5rem; color: var(--paper); font-size: clamp(2.4rem, 6vw, 4.8rem); }
+  .quote-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; margin: 0; padding: 0; list-style: none; }
+  .quote-item { display: grid; grid-template-columns: 2.5rem 1fr; gap: .8rem; padding: 1.6rem 0 2rem; border-top: 1px solid #3d3730; }
+  .quote-item__number { color: var(--vermilion); font-family: var(--mono); font-size: .67rem; letter-spacing: .08em; }
+  .quote-item blockquote { grid-column: 2; margin: 0; font-family: var(--serif); font-size: clamp(1.2rem, 2.4vw, 1.65rem); line-height: 1.7; }
+  .quote-item p { grid-column: 2; margin: .8rem 0 0; color: #9d9487; font-size: .75rem; }
+  @media (max-width: 650px) { .quote-list { grid-template-columns: 1fr; } }
+</style>

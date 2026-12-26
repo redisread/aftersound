@@ -1,0 +1,191 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import WorkCover from '../components/WorkCover.astro';
+import RandomReveal from '../components/RandomReveal.astro';
+import { works } from '../data/works';
+
+const current = works[0];
+const kindLabel = current.kind === 'film' ? '正在放映' : '正在翻阅';
+const actionLabel = current.kind === 'film' ? '换一部' : '换一本';
+const homeWorks = works.map((work) => ({
+  id: work.id,
+  kind: work.kind,
+  title: work.title,
+  titleOriginal: work.titleOriginal,
+  creator: work.creator,
+  year: work.year,
+  genres: work.genres,
+  cover: work.cover,
+  synopsis: work.synopsis,
+  quote: work.quotes[0]?.text ?? '',
+  speaker: work.quotes[0]?.speaker ?? work.creator.name,
+  quoteCount: work.quotes.length,
+}));
+---
+<Layout title={`余响 · ${current.title}`} description="书、电影与音乐里的五句话。散场之后，还在响的话。" image={current.cover.url}>
+  <SiteHeader current="random" />
+  <main class="home page-shell">
+    <section class="home__hero" aria-labelledby="home-title">
+      <div class="home__copy">
+        <p class="eyebrow">AFTERSOUND / RANDOM DRAW</p>
+        <p class="home__kicker" data-home-kind>{kindLabel}</p>
+        <h1 id="home-title" class="display" data-home-title>{current.title}</h1>
+        <p class="home__original" data-home-original>{current.titleOriginal}</p>
+        <p class="home__meta" data-home-meta>{current.creator.role} · {current.creator.name} · {current.year} · {current.genres.join(' / ')}</p>
+        <div class="home__rule"></div>
+        <blockquote class="home__quote">“<span data-home-quote>{current.quotes[0]?.text}</span>”<cite data-home-speaker>{current.quotes[0]?.speaker ?? current.creator.name}</cite></blockquote>
+        <div class="home__actions">
+          <a class="btn btn--solid" data-home-detail href={`/work/${current.id}/`}>进入作品 <span aria-hidden="true">↗</span></a>
+          <button class="btn btn--ghost" type="button" data-random-trigger aria-label={actionLabel}>{actionLabel} <span data-action-mark aria-hidden="true">✦</span></button>
+          <div class="home__sequence" role="group" aria-label="切换作品">
+            <button type="button" data-home-prev>← 上一部</button>
+            <button type="button" data-home-next>下一部 →</button>
+          </div>
+        </div>
+      </div>
+      <div class="home__cover-wrap">
+        <WorkCover work={current} eager class="home__cover" />
+        <div class="home__caption"><span data-home-caption>{current.kind === 'film' ? 'FILM' : 'BOOK'} / 01</span><span><span data-home-quote-count>{current.quotes.length}</span> 句话</span></div>
+      </div>
+    </section>
+    <section class="home__manifesto" aria-label="余响介绍">
+      <p>一部作品，一点余响。</p>
+      <span>从散场或合上书页开始，思考还会继续。</span>
+    </section>
+  </main>
+  <p class="sr-only" data-random-live aria-live="polite"></p>
+  <footer class="site-footer"><span>© {new Date().getFullYear()} AFTERSOUND</span><span>书 · 电影 · 五句话</span><a href="/about/">关于</a></footer>
+  <RandomReveal />
+</Layout>
+
+<script define:vars={{ homeWorks }}>
+  const works = homeWorks;
+  const triggers = [...document.querySelectorAll('[data-random-trigger]')];
+  const reveal = document.querySelector('[data-random-reveal]');
+  const revealTitle = document.querySelector('[data-random-title]');
+  const live = document.querySelector('[data-random-live]');
+  const homeTitle = document.querySelector('[data-home-title]');
+  const homeOriginal = document.querySelector('[data-home-original]');
+  const homeKind = document.querySelector('[data-home-kind]');
+  const homeMeta = document.querySelector('[data-home-meta]');
+  const homeQuote = document.querySelector('[data-home-quote]');
+  const homeSpeaker = document.querySelector('[data-home-speaker]');
+  const homeDetail = document.querySelector('[data-home-detail]');
+  const homeCover = document.querySelector('.home__cover');
+  const homeCaption = document.querySelector('[data-home-caption]');
+  const homeQuoteCount = document.querySelector('[data-home-quote-count]');
+  const previous = document.querySelector('[data-home-prev]');
+  const next = document.querySelector('[data-home-next]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let currentIndex = 0;
+  let busy = false;
+
+  function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character] ?? character));
+  }
+
+  function renderCover(work) {
+    if (!homeCover) return;
+    homeCover.style.setProperty('--cover-bg', work.cover.bg);
+    homeCover.classList.toggle('work-cover--film', work.kind === 'film');
+    homeCover.classList.toggle('work-cover--book', work.kind === 'book');
+    const coverBody = work.kind === 'film' && work.cover.url
+      ? `<img src="${escapeHtml(work.cover.url)}" alt="《${escapeHtml(work.title)}》封面" loading="eager" width="600" height="900">`
+      : `<div class="work-cover__type"><span class="work-cover__small">余响 · ${work.kind === 'film' ? 'FILM' : 'BOOK'} ${work.year}</span><strong>${escapeHtml(work.cover.title ?? work.title)}</strong><span>${escapeHtml(work.cover.author ?? work.creator.name)}</span><i aria-hidden="true">·</i></div>`;
+    homeCover.innerHTML = `${coverBody}<span class="work-cover__kind" aria-hidden="true">${work.kind === 'film' ? '影' : '书'}</span>`;
+  }
+
+  function applyWork(index) {
+    currentIndex = (index + works.length) % works.length;
+    const work = works[currentIndex];
+    const isFilm = work.kind === 'film';
+    if (homeTitle) homeTitle.textContent = work.title;
+    if (homeOriginal) { homeOriginal.textContent = work.titleOriginal ?? ''; homeOriginal.hidden = !work.titleOriginal; }
+    if (homeKind) homeKind.textContent = isFilm ? '正在放映' : '正在翻阅';
+    if (homeMeta) homeMeta.textContent = `${work.creator.role} · ${work.creator.name} · ${work.year} · ${work.genres.join(' / ')}`;
+    if (homeQuote) homeQuote.textContent = work.quote;
+    if (homeSpeaker) homeSpeaker.textContent = work.speaker;
+    if (homeDetail) homeDetail.href = `/work/${work.id}/`;
+    if (homeCaption) homeCaption.textContent = `${isFilm ? 'FILM' : 'BOOK'} / ${String(currentIndex + 1).padStart(2, '0')}`;
+    if (homeQuoteCount) homeQuoteCount.textContent = String(work.quoteCount);
+    triggers.forEach((button) => {
+      const label = isFilm ? '换一部' : '换一本';
+      button.setAttribute('aria-label', label);
+      const mark = button.querySelector('[data-action-mark]');
+      if (mark) mark.previousSibling.textContent = `${label} `;
+    });
+    renderCover(work);
+    document.title = `余响 · ${work.title}`;
+  }
+
+  function nextOppositeIndex() {
+    const currentKind = works[currentIndex].kind;
+    const opposite = works.findIndex((work, index) => index > currentIndex && work.kind !== currentKind);
+    return opposite >= 0 ? opposite : works.findIndex((work) => work.kind !== currentKind);
+  }
+
+  function announce(work) {
+    if (live) live.textContent = `已换到《${work.title}》`;
+  }
+
+  function revealWork() {
+    if (busy || !reveal) return;
+    busy = true;
+    const targetIndex = nextOppositeIndex();
+    const target = works[targetIndex];
+    reveal.classList.add('is-active');
+    reveal.classList.toggle('is-reduced', reduced);
+    reveal.setAttribute('aria-hidden', 'false');
+    reveal.setAttribute('data-motion', reduced ? 'reduced' : 'full');
+    reveal.classList.toggle('is-playing', !reduced);
+    revealTitle?.replaceChildren(document.createTextNode(reduced ? `已换到《${target.title}》` : (target.kind === 'film' ? '片门落定……' : '卡片落定……')));
+    triggers.forEach((button) => { button.disabled = true; button.setAttribute('aria-busy', 'true'); });
+    window.setTimeout(() => {
+      applyWork(targetIndex);
+      announce(target);
+      reveal.classList.remove('is-active', 'is-playing', 'is-reduced');
+      reveal.setAttribute('aria-hidden', 'true');
+      triggers.forEach((button) => { button.disabled = false; button.removeAttribute('aria-busy'); });
+      busy = false;
+    }, reduced ? 150 : 2160);
+  }
+
+  function step(offset) {
+    if (busy) return;
+    const targetIndex = (currentIndex + offset + works.length) % works.length;
+    applyWork(targetIndex);
+    announce(works[targetIndex]);
+  }
+
+  triggers.forEach((button) => button.addEventListener('click', revealWork));
+  previous?.addEventListener('click', () => step(-1));
+  next?.addEventListener('click', () => step(1));
+  applyWork(currentIndex);
+</script>
+
+<style>
+  .home { min-height: calc(100dvh - 9rem); }
+  .home__hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(16rem, .85fr); align-items: center; gap: clamp(3rem, 9vw, 9rem); min-height: calc(100dvh - 10rem); padding: clamp(3.5rem, 8vw, 7rem) 0 2rem; }
+  .home__copy { max-width: 42rem; }
+  .home__kicker { margin: 2rem 0 .35rem; color: var(--vermilion); font-family: var(--serif); font-size: 1rem; }
+  .home h1 { margin: 0; font-size: clamp(3.5rem, 9vw, 8rem); }
+  .home__original { margin: 1rem 0 0; color: var(--muted); font-family: var(--latin); font-size: 1.25rem; font-style: italic; }
+  .home__meta { margin: 1.2rem 0 0; color: var(--muted); font-size: .8rem; }
+  .home__rule { width: 3.2rem; height: 2px; margin: clamp(2.2rem, 5vw, 4rem) 0 1.6rem; background: var(--vermilion); }
+  .home__quote { max-width: 35rem; margin: 0; font-family: var(--serif); font-size: clamp(1.25rem, 2.3vw, 1.8rem); line-height: 1.75; }
+  .home__quote cite { display: block; margin-top: .7rem; color: var(--muted); font-size: .8rem; font-style: normal; }
+  .home__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.4rem; }
+  .home__cover-wrap { width: min(100%, 25rem); justify-self: end; }
+  .home__cover { box-shadow: 1.5rem 1.5rem 0 color-mix(in srgb, var(--vermilion) 18%, transparent); }
+  .home__caption, .home__manifesto { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-family: var(--mono); font-size: .64rem; letter-spacing: .06em; }
+  .home__caption { margin-top: 1.1rem; }
+  .home__manifesto { align-items: baseline; padding: 1rem 0 2rem; border-top: 1px solid var(--line); }
+  .home__manifesto p { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 1rem; }
+  .home__manifesto span { font-size: .65rem; }
+  .home__sequence { display: inline-flex; align-items: center; gap: .5rem; }
+  .home__sequence button { border: 0; border-bottom: 1px solid var(--line); padding: .65rem .25rem; background: transparent; color: var(--muted); font-size: .72rem; }
+  .home__sequence button:hover { border-color: var(--ink); color: var(--ink); }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  @media (max-width: 700px) { .home__hero { grid-template-columns: 1fr; min-height: auto; gap: 3rem; } .home__cover-wrap { width: min(72vw, 20rem); justify-self: start; } .home__manifesto { align-items: flex-start; flex-direction: column; gap: .6rem; } }
+</style>
