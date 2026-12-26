@@ -1,0 +1,11 @@
+{
+  "name": "余响 / AFTERSOUND",
+  "short_name": "余响",
+  "description": "书、电影与音乐里的五句话。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3EDE0",
+  "theme_color": "#F3EDE0",
+  "lang": "zh-CN",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

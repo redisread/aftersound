@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { works } from '../data/works';
+---
+<Layout title="导航 · 余响" description="浏览余响收录的电影与书。">
+  <SiteHeader current="browse" />
+  <main class="browse page-shell">
+    <header class="browse__heading">
+      <div><p class="eyebrow">THE GUIDE / {works.length} WORKS</p><h1 class="display">导航</h1><p class="muted">从一部电影，或一本书开始。音乐入口已留在这里，稍后开放。</p></div>
+      <p class="browse__count"><strong data-visible-count>{works.length}</strong><span>部作品</span></p>
+    </header>
+    <div class="browse__tools">
+      <label class="search"><span>寻找一部作品</span><input type="search" placeholder="片名、书名、作者、导演或台词" data-search /></label>
+      <div class="filters" role="group" aria-label="作品类型">
+        <button type="button" class="filter is-active" data-filter="all">全部</button>
+        <button type="button" class="filter" data-filter="film">电影</button>
+        <button type="button" class="filter" data-filter="book">书</button>
+        <button type="button" class="filter filter--disabled" disabled>音乐 · 即将</button>
+      </div>
+    </div>
+    <div class="work-grid" data-grid>
+      {works.map((work, index) => <WorkCard work={work} index={index} />)}
+    </div>
+    <p class="empty" data-empty hidden>没有找到对应的作品。换个关键词试试。</p>
+    <nav class="pagination" aria-label="导航分页"><button type="button" data-prev disabled>← 上一页</button><span data-page>1 / 6</span><button type="button" data-next>下一页 →</button></nav>
+  </main>
+  <footer class="site-footer"><span>© {new Date().getFullYear()} AFTERSOUND</span><span>全部作品，安静地排列在这里</span><a href="/about/">关于</a></footer>
+</Layout>
+
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-work-card]')];
+  const search = document.querySelector<HTMLInputElement>('[data-search]');
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const count = document.querySelector<HTMLElement>('[data-visible-count]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const prev = document.querySelector<HTMLButtonElement>('[data-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-next]');
+  const pageLabel = document.querySelector<HTMLElement>('[data-page]');
+  const pageSize = 24;
+  let page = 1;
+  let kind = 'all';
+  function visibleCards() {
+    const query = search?.value.trim().toLocaleLowerCase() ?? '';
+    return cards.filter((card) => (kind === 'all' || card.dataset.kind === kind) && (!query || (card.dataset.searchText ?? '').toLocaleLowerCase().includes(query)));
+  }
+  function render() {
+    const matching = visibleCards();
+    const pages = Math.max(1, Math.ceil(matching.length / pageSize));
+    page = Math.min(page, pages);
+    const start = (page - 1) * pageSize;
+    cards.forEach((card) => { card.hidden = true; });
+    matching.slice(start, start + pageSize).forEach((card) => { card.hidden = false; });
+    if (count) count.textContent = String(matching.length);
+    if (empty) empty.hidden = matching.length > 0;
+    if (pageLabel) pageLabel.textContent = `${page} / ${pages}`;
+    if (prev) prev.disabled = page <= 1;
+    if (next) next.disabled = page >= pages;
+  }
+  search?.addEventListener('input', () => { page = 1; render(); });
+  filters.forEach((button) => button.addEventListener('click', () => { kind = button.dataset.filter ?? 'all'; page = 1; filters.forEach((item) => item.classList.toggle('is-active', item === button)); render(); }));
+  prev?.addEventListener('click', () => { page -= 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  next?.addEventListener('click', () => { page += 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  render();
+</script>
+
+<style>
+  .browse { padding-top: clamp(3.5rem, 8vw, 6rem); padding-bottom: 5rem; }
+  .browse__heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding-bottom: 3rem; border-bottom: 1px solid var(--line); }
+  .browse h1 { margin: .75rem 0 1rem; font-size: clamp(3.5rem, 9vw, 7rem); }
+  .browse__heading .muted { max-width: 32rem; margin: 0; }
+  .browse__count { display: flex; align-items: baseline; gap: .5rem; margin: 0; color: var(--muted); font-family: var(--mono); font-size: .7rem; }
+  .browse__count strong { color: var(--ink); font-family: var(--serif); font-size: 3.5rem; font-weight: 400; line-height: 1; }
+  .browse__tools { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding: 2rem 0; }
+  .search { display: grid; gap: .45rem; width: min(100%, 28rem); color: var(--muted); font-size: .7rem; letter-spacing: .08em; }
+  .search input { width: 100%; min-height: 2.8rem; border: 1px solid var(--line); padding: .7rem .8rem; background: transparent; color: var(--ink); font-size: .9rem; letter-spacing: 0; }
+  .search input:focus { border-color: var(--ink); outline: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .filter { border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; background: transparent; color: var(--muted); font-size: .72rem; }
+  .filter:hover, .filter.is-active { border-color: var(--ink); color: var(--ink); }
+  .filter.is-active { background: var(--ink); color: var(--paper); }
+  .filter--disabled { cursor: not-allowed; opacity: .5; }
+  .work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem 1.25rem; }
+  .empty { padding: 4rem; color: var(--muted); text-align: center; }
+  .pagination { display: flex; align-items: center; justify-content: center; gap: 1.4rem; margin-top: 3.5rem; color: var(--muted); font-family: var(--mono); font-size: .7rem; }
+  .pagination button { border: 0; background: transparent; color: inherit; }
+  .pagination button:not(:disabled):hover { color: var(--vermilion); }
+  .pagination button:disabled { cursor: not-allowed; opacity: .35; }
+  @media (max-width: 900px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .browse__heading, .browse__tools { align-items: flex-start; flex-direction: column; } .browse__count { flex-direction: row; } .browse__count strong { font-size: 1.4rem; } .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.7rem .8rem; } }
+  @media (max-width: 390px) { .work-grid { grid-template-columns: 1fr; } }
+</style>

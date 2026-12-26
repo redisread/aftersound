@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<Layout title="没有找到 · 余响">
+  <SiteHeader />
+  <main class="missing page-shell"><p class="eyebrow">404 / SILENCE</p><h1 class="display">这段余响<br />暂时不存在。</h1><a class="btn btn--solid" href="/">回到随机 ↗</a></main>
+</Layout>
+<style>.missing { min-height: calc(100dvh - 8rem); padding-top: 15vh; }.missing h1 { margin: 1rem 0 2.5rem; font-size: clamp(3.5rem, 10vw, 8rem); }</style>
