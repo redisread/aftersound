@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F3EDE0" />
+    <title>余响 · AFTERSOUND</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="motion-shell" data-kind="film" data-motion-state="idle">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="余响首页">余响 <span>AFTERSOUND</span></a>
+        <nav aria-label="主导航">
+          <a class="is-current" href="/">随机</a>
+          <a href="/browse">导航</a>
+          <a href="/about">关于</a>
+        </nav>
+      </header>
+
+      <main class="home-content" id="random-home">
+        <section class="work-copy" aria-labelledby="work-title">
+          <p class="eyebrow" id="work-kind">● 正在放映 · 电影</p>
+          <h1 id="work-title">肖申克的救赎</h1>
+          <p class="original" id="work-original">The Shawshank Redemption</p>
+          <p class="metadata" id="work-meta">弗兰克·德拉邦特 · 1994 · 剧情 · 142 分钟 · 豆瓣 9.7</p>
+          <div class="vermilion-rule" aria-hidden="true"></div>
+          <blockquote id="work-quote">“希望是好事，也许是人间至善，而美好的事物永不消逝。”</blockquote>
+          <p class="attribution" id="work-attribution">—— 瑞德 · Red</p>
+          <p class="line-count" id="work-count">05 LINES · 电影《肖申克的救赎》</p>
+          <div class="actions">
+            <a class="button button-primary" id="detail-action" href="/work/shawshank">看简介与五句话 →</a>
+            <button class="button button-secondary" id="random-action" type="button" aria-label="换一部">↻ 换一部</button>
+          </div>
+          <p class="motion-hint" id="motion-hint">点击「换一部」：胶片过片动画</p>
+        </section>
+
+        <aside class="work-visual" aria-label="当前作品封面">
+          <div class="film-gate" aria-hidden="true"><span></span></div>
+          <div class="film-grain" aria-hidden="true"></div>
+          <div class="film-scratches" aria-hidden="true"></div>
+          <div class="motion-flash" aria-hidden="true"></div>
+          <div class="cover film-cover" id="work-cover" aria-label="肖申克的救赎海报">
+            <span class="cover-bar" aria-hidden="true"></span>
+            <span class="cover-sun" aria-hidden="true"></span>
+            <span class="cover-title" id="cover-title">肖申克的<br />救赎</span>
+            <span class="cover-original" id="cover-original">The Shawshank<br />Redemption</span>
+            <span class="cover-meta" id="cover-meta">1994 · FRANK DARABONT</span>
+            <span class="cover-index" id="cover-index">SLIDE 01 / 141</span>
+          </div>
+          <p class="slide-caption" id="slide-caption">余响 · SLIDE 01 / 141</p>
+          <p class="slide-meta" id="slide-meta">电影 · 5 句话 · 豆瓣 9.7</p>
+        </aside>
+      </main>
+
+      <footer class="home-footer">
+        <button class="neighbor" id="previous-work" type="button" aria-label="上一部">
+          <span>← 上一部</span><strong>天堂电影院</strong>
+        </button>
+        <span class="work-position" id="work-position">NO. 01 / 141</span>
+        <button class="neighbor neighbor-next" id="next-work" type="button" aria-label="下一部">
+          <span>下一部 →</span><strong>阿甘正传</strong>
+        </button>
+      </footer>
+    </div>
+
+    <p class="live-region" id="motion-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
