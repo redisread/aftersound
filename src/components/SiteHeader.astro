@@ -13,6 +13,6 @@ const { current } = Astro.props;
       <a href="/browse/" aria-current={current === 'browse' ? 'page' : undefined}>导航</a>
       <a href="/about/" aria-current={current === 'about' ? 'page' : undefined}>关于</a>
     </nav>
-    <button class="header-random" type="button" data-random-trigger>换一部 / 换一本 ↗</button>
+    <a class="header-random" href="/">换一部 / 换一本 ↗</a>
   </div>
 </header>

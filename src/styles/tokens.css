@@ -1,3 +1,5 @@
+@import url('/fonts/fonts.css');
+
 :root {
   --paper: #f3ede0;
   --ink: #1a1712;
@@ -9,8 +11,8 @@
   --white: #fbf8f1;
   --serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --latin: Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --latin: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
@@ -45,12 +47,12 @@ img { max-width: 100%; }
 .display { font-family: var(--serif); font-weight: 600; letter-spacing: -.04em; line-height: .98; }
 .muted { color: var(--muted); }
 .meta { color: var(--muted); font-size: .78rem; }
-.pill { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: .22rem .65rem; color: var(--muted); font-family: var(--mono); font-size: .64rem; letter-spacing: .04em; }
+.pill { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: .22rem .65rem; color: var(--muted); font-family: var(--mono); font-size: .64rem; letter-spacing: .04em; }
 .pill--film { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .pill--book { border-color: var(--ink); color: var(--ink); }
 .pill--soon { color: color-mix(in srgb, var(--muted) 70%, transparent); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 2.8rem; border: 1px solid var(--ink); padding: .65rem 1rem; transition: background .2s, color .2s, border-color .2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 2.8rem; border: 1px solid var(--ink); border-radius: 999px; padding: .65rem 1rem; transition: background .2s, color .2s, border-color .2s; }
 .btn--solid { background: var(--ink); color: var(--paper); }
 .btn--solid:hover { border-color: var(--vermilion); background: var(--vermilion); color: var(--paper); }
 .btn--ghost { border-color: var(--line); color: var(--muted); }

@@ -1,30 +1,57 @@
 ---
-import WorkCover from './WorkCover.astro';
 import type { Work } from '../schemas/work';
+
 interface Props { work: Work; index?: number; }
 const { work, index = 0 } = Astro.props;
 const kindLabel = work.kind === 'film' ? '影' : work.kind === 'book' ? '书' : '音乐';
+const searchText = [
+  work.title,
+  work.titleOriginal,
+  work.creator.name,
+  work.creator.role,
+  ...work.genres,
+  ...work.people.map((person) => `${person.name} ${person.role}`),
+  ...work.quotes.map((quote) => `${quote.text} ${quote.speaker ?? ''} ${quote.source ?? ''}`),
+].filter(Boolean).join(' ');
 ---
-<a class="work-card" href={`/work/${work.id}/`} data-work-card data-kind={work.kind} data-search-text={[
-  work.title, work.titleOriginal, work.creator.name, ...work.genres, ...work.quotes.map((quote) => quote.text),
-].filter(Boolean).join(' ')} style={`--delay: ${Math.min(index * 30, 240)}ms`}>
-  <WorkCover work={work} />
-  <div class="work-card__body">
-    <div class="work-card__top"><span class:list={['pill', `pill--${work.kind}`]}>{kindLabel}</span><span class="meta">{work.year}</span></div>
-    <h2>{work.title}</h2>
-    <p>{work.creator.role} · {work.creator.name}</p>
-    <blockquote>“{work.quotes[0]?.text}”</blockquote>
-  </div>
+<a
+  class="work-card"
+  href={`/work/${work.id}/`}
+  data-work-card
+  data-work-id={work.id}
+  data-kind={work.kind}
+  data-title={work.title}
+  data-creator={work.creator.name}
+  data-year={work.year}
+  data-rating={work.rating.toFixed(1)}
+  data-search-text={searchText}
+  data-cover-url={work.cover.url ?? ''}
+  data-cover-bg={work.cover.bg}
+  data-cover-title={work.cover.title ?? work.title}
+  data-cover-author={work.cover.author ?? work.creator.name}
+  data-quote={work.quotes[0]?.text ?? ''}
+  data-speaker={work.quotes[0]?.speaker ?? work.creator.name}
+  style={`--delay: ${Math.min(index * 18, 180)}ms`}
+>
+  <span class:list={['pill', `pill--${work.kind}`, 'work-card__kind']}>{kindLabel}</span>
+  <span class="work-card__title"><strong>{work.title}</strong>{work.titleOriginal && <em>{work.titleOriginal}</em>}</span>
+  <span class="work-card__meta">{work.creator.name} · {work.year}</span>
+  <blockquote>“{work.quotes[0]?.text}”</blockquote>
 </a>
 
 <style>
-  .work-card { display: block; border-bottom: 1px solid var(--line); padding-bottom: 1rem; opacity: 0; animation: card-in .45s ease var(--delay) forwards; }
-  .work-card:hover { color: var(--ink); }
-  .work-card .work-cover { margin-bottom: 1rem; }
-  .work-card__top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
-  .work-card h2 { margin: .6rem 0 .1rem; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
-  .work-card p { margin: 0; color: var(--muted); font-size: .74rem; }
-  .work-card blockquote { margin: .75rem 0 0; overflow: hidden; color: var(--muted); font-family: var(--serif); font-size: .85rem; line-height: 1.55; text-overflow: ellipsis; white-space: nowrap; }
+  .work-card { display: grid; grid-template-columns: 3.2rem minmax(11rem, 1.1fr) minmax(10rem, .75fr) minmax(14rem, 1.45fr); align-items: center; gap: 1rem; min-height: 5.5rem; border-top: 1px solid var(--line); padding: .9rem .6rem; opacity: 0; animation: card-in .45s ease var(--delay) forwards; }
+  .work-card[hidden] { display: none; }
+  .work-card:last-child { border-bottom: 1px solid var(--line); }
+  .work-card:hover, .work-card:focus-visible { background: color-mix(in srgb, var(--white) 58%, transparent); color: var(--ink); outline: 0; }
+  .work-card__kind { justify-self: start; }
+  .work-card__title { display: grid; gap: .1rem; min-width: 0; }
+  .work-card__title strong { overflow: hidden; font-family: var(--serif); font-size: 1.08rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .work-card__title em { overflow: hidden; color: var(--muted); font-family: var(--latin); font-size: .72rem; font-style: italic; text-overflow: ellipsis; white-space: nowrap; }
+  .work-card__meta { color: var(--muted); font-family: var(--mono); font-size: .66rem; line-height: 1.6; }
+  .work-card blockquote { overflow: hidden; margin: 0; color: var(--muted); font-family: var(--serif); font-size: .84rem; text-overflow: ellipsis; white-space: nowrap; }
   @keyframes card-in { to { opacity: 1; } }
+  @media (max-width: 1023px) { .work-card { grid-template-columns: 3.2rem minmax(0, 1fr) minmax(10rem, .75fr); } .work-card blockquote { grid-column: 2 / -1; } }
+  @media (max-width: 620px) { .work-card { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .45rem .8rem; min-height: 0; padding: .9rem .2rem; } .work-card__meta { grid-column: 2; } .work-card blockquote { grid-column: 2; } .work-card__title strong { font-size: 1rem; } }
   @media (prefers-reduced-motion: reduce) { .work-card { opacity: 1; animation: none; } }
 </style>

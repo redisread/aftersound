@@ -3,6 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { works } from '../data/works';
+
+const initialWork = works[0];
+const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind === 'book' ? '书' : '音乐';
 ---
 <Layout title="导航 · 余响" description="浏览余响收录的电影与书。">
   <SiteHeader current="browse" />
@@ -20,8 +23,30 @@ import { works } from '../data/works';
         <button type="button" class="filter filter--disabled" disabled>音乐 · 即将</button>
       </div>
     </div>
-    <div class="work-grid" data-grid>
-      {works.map((work, index) => <WorkCard work={work} index={index} />)}
+    <div class="browse__content">
+      <div class="work-list" data-grid>
+        {works.map((work, index) => <WorkCard work={work} index={index} />)}
+      </div>
+      <aside class="browse__preview" data-preview aria-label="作品预览" aria-live="polite">
+        <p class="eyebrow">SELECTED WORK</p>
+        <div class="preview-cover" data-preview-cover style={`--cover-bg: ${initialWork.cover.bg}`}>
+          <img data-preview-image src={initialWork.cover.url ?? '/favicon.svg'} alt={`《${initialWork.title}》封面`} loading="lazy" width="600" height="900" hidden={!initialWork.cover.url} />
+          <div class="preview-cover__type" data-preview-type hidden={Boolean(initialWork.cover.url)}>
+            <span class="preview-cover__small" data-preview-cover-small>余响 · BOOK {initialWork.year}</span>
+            <strong data-preview-cover-title>{initialWork.cover.title ?? initialWork.title}</strong>
+            <span data-preview-cover-author>{initialWork.cover.author ?? initialWork.creator.name}</span>
+            <i aria-hidden="true">·</i>
+          </div>
+          <span class="preview-cover__kind" data-preview-kind aria-hidden="true">{initialKindLabel}</span>
+        </div>
+        <div class="preview__body">
+          <span class="pill" class:list={[`pill--${initialWork.kind}`]} data-preview-label>{initialKindLabel}</span>
+          <h2 data-preview-title>{initialWork.title}</h2>
+          <p class="preview__meta" data-preview-meta>{initialWork.creator.name} · {initialWork.year} · {initialWork.rating.toFixed(1)}</p>
+          <blockquote data-preview-quote>“{initialWork.quotes[0]?.text}”</blockquote>
+          <a class="preview__link" data-preview-link href={`/work/${initialWork.id}/`}>进入作品 <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
     </div>
     <p class="empty" data-empty hidden>没有找到对应的作品。换个关键词试试。</p>
     <nav class="pagination" aria-label="导航分页"><button type="button" data-prev disabled>← 上一页</button><span data-page>1 / 6</span><button type="button" data-next>下一页 →</button></nav>
@@ -30,7 +55,7 @@ import { works } from '../data/works';
 </Layout>
 
 <script>
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-work-card]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-work-card]')];
   const search = document.querySelector<HTMLInputElement>('[data-search]');
   const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const count = document.querySelector<HTMLElement>('[data-visible-count]');
@@ -38,30 +63,92 @@ import { works } from '../data/works';
   const prev = document.querySelector<HTMLButtonElement>('[data-prev]');
   const next = document.querySelector<HTMLButtonElement>('[data-next]');
   const pageLabel = document.querySelector<HTMLElement>('[data-page]');
+  const preview = document.querySelector<HTMLElement>('[data-preview]');
+  const previewCover = document.querySelector<HTMLElement>('[data-preview-cover]');
+  const previewImage = document.querySelector<HTMLImageElement>('[data-preview-image]');
+  const previewType = document.querySelector<HTMLElement>('[data-preview-type]');
+  const previewCoverSmall = document.querySelector<HTMLElement>('[data-preview-cover-small]');
+  const previewCoverTitle = document.querySelector<HTMLElement>('[data-preview-cover-title]');
+  const previewCoverAuthor = document.querySelector<HTMLElement>('[data-preview-cover-author]');
+  const previewKind = document.querySelector<HTMLElement>('[data-preview-kind]');
+  const previewLabel = document.querySelector<HTMLElement>('[data-preview-label]');
+  const previewTitle = document.querySelector<HTMLElement>('[data-preview-title]');
+  const previewMeta = document.querySelector<HTMLElement>('[data-preview-meta]');
+  const previewQuote = document.querySelector<HTMLElement>('[data-preview-quote]');
+  const previewLink = document.querySelector<HTMLAnchorElement>('[data-preview-link]');
   const pageSize = 24;
   let page = 1;
   let kind = 'all';
-  function visibleCards() {
-    const query = search?.value.trim().toLocaleLowerCase() ?? '';
-    return cards.filter((card) => (kind === 'all' || card.dataset.kind === kind) && (!query || (card.dataset.searchText ?? '').toLocaleLowerCase().includes(query)));
+  let activeRow = rows[0];
+
+  function kindLabel(value: string) {
+    return value === 'film' ? '影' : value === 'book' ? '书' : '音乐';
   }
+
+  function matchingRows() {
+    const query = search?.value.trim().toLocaleLowerCase() ?? '';
+    return rows.filter((row) => (kind === 'all' || row.dataset.kind === kind) && (!query || (row.dataset.searchText ?? '').toLocaleLowerCase().includes(query)));
+  }
+
+  function setPreview(row: HTMLElement) {
+    if (!row || !preview) return;
+    activeRow?.classList.remove('is-selected');
+    activeRow = row;
+    activeRow.classList.add('is-selected');
+    const rowKind = row.dataset.kind ?? 'book';
+    const label = kindLabel(rowKind);
+    const coverUrl = row.dataset.coverUrl ?? '';
+    preview.dataset.kind = rowKind;
+    previewCover?.style.setProperty('--cover-bg', row.dataset.coverBg ?? '#14120f');
+    if (previewImage) {
+      previewImage.hidden = !coverUrl;
+      previewImage.src = coverUrl || '/favicon.svg';
+      previewImage.alt = `《${row.dataset.title ?? ''}》封面`;
+    }
+    if (previewType) previewType.hidden = Boolean(coverUrl);
+    if (previewCoverSmall) previewCoverSmall.textContent = `余响 · ${rowKind === 'book' ? 'BOOK' : 'FILM'} ${row.dataset.year ?? ''}`;
+    if (previewCoverTitle) previewCoverTitle.textContent = row.dataset.coverTitle ?? row.dataset.title ?? '';
+    if (previewCoverAuthor) previewCoverAuthor.textContent = row.dataset.coverAuthor ?? row.dataset.creator ?? '';
+    if (previewKind) previewKind.textContent = label;
+    if (previewLabel) {
+      previewLabel.textContent = label;
+      previewLabel.className = `pill pill--${rowKind}`;
+    }
+    if (previewTitle) previewTitle.textContent = row.dataset.title ?? '';
+    if (previewMeta) previewMeta.textContent = `${row.dataset.creator ?? ''} · ${row.dataset.year ?? ''} · ${row.dataset.rating ?? ''}`;
+    if (previewQuote) previewQuote.textContent = `“${row.dataset.quote ?? ''}”`;
+    if (previewLink) previewLink.href = `/work/${row.dataset.workId}/`;
+  }
+
   function render() {
-    const matching = visibleCards();
+    const matching = matchingRows();
     const pages = Math.max(1, Math.ceil(matching.length / pageSize));
     page = Math.min(page, pages);
     const start = (page - 1) * pageSize;
-    cards.forEach((card) => { card.hidden = true; });
-    matching.slice(start, start + pageSize).forEach((card) => { card.hidden = false; });
+    rows.forEach((row) => { row.hidden = true; });
+    matching.slice(start, start + pageSize).forEach((row) => { row.hidden = false; });
     if (count) count.textContent = String(matching.length);
     if (empty) empty.hidden = matching.length > 0;
     if (pageLabel) pageLabel.textContent = `${page} / ${pages}`;
     if (prev) prev.disabled = page <= 1;
     if (next) next.disabled = page >= pages;
+    if (matching.length && (activeRow.hidden || !matching.includes(activeRow))) setPreview(matching[0]);
   }
+
+  rows.forEach((row) => {
+    row.addEventListener('mouseenter', () => setPreview(row));
+    row.addEventListener('focus', () => setPreview(row));
+  });
   search?.addEventListener('input', () => { page = 1; render(); });
-  filters.forEach((button) => button.addEventListener('click', () => { kind = button.dataset.filter ?? 'all'; page = 1; filters.forEach((item) => item.classList.toggle('is-active', item === button)); render(); }));
+  filters.forEach((button) => button.addEventListener('click', () => {
+    kind = button.dataset.filter ?? 'all';
+    page = 1;
+    filters.forEach((item) => item.classList.toggle('is-active', item === button));
+    render();
+  }));
   prev?.addEventListener('click', () => { page -= 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   next?.addEventListener('click', () => { page += 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  setPreview(rows[0]);
   render();
 </script>
 
@@ -81,13 +168,26 @@ import { works } from '../data/works';
   .filter:hover, .filter.is-active { border-color: var(--ink); color: var(--ink); }
   .filter.is-active { background: var(--ink); color: var(--paper); }
   .filter--disabled { cursor: not-allowed; opacity: .5; }
-  .work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem 1.25rem; }
+  .browse__content { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(17rem, .65fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .browse__preview { position: sticky; top: 6.5rem; min-width: 0; padding-left: clamp(1rem, 3vw, 2rem); border-left: 1px solid var(--line); }
+  .preview-cover { position: relative; overflow: hidden; width: min(100%, 15rem); aspect-ratio: 2 / 3; margin: 1rem 0 1.5rem; background: var(--cover-bg); color: var(--paper); }
+  .preview-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .preview-cover__type { display: flex; height: 100%; flex-direction: column; padding: 1.2rem; background: var(--cover-bg); }
+  .preview-cover__type strong { margin: auto 0 .5rem; font-family: var(--serif); font-size: clamp(1.25rem, 2.6vw, 2rem); font-weight: 600; line-height: 1.25; }
+  .preview-cover__type span:not(.preview-cover__small) { font-family: var(--serif); font-size: .8rem; opacity: .78; }
+  .preview-cover__small { color: var(--tungsten); font-family: var(--mono); font-size: .5rem; letter-spacing: .08em; }
+  .preview-cover__type i { margin-top: 1.1rem; color: var(--vermilion); font-size: 1.6rem; font-style: normal; }
+  .preview-cover__kind { position: absolute; top: .7rem; left: .7rem; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 1px solid currentColor; border-radius: 50%; color: var(--paper); font-family: var(--serif); font-size: .68rem; }
+  .preview__body h2 { margin: .8rem 0 .25rem; font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 600; }
+  .preview__meta { margin: 0; color: var(--muted); font-family: var(--mono); font-size: .65rem; }
+  .preview__body blockquote { margin: 1.5rem 0; color: var(--muted); font-family: var(--serif); font-size: .95rem; line-height: 1.7; }
+  .preview__link { color: var(--vermilion); font-family: var(--mono); font-size: .68rem; letter-spacing: .04em; }
+  .preview__link:hover { text-decoration: underline; text-underline-offset: .25rem; }
   .empty { padding: 4rem; color: var(--muted); text-align: center; }
   .pagination { display: flex; align-items: center; justify-content: center; gap: 1.4rem; margin-top: 3.5rem; color: var(--muted); font-family: var(--mono); font-size: .7rem; }
   .pagination button { border: 0; background: transparent; color: inherit; }
   .pagination button:not(:disabled):hover { color: var(--vermilion); }
   .pagination button:disabled { cursor: not-allowed; opacity: .35; }
-  @media (max-width: 900px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 700px) { .browse__heading, .browse__tools { align-items: flex-start; flex-direction: column; } .browse__count { flex-direction: row; } .browse__count strong { font-size: 1.4rem; } .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.7rem .8rem; } }
-  @media (max-width: 390px) { .work-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1023px) { .browse__content { display: block; } .browse__preview { display: none; } }
+  @media (max-width: 700px) { .browse__heading, .browse__tools { align-items: flex-start; flex-direction: column; } .browse__count { flex-direction: row; } .browse__count strong { font-size: 1.4rem; } }
 </style>
