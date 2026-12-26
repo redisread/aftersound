@@ -161,6 +161,7 @@ function kindLabel(kind: string) {
     root.dataset.kind = work.kind;
     root.dataset.workId = work.id;
     if (title) title.textContent = work.title;
+    document.title = `余响 · ${work.title}`;
     if (original) {
       original.textContent = work.titleOriginal;
       original.hidden = !work.titleOriginal;
