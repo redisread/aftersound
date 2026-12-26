@@ -25,6 +25,7 @@ export function createMotionController<T extends MotionWork>({
   let busy = false;
   let timers: number[] = [];
   let currentWork: T | undefined;
+  let busyControlStates: boolean[] = [];
 
   const setState = (state: MotionState) => {
     root.dataset.randomStage = state;
@@ -36,7 +37,13 @@ export function createMotionController<T extends MotionWork>({
     const label = button.querySelector<HTMLElement>('[data-random-action-label]');
     if (label) label.textContent = isBusy ? adapter.labels.busy : adapter.labels.idle;
     button.toggleAttribute('disabled', isBusy);
-    busyControls?.forEach((control) => control.toggleAttribute('disabled', isBusy));
+    if (isBusy) {
+      busyControlStates = busyControls?.map((control) => control.disabled) ?? [];
+      busyControls?.forEach((control) => control.toggleAttribute('disabled', true));
+    } else {
+      busyControls?.forEach((control, index) => control.toggleAttribute('disabled', busyControlStates[index] ?? false));
+      busyControlStates = [];
+    }
   };
 
   const clearTimers = () => {
@@ -63,11 +70,11 @@ export function createMotionController<T extends MotionWork>({
     busy = true;
     currentWork = work;
     clearTimers();
-    setButton(adapter, true);
     setState(MOTION_STATES.starting);
     // Resolve the target before adding the animation class. No intermediate random content is shown.
     adapter.prepare(root);
     prepare(work);
+    setButton(adapter, true);
     root.classList.remove('is-animating', 'is-reduced');
     void root.offsetWidth;
 
