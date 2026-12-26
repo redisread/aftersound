@@ -5,12 +5,12 @@ test.describe('browse catalogue', () => {
     await page.goto('/browse/');
   });
 
-  test('renders the mixed 141-work list and keeps music unavailable', async ({ page }) => {
-    await expect(page.locator('[data-work-card]')).toHaveCount(141);
+  test('renders the mixed 136-work list and keeps music unavailable', async ({ page }) => {
+    await expect(page.locator('[data-work-card]')).toHaveCount(136);
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
-    await expect(page.locator('[data-visible-count]')).toHaveText('141');
+    await expect(page.locator('[data-visible-count]')).toHaveText('136');
     await expect(page.locator('.work-list [data-kind="film"]')).toHaveCount(12);
-    await expect(page.locator('.work-list [data-kind="book"]')).toHaveCount(129);
+    await expect(page.locator('.work-list [data-kind="book"]')).toHaveCount(124);
     await expect(page.getByRole('button', { name: '音乐 · 即将' })).toBeDisabled();
   });
 

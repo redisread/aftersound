@@ -7,11 +7,13 @@ function searchWorks(query: string) {
 }
 
 describe('works loader', () => {
-  it('loads all 141 works and splits films from books', () => {
-    expect(works).toHaveLength(141);
+  it('loads all 136 works and splits films from books', () => {
+    expect(works).toHaveLength(136);
     expect(films).toHaveLength(12);
-    expect(books).toHaveLength(129);
-    expect(new Set(works.map((work) => work.id)).size).toBe(141);
+    expect(books).toHaveLength(124);
+    expect(new Set(works.map((work) => work.id)).size).toBe(136);
+    const identities = works.map((work) => `${work.kind}|${work.title}|${work.creator.name}|${work.year}`);
+    expect(new Set(identities).size).toBe(works.length);
     expect(films.every((work) => work.kind === 'film')).toBe(true);
     expect(books.every((work) => work.kind === 'book')).toBe(true);
     expect(works.every((work) => work.kind !== 'music')).toBe(true);
@@ -40,12 +42,24 @@ describe('works loader', () => {
     expect(getDoubanSearchUrl(work)).toBe(work.doubanUrl);
   });
 
-  it('falls back to a Douban search URL when a link is absent', () => {
-    const work = works.find((item) => item.id === 'cinema-paradiso');
-    expect(work).toBeDefined();
-    const url = getDoubanSearchUrl(work!);
-    expect(url.startsWith('https://www.douban.com/search?q=')).toBe(true);
-    expect(decodeURIComponent(new URL(url).searchParams.get('q') ?? '')).toContain(work!.title);
-    expect(decodeURIComponent(new URL(url).searchParams.get('q') ?? '')).toContain(work!.creator.name);
+  it('falls back to a kind-specific Douban search URL when a link is absent', () => {
+    const film = works.find((item) => item.id === 'cinema-paradiso');
+    const book = works.find((item) => item.id === '1984');
+    expect(film).toBeDefined();
+    expect(book).toBeDefined();
+
+    const filmUrl = getDoubanSearchUrl(film!);
+    expect(filmUrl.startsWith('https://search.douban.com/movie/subject_search?')).toBe(true);
+    expect(new URL(filmUrl).searchParams.get('cat')).toBe('1002');
+    const filmQuery = new URL(filmUrl).searchParams.get('search_text') ?? '';
+    expect(filmQuery).toContain(film!.title);
+    expect(filmQuery).toContain(film!.creator.name);
+
+    const bookUrl = getDoubanSearchUrl(book!);
+    expect(bookUrl.startsWith('https://search.douban.com/book/subject_search?')).toBe(true);
+    expect(new URL(bookUrl).searchParams.get('cat')).toBe('1001');
+    const bookQuery = new URL(bookUrl).searchParams.get('search_text') ?? '';
+    expect(bookQuery).toContain(book!.title);
+    expect(bookQuery).toContain(book!.creator.name);
   });
 });
