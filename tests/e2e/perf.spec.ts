@@ -132,7 +132,8 @@ test.describe('performance delivery', () => {
   });
 
   test('browse hides later pages in SSR and loads the next font block on pagination', async ({ browser }) => {
-    const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4321', serviceWorkers: 'block' });
+    const isolatedBrowser = await browser.browserType().launch();
+    const context = await isolatedBrowser.newContext({ baseURL: 'http://127.0.0.1:4321', serviceWorkers: 'block' });
     const page = await context.newPage();
     const fonts = trackFonts(page);
     const navigation = fonts.beginNavigation();
@@ -142,12 +143,7 @@ test.describe('performance delivery', () => {
     const initialResponses = await documentFontResponses(page, fonts, navigation);
     const initialCount = initialResponses.length;
     const initialBytes = totalBytes(initialResponses);
-    const browseState = await page.evaluate(() => ({
-      search: (document.querySelector('[data-search]') as HTMLInputElement | null)?.value,
-      encodedBlocks: document.querySelectorAll('script[data-font-page]').length,
-      activeBlocks: document.querySelectorAll('style[data-fonts][data-font-page]').length,
-    }));
-    expect(initialBytes, `browse state: ${JSON.stringify(browseState)} responses: ${JSON.stringify(initialResponses)}`).toBeLessThan(250 * 1024);
+    expect(initialBytes).toBeLessThan(250 * 1024);
 
     await page.getByRole('button', { name: '下一页' }).click();
     await expect(page.locator('[data-page]')).toHaveText('2 / 6');
@@ -157,6 +153,7 @@ test.describe('performance delivery', () => {
     const visibleTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
     expectCustomSerif(await auditor.fontsFor('[data-work-card]:not([hidden]) .work-card__title strong'), await visibleTitle.textContent());
     await context.close();
+    await isolatedBrowser.close();
   });
 
   test('random work font is injected before the resolved title is shown', async ({ page }) => {
