@@ -349,10 +349,7 @@ function injectHead(html, css, preload, extra = '') {
 }
 
 function injectPagedHead(html, cssPages, preload) {
-  const styles = cssPages.map((css, index) => index
-    ? `<script type="application/octet-stream" data-font-page="${index}">${Buffer.from(css).toString('base64')}</script>`
-    : `<style data-fonts>${css}</style>`
-  ).join('');
+  const styles = cssPages.map((css, index) => `<script type="application/octet-stream" data-font-page="${index}">${Buffer.from(css).toString('base64')}</script>`).join('');
   const addition = `${styles}${preload ? `<link rel="preload" as="font" type="font/woff2" href="${preload}" crossorigin>` : ''}`;
   if (!html.includes('</head>')) throw new Error('HTML 缺少 </head>，无法注入字体。');
   return html.replace('</head>', `${addition}</head>`);
