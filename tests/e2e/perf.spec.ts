@@ -57,9 +57,9 @@ async function documentFontResponses(page: Page, tracker: FontTracker, generatio
     document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]').forEach((link) => {
       if (link.href.endsWith('.woff2')) names.add(link.href);
     });
-    for (const sheet of [...document.styleSheets]) {
+    for (const sheet of [...document.querySelectorAll<HTMLStyleElement>('style[data-fonts]')].map((style) => style.sheet).filter(Boolean)) {
       try {
-        for (const rule of [...sheet.cssRules]) {
+        for (const rule of [...(sheet as CSSStyleSheet).cssRules]) {
           for (const match of rule.cssText.matchAll(/url\(["']?([^)'" ]+)/g)) {
             const url = new URL(match[1], document.baseURI).href;
             if (url.endsWith('.woff2')) names.add(url);
