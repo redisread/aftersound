@@ -7,7 +7,7 @@
 
 ## 1. 产品定位
 
-- 合并 `daily-movie`（12 部电影）与 `daily-book`（129 本去重清理后 124 本书）为同一产品：**余响**，共 136 部作品。
+- 余响收录 12 部电影与 124 本书（去重清理后），共 136 部作品。
 - 当前只支持 `film` 与 `book`；音乐 `music` 在数据模型、导航、索引筛选与动效中预留，本期不实现。
 - 不做 API、不做运行时健康检查路由；静态预渲染 + Cloudflare Workers Static Assets。
 - 不做「为什么看这部」、不做「原始策展笔记 / 编辑的话 / 正文渲染」；每部作品只保留：**简介 + 人物 + 五句话 + 豆瓣**。
@@ -57,7 +57,7 @@ type Work = {
 ```
 
 - 目录：`src/data/works/{film,book}/<id>.md`，frontmatter 存全部字段；`works.ts` 加载并按 `kind` 做 Zod 校验。
-- 迁移来源：`daily-movie`（origin/main 的 12 部电影与 `public/covers/original/douban-*.png` 封面）与 `daily-book`（129 本书，`src/data/books/*.md`；2026-12-27 去重与清理后为 124 本，见 `docs/decisions/2026-12-content-cleanup.md`）。
+- 数据来源：`src/data/works/{film,book}/<id>.md`（12 部电影 + 124 本书；2026-12-27 去重与清理后为 124 本，见 `docs/decisions/2026-12-content-cleanup.md`）；电影封面为本地 `/covers/film/*.webp`。
 - 书的封面使用**版式封面**（深底 `#14120F` + 书名 + 作者 + 朱砂元素），不依赖外链图片；电影海报保留图片，加载失败时回退版式封面。
 - 数据缺口（见 §9）：8 本书不足 5 句；电影侧需补齐到 5 句并加时间码；`doubanUrl` 待补。
 
@@ -132,7 +132,6 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 - push 到 `main`：先 verify，通过后 `npx wrangler deploy --strict`；使用 repo secrets `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`（已在新仓库配置好）。
 - Worker 名 `aftersound`，自定义域名 `aftersound.jiahongw.com`（`jiahongw.com` zone 已确认可用；若后续改用其他域名，只需改 `wrangler.jsonc` 的 routes 与 `Layout.astro` / manifest 里的站点 URL）。
 - 部署后 smoke：`curl -fsS https://aftersound.jiahongw.com/` 返回 200 且包含「余响」。
-- 不保留旧项目的 `daily-movie.jiahongw.com` / `daily-book.jiahongw.com` 路由；旧站待新站验收后再由用户决定下线/重定向时间。
 
 ## 9. 数据待补（内容侧，可与开发并行）
 
@@ -147,6 +146,6 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 
 ## 10. 里程碑
 
-- **P1 合并上线**：脚手架 + 统一模型 + 迁移 136 部作品 + 首页双态 + 导航页 + 详情/五句话 + 双轨动效 + 清理旧 API 与旧文案 + CI 自动部署。
+- **P1 产品上线**：脚手架 + 统一模型 + 收录 136 部作品 + 首页双态 + 导航页 + 详情/五句话 + 双轨动效 + 清理旧 API 与旧文案 + CI 自动部署。
 - **P2 内容补齐**：五句话补齐（书 8 本 + 电影 12 部）与豆瓣链接、RSS 输出（可选）、PWA 复核。
 - **P3 音乐预留**：点亮 `kind: 'music'`、索引筛选、黑胶落针动效、1:1 封面 —— 本期不实现。
