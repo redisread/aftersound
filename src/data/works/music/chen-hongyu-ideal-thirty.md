@@ -10,7 +10,6 @@ year: 2016
 genres:
   - 民谣
   - 华语
-rating: 0
 synopsis: 以克制的编曲容纳时间感的一首歌；它不替人总结青春，只把那些尚未说完的句子放在夜色里。
 cover:
   bg: "linear-gradient(145deg, #29241d, #a47b56, #161310)"

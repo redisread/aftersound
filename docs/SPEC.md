@@ -44,7 +44,7 @@ type Work = {
   creator: { role: string; name: string }; // 导演 / 作者 / 音乐人
   year: number;
   genres: string[];
-  rating: number; // 豆瓣 10 分制
+  rating?: number; // 电影/书为豆瓣 10 分制；音乐省略，不填虚假评分
   synopsis: string; // 简介 ≤ 160 字
   cover: { url?: string; bg?: string; title?: string; author?: string };
   people: { role: string; name: string; avatar?: string }[]; // 主演+角色 / 作者·译者

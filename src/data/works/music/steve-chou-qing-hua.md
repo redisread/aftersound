@@ -10,7 +10,6 @@ year: 2007
 genres:
   - 流行
   - 华语
-rating: 0
 synopsis: 一首以古典意象包裹现代失落的抒情作品；弦乐与人声相互映照，像釉色在光线里慢慢显出来。
 cover:
   bg: "linear-gradient(145deg, #17252a, #497b7e, #0d1417)"

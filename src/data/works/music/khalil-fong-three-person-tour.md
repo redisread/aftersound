@@ -10,7 +10,6 @@ year: 2008
 genres:
   - 流行
   - 华语
-rating: 0
 synopsis: 一首把关系里的空位写成柔软律动的作品；编曲轻盈，但每次停顿都让那份不确定更清楚。
 cover:
   bg: "linear-gradient(145deg, #20201d, #7f805a, #181816)"

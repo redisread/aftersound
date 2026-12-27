@@ -10,7 +10,6 @@ year: 2015
 genres:
   - 摇滚
   - 华语
-rating: 0
 synopsis: 一首把城市边缘写成宽阔公路的作品；失真吉他与人声并行，像天光渐暗时仍不愿靠边停车。
 cover:
   bg: "linear-gradient(145deg, #5a3025, #c17b4c, #1c1716)"

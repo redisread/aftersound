@@ -10,7 +10,6 @@ year: 2008
 genres:
   - 摇滚
   - 华语
-rating: 0
 synopsis: 把远行的冲动做成一首有重量的摇滚歌；它不装饰目的地，真正被留下的是身体继续向前的节奏。
 cover:
   bg: "linear-gradient(145deg, #17191a, #5d5141, #0c0d0d)"

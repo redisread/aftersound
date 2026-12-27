@@ -10,7 +10,6 @@ year: 2001
 genres:
   - 流行
   - 华语
-rating: 0
 synopsis: 旋律把难以说出的部分藏进层层推进的流行编曲；熟悉的节拍在多年之后仍保留着未完成的悬停。
 cover:
   bg: "linear-gradient(145deg, #1b2430, #4c7180, #101519)"

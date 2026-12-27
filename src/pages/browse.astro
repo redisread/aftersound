@@ -42,7 +42,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
         <div class="preview__body">
           <span class="pill" class:list={[`pill--${initialWork.kind}`]} data-preview-label>{initialKindLabel}</span>
           <h2 data-preview-title>{initialWork.title}</h2>
-          <p class="preview__meta" data-preview-meta>{initialWork.creator.name} · {initialWork.year} · {initialWork.rating.toFixed(1)}</p>
+          <p class="preview__meta" data-preview-meta>{initialWork.creator.name} · {initialWork.year}{initialWork.rating !== undefined ? ` · ${initialWork.rating.toFixed(1)}` : ''}</p>
           <blockquote data-preview-quote>“{initialWork.quotes[0]?.text}”</blockquote>
           <a class="preview__link" data-preview-link href={`/work/${initialWork.id}/`}>进入作品 <span aria-hidden="true">↗</span></a>
         </div>

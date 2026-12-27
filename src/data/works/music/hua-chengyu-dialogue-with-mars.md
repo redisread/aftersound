@@ -10,7 +10,6 @@ year: 2019
 genres:
   - 流行
   - 华语
-rating: 0
 synopsis: 电子声场与人声共同搭起一间陌生的房间；它既有舞台的尺度，也保留着一个人对远方发问时的脆弱。
 cover:
   bg: "linear-gradient(145deg, #321c31, #9b4d6c, #15111b)"

@@ -10,7 +10,6 @@ year: 2022
 genres:
   - 民谣
   - 华语
-rating: 0
 synopsis: 一首把私人记忆放进辽阔声场的民谣；旋律不急着抵达，像在暮色里把旧地址重新念一遍。
 cover:
   bg: "linear-gradient(145deg, #2a211c, #7b4c3e, #151210)"

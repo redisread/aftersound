@@ -5,6 +5,13 @@ import WorkCover from '../../components/WorkCover.astro';
 import QuoteList from '../../components/QuoteList.astro';
 import { getDoubanSearchUrl, works } from '../../data/works';
 
+function formatDuration(work: typeof works[number]) {
+  const duration = work.meta?.duration;
+  if (!duration) return '';
+  if (work.kind !== 'music') return `${duration} 分钟`;
+  return `${String(Math.floor(duration / 60)).padStart(2, '0')}:${String(duration % 60).padStart(2, '0')}`;
+}
+
 export function getStaticPaths() {
   return works.map((work) => ({ params: { id: work.id }, props: { work } }));
 }
@@ -14,6 +21,9 @@ const kindLabel = work.kind === 'film' ? '电影' : work.kind === 'book' ? '书'
 const creatorLabel = work.kind === 'film' ? '导演' : work.kind === 'book' ? '作者' : '音乐人';
 const previous = works[(works.indexOf(work) - 1 + works.length) % works.length];
 const next = works[(works.indexOf(work) + 1) % works.length];
+const durationLabel = formatDuration(work);
+const primaryLink = work.kind === 'music' ? (work.meta?.externalUrl ?? getDoubanSearchUrl(work)) : getDoubanSearchUrl(work);
+const primaryLabel = work.kind === 'music' ? '在 Apple Music 打开' : '去豆瓣看看';
 ---
 <Layout title={`${work.title} · 余响`} description={work.synopsis} image={work.cover.url}>
   <SiteHeader />
@@ -21,10 +31,10 @@ const next = works[(works.indexOf(work) + 1) % works.length];
     <section class="detail page-shell">
       <div class="detail__cover"><WorkCover work={work} eager /></div>
       <div class="detail__copy">
-        <div class="detail__top"><span class:list={['pill', `pill--${work.kind}`]}>{kindLabel}</span><span class="meta">{work.kind === 'music' ? '静态记录' : `${work.year} / ${work.rating.toFixed(1)} 豆瓣`}</span></div>
+        <div class="detail__top"><span class:list={['pill', `pill--${work.kind}`]}>{kindLabel}</span><span class="meta">{work.kind === 'music' ? '静态记录' : `${work.year} / ${work.rating?.toFixed(1) ?? '—'} 豆瓣`}</span></div>
         <h1 class="display">{work.title}</h1>
         {work.titleOriginal && <p class="detail__original">{work.titleOriginal}</p>}
-        <p class="detail__meta">{creatorLabel} · {work.creator.name}<br />{work.genres.join(' / ')}{work.meta?.duration ? ` · ${work.meta.duration} 分钟` : ''}{work.meta?.pages ? ` · ${work.meta.pages} 页` : ''}{work.meta?.version ? <><br />版本 · {work.meta.version}</> : ''}{work.meta?.album ? <><br />专辑 · {work.meta.album}</> : ''}</p>
+        <p class="detail__meta">{creatorLabel} · {work.creator.name}<br />{work.genres.join(' / ')}{durationLabel ? ` · ${durationLabel}` : ''}{work.meta?.pages ? ` · ${work.meta.pages} 页` : ''}{work.meta?.version ? <><br />版本 · {work.meta.version}</> : ''}{work.meta?.album ? <><br />专辑 · {work.meta.album}</> : ''}</p>
         {work.kind === 'music' && work.meta?.storefront && <p class="detail__music-source">版本核对 · Apple Music / {work.meta.storefront} · 不提供播放</p>}
         {work.kind === 'music' && work.meta?.credits && <p class="detail__credits">{work.meta.credits.join(' · ')}</p>}
         <div class="detail__rule"></div>
@@ -34,7 +44,7 @@ const next = works[(works.indexOf(work) + 1) % works.length];
           <h2>{work.kind === 'film' ? '主演' : work.kind === 'music' ? '参与者' : '人物'}</h2>
           <ul class="people">{work.people.map((person) => <li><strong>{person.name}</strong><span>{person.role}</span></li>)}</ul>
         </>}
-        <div class="detail__actions"><a class="btn btn--solid" href={getDoubanSearchUrl(work)} target="_blank" rel="noopener noreferrer">去豆瓣看看 ↗</a><a class="btn btn--ghost" href="#quotes">看摘录 ↓</a></div>
+        <div class="detail__actions"><a class="btn btn--solid" href={primaryLink} target="_blank" rel="noopener noreferrer">{primaryLabel} ↗</a><a class="btn btn--ghost" href="#quotes">看摘录 ↓</a></div>
       </div>
     </section>
     <div id="quotes"><QuoteList work={work} /></div>

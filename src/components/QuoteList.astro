@@ -12,7 +12,7 @@ const { work } = Astro.props;
         <li class="quote-item">
           <span class="quote-item__number">0{index + 1}</span>
           <blockquote>“{quote.text}”</blockquote>
-          <p>{work.kind === 'music' ? '听觉笔记' : (quote.speaker ?? (work.kind === 'film' ? '影片台词' : work.creator.name))}{quote.timestamp ? ` · ${quote.timestamp}` : ''}{quote.source ? ` · ${quote.source}` : ''}</p>
+          <p>{work.kind === 'music' ? 'AFTERSOUND 原创听觉笔记' : `${quote.speaker ?? (work.kind === 'film' ? '影片台词' : work.creator.name)}${quote.timestamp ? ` · ${quote.timestamp}` : ''}${quote.source ? ` · ${quote.source}` : ''}`}</p>
         </li>
       ))}
     </ol>

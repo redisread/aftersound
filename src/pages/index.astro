@@ -96,7 +96,7 @@ function drawLabel(kind: string) {
     cover: { url: string; bg: string; title: string; author: string };
     quote: string;
     speaker: string;
-    rating: number;
+    rating?: number;
   };
   const indexElement = document.querySelector('#random-index');
   const workIndex = JSON.parse(indexElement?.textContent ?? '[]') as RandomWork[];

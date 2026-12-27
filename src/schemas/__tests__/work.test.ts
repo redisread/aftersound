@@ -20,10 +20,15 @@ describe('WorkSchema', () => {
     expect(WorkSchema.safeParse(validWork).success).toBe(true);
   });
 
-  it('accepts the music kind as a schema value', () => {
-    const result = WorkSchema.safeParse({ ...validWork, id: 'test-music', kind: 'music' });
+  it('accepts music without a rating', () => {
+    const result = WorkSchema.safeParse({ ...validWork, id: 'test-music', kind: 'music', rating: undefined });
     expect(result.success).toBe(true);
-    if (result.success) expect(result.data.kind).toBe('music');
+    if (result.success) expect(result.data.rating).toBeUndefined();
+  });
+
+  it('requires ratings for films and books', () => {
+    expect(WorkSchema.safeParse({ ...validWork, rating: undefined }).success).toBe(false);
+    expect(WorkSchema.safeParse({ ...validWork, kind: 'book', rating: undefined }).success).toBe(false);
   });
 
   it.each([

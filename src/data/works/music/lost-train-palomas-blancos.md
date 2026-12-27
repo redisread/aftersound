@@ -10,7 +10,6 @@ year: 2014
 genres:
   - 摇滚
   - 华语
-rating: 0
 synopsis: 一段带着公路尘土和旧城回声的巡游；鼓点向前，吉他却保留着一小块不肯离开的阴影。
 cover:
   bg: "linear-gradient(145deg, #1b2022, #4f6a68, #111516)"

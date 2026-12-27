@@ -10,7 +10,6 @@ year: 2022
 genres:
   - 原声
   - 器乐
-rating: 0
 synopsis: 钢琴与弦乐把夏夜的透明感拉得很长；它不追逐故事，只让光线、风和离开的人在同一层空气里重叠。
 cover:
   bg: "linear-gradient(145deg, #152631, #5b92a1, #10161c)"

@@ -10,7 +10,6 @@ year: 2009
 genres:
   - 流行
   - 华语
-rating: 0
 synopsis: 人声把复杂的情绪压在平静表面下；编曲逐层加深，却不替听者判断谁更接近真相。
 cover:
   bg: "linear-gradient(145deg, #24212a, #71637d, #121117)"

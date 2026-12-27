@@ -10,7 +10,6 @@ year: 2012
 genres:
   - 民谣
   - 英语
-rating: 0
 synopsis: 木吉他版本把流行编曲的外壳拿掉，只留下近距离的人声、指尖和一段不急着解释的告别。
 cover:
   bg: "linear-gradient(145deg, #2c241c, #b08a5d, #171310)"

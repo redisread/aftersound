@@ -22,6 +22,7 @@ describe('works loader', () => {
   });
 
   it('keeps music as static, versioned notes without playback fields', () => {
+    expect(music.every((work) => work.rating === undefined)).toBe(true);
     expect(music.every((work) => work.meta?.trackId && work.meta.storefront && work.meta.version && work.meta.album && work.meta.externalUrl)).toBe(true);
     expect(music.every((work) => work.quotes.every((quote) => !quote.timestamp))).toBe(true);
   });
