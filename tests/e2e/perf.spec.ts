@@ -54,9 +54,8 @@ async function waitForFonts(page: Page, tracker: FontTracker) {
 async function documentFontResponses(page: Page, tracker: FontTracker, generation: number, includeStyles = true) {
   const urls = new Set(await page.evaluate((shouldIncludeStyles) => {
     const names = new Set<string>();
-    document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]').forEach((link) => {
-      if (link.href.endsWith('.woff2')) names.add(link.href);
-    });
+    const preload = document.querySelector<HTMLLinkElement>('link[rel="preload"][as="font"]');
+    if (preload?.href.endsWith('.woff2')) names.add(preload.href);
     for (const sheet of shouldIncludeStyles
       ? [...document.querySelectorAll<HTMLStyleElement>('style[data-fonts]')].map((style) => style.sheet).filter(Boolean)
       : []) {
@@ -157,6 +156,8 @@ test.describe('performance delivery', () => {
     await page.goto('/browse/');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
     await waitForFonts(page, fonts);
+    const initialPreloads = await page.locator('link[rel="preload"][as="font"]').count();
+    expect(initialPreloads).toBe(1);
     const initialResponses = await documentFontResponses(page, fonts, navigation, false);
     const initialCount = initialResponses.length;
     const initialBytes = totalBytes(initialResponses);
