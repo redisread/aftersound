@@ -1,22 +1,32 @@
 import { expect, test, type Page } from '@playwright/test';
 
-type FontResponse = { url: string; bytes: number };
+type FontResponse = { generation: number; url: string; bytes: number };
 type PlatformFont = { familyName: string; postScriptName: string; isCustomFont: boolean; glyphCount: number };
 
 type FontTracker = {
   responses: FontResponse[];
   pending: Set<Promise<void>>;
+  beginNavigation: () => number;
+  responsesFor: (generation: number) => FontResponse[];
 };
 
 function trackFonts(page: Page): FontTracker {
-  const tracker: FontTracker = { responses: [], pending: new Set() };
+  const tracker: FontTracker = { responses: [], pending: new Set(), beginNavigation: () => 0, responsesFor: () => [] };
+  let generation = 0;
+  const requestGenerations = new WeakMap<object, number>();
+  tracker.beginNavigation = () => { generation += 1; return generation; };
+  tracker.responsesFor = (target) => tracker.responses.filter((response) => response.generation === target);
+  page.on('request', (request) => {
+    if (request.resourceType() === 'font') requestGenerations.set(request, generation);
+  });
   page.on('requestfinished', (request) => {
     if (request.resourceType() !== 'font') return;
+    const requestGeneration = requestGenerations.get(request) ?? generation;
     const pendingResponse = (async () => {
       const response = await request.response();
       if (!response) return;
       const body = await response.body();
-      tracker.responses.push({ url: response.url(), bytes: body.length });
+      tracker.responses.push({ generation: requestGeneration, url: response.url(), bytes: body.length });
     })();
     tracker.pending.add(pendingResponse);
     void pendingResponse.finally(() => tracker.pending.delete(pendingResponse));
@@ -77,13 +87,15 @@ test.describe('performance delivery', () => {
       if (request.resourceType() === 'stylesheet') stylesheets.push(request.url());
     });
 
+    const navigation = fonts.beginNavigation();
     await page.goto('/');
     await waitForFonts(page, fonts);
+    const responses = fonts.responsesFor(navigation);
     const auditor = await createFontAuditor(page);
 
-    expect(fonts.responses.every((font) => font.url.includes('/fonts/sub/'))).toBe(true);
-    expect(fonts.responses.some((font) => font.url.includes('/fonts/H4ch'))).toBe(false);
-    expect(totalBytes(fonts.responses)).toBeLessThan(100 * 1024);
+    expect(responses.every((font) => font.url.includes('/fonts/sub/'))).toBe(true);
+    expect(responses.some((font) => font.url.includes('/fonts/H4ch'))).toBe(false);
+    expect(totalBytes(responses)).toBeLessThan(100 * 1024);
     expect(stylesheets.some((url) => /\/_astro\/.*\.css(?:$|\?)/.test(url))).toBe(false);
     for (const selector of ['.brand__name', '.site-nav a', '.home__kicker', '[data-random-title]', '.home__quote', '.home__manifesto p']) {
       expectCustomSerif(await auditor.fontsFor(selector), await page.locator(selector).first().textContent());
@@ -92,12 +104,14 @@ test.describe('performance delivery', () => {
 
   test('detail loads local cover and all three font families', async ({ page }) => {
     const fonts = trackFonts(page);
+    const navigation = fonts.beginNavigation();
     await page.goto('/work/cinema-paradiso/');
     await waitForFonts(page, fonts);
+    const responses = fonts.responsesFor(navigation);
     const auditor = await createFontAuditor(page);
 
-    expect(fonts.responses.every((font) => font.url.includes('/fonts/sub/'))).toBe(true);
-    expect(totalBytes(fonts.responses)).toBeLessThan(130 * 1024);
+    expect(responses.every((font) => font.url.includes('/fonts/sub/'))).toBe(true);
+    expect(totalBytes(responses)).toBeLessThan(130 * 1024);
     await expect(page.locator('.work-cover img')).toHaveAttribute('src', /^\/covers\/film\//);
     await expect.poll(() => page.locator('.work-cover img').evaluate((image) => (image as HTMLImageElement).naturalWidth), { timeout: 10_000 }).toBeGreaterThan(0);
     expectCustomSerif(await auditor.fontsFor('.detail h1'), await page.locator('.detail h1').textContent());
@@ -107,17 +121,19 @@ test.describe('performance delivery', () => {
 
   test('browse hides later pages in SSR and loads the next font block on pagination', async ({ page }) => {
     const fonts = trackFonts(page);
+    const navigation = fonts.beginNavigation();
     await page.goto('/browse/');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
     await waitForFonts(page, fonts);
-    const initialCount = fonts.responses.length;
-    const initialBytes = totalBytes(fonts.responses);
+    const initialResponses = fonts.responsesFor(navigation);
+    const initialCount = initialResponses.length;
+    const initialBytes = totalBytes(initialResponses);
     expect(initialBytes).toBeLessThan(250 * 1024);
 
     await page.getByRole('button', { name: '下一页' }).click();
     await expect(page.locator('[data-page]')).toHaveText('2 / 6');
     await waitForFonts(page, fonts);
-    expect(fonts.responses.length).toBeGreaterThan(initialCount);
+    expect(fonts.responsesFor(navigation).length).toBeGreaterThan(initialCount);
     const auditor = await createFontAuditor(page);
     const visibleTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
     expectCustomSerif(await auditor.fontsFor('[data-work-card]:not([hidden]) .work-card__title strong'), await visibleTitle.textContent());
@@ -125,11 +141,13 @@ test.describe('performance delivery', () => {
 
   test('random work font is injected before the resolved title is shown', async ({ page }) => {
     const fonts = trackFonts(page);
+    const navigation = fonts.beginNavigation();
     await page.goto('/');
     await page.getByRole('button', { name: /换一部|换一本/ }).click();
     await expect(page.locator('[data-random-root]')).toHaveAttribute('data-random-stage', 'resolved', { timeout: 4_000 });
     await waitForFonts(page, fonts);
-    expect(fonts.responses.every((font) => font.url.includes('/fonts/sub/'))).toBe(true);
+    const responses = fonts.responsesFor(navigation);
+    expect(responses.every((font) => font.url.includes('/fonts/sub/'))).toBe(true);
     const auditor = await createFontAuditor(page);
     expectCustomSerif(await auditor.fontsFor('[data-random-title]'), await page.locator('[data-random-title]').textContent());
   });
