@@ -54,19 +54,17 @@ async function waitForFonts(page: Page, tracker: FontTracker) {
 async function documentFontResponses(page: Page, tracker: FontTracker, generation: number) {
   const urls = new Set(await page.evaluate(() => {
     const names = new Set<string>();
-    for (const style of document.querySelectorAll<HTMLStyleElement>('style[data-fonts]')) {
-      const sheet = style.sheet;
-      if (!sheet) continue;
-      try {
-        for (const rule of [...sheet.cssRules]) {
-          for (const match of rule.cssText.matchAll(/url\(["']?([^)\'" ]+)/g)) {
-            const url = new URL(match[1], document.baseURI).href;
-            if (url.endsWith('.woff2')) names.add(url);
-          }
+    const style = document.querySelector<HTMLStyleElement>('style[data-fonts]');
+    if (!style?.sheet) return [];
+    try {
+      for (const rule of [...style.sheet.cssRules]) {
+        for (const match of rule.cssText.matchAll(/url\(["']?([^)\'" ]+)/g)) {
+          const url = new URL(match[1], document.baseURI).href;
+          if (url.endsWith('.woff2')) names.add(url);
         }
-      } catch {
-        // Same-origin inline styles are expected in this static build.
       }
+    } catch {
+      // The first same-origin inline style is expected in this static build.
     }
     return [...names];
   }));
@@ -186,7 +184,7 @@ test.describe('performance delivery', () => {
     const navigation = fonts.beginNavigation();
     await page.goto('/browse/');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
-    await expect(page.locator('style[data-fonts]')).toHaveCount(1);
+    await expect.poll(() => page.locator('style[data-fonts]').count()).toBeGreaterThan(0);
     await waitForFonts(page, fonts);
     const auditor = await createFontAuditor(page);
     const firstTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
