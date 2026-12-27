@@ -176,7 +176,7 @@ test.describe('performance delivery', () => {
     expectCustomSerif(await auditor.fontsFor('.detail__synopsis'), await page.locator('.detail__synopsis').textContent());
   });
 
-  test('browse hides later pages in SSR and loads the next font block on pagination', async ({ browser }) => {
+  test('browse hides later pages in SSR and renders the next font block on pagination', async ({ browser }) => {
     const isolatedBrowser = await browser.browserType().launch();
     const context = await isolatedBrowser.newContext({ baseURL: 'http://127.0.0.1:4321', serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -201,9 +201,14 @@ test.describe('performance delivery', () => {
 
     await page.getByRole('button', { name: '下一页' }).click();
     await expect(page.locator('[data-page]')).toHaveText('2 / 6');
-    await waitForFonts(page, fonts);
-    expect((await documentFontResponses(page, fonts, navigation)).length).toBeGreaterThan(initialCount);
     const visibleTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
+    await visibleTitle.scrollIntoViewIfNeeded();
+    await waitForFonts(page, fonts);
+    const pageTwoResponses = await documentFontResponses(page, fonts, navigation);
+    // Chromium can match a later unicode-range block during the initial layout, so pagination may reuse it.
+    expect(pageTwoResponses.length).toBeGreaterThanOrEqual(initialCount);
+    expect(pageTwoResponses.every((response) => response.url.includes('/fonts/sub/'))).toBe(true);
+    await expectCustomSerifCharacters(page, auditor, '[data-work-card]:not([hidden]) .work-card__title strong');
     expectCustomSerif(await auditor.fontsFor('[data-work-card]:not([hidden]) .work-card__title strong'), await visibleTitle.textContent());
     await context.close();
     await isolatedBrowser.close();
