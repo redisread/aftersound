@@ -86,6 +86,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
     const hasQuery = Boolean(search?.value.trim());
     const styles = kind === 'all' && !hasQuery ? pagedFontStyles.slice(0, page) : pagedFontStyles;
     styles.forEach((style) => {
+      style.type = 'text/css';
       style.disabled = false;
       style.media = 'all';
     });
