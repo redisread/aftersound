@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "aftersound",
   "compatibility_date": "2026-12-26",
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
