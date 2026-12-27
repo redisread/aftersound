@@ -112,7 +112,7 @@ test.describe('performance delivery', () => {
     await waitForFonts(page, fonts);
     const initialCount = fonts.responses.length;
     const initialBytes = totalBytes(fonts.responses);
-    expect(initialBytes).toBeLessThan(250 * 1024);
+    expect(initialBytes, `browse font responses: ${JSON.stringify(fonts.responses)}`).toBeLessThan(250 * 1024);
 
     await page.getByRole('button', { name: '下一页' }).click();
     await expect(page.locator('[data-page]')).toHaveText('2 / 6');
