@@ -12,8 +12,8 @@ test('browse filters works by media kind', async ({ page }) => {
   await page.goto('/browse/');
   await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
   await page.getByRole('button', { name: '电影' }).click();
-  await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(12);
-  await expect(page.locator('[data-visible-count]')).toHaveText('12');
+  await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
+  await expect(page.locator('[data-visible-count]')).toHaveText('251');
 });
 
 test('work detail has five-line section and douban link', async ({ page }) => {

@@ -67,7 +67,7 @@ function visibleSegments(html) {
 }
 
 function isUsefulGlyph(character) {
-  return character > ' ' && character !== '\u00a0' && character !== '\u200b' && character !== '\ufeff';
+  return character > ' ' && character !== '\u00a0' && character !== '\u200b' && character !== '\u200c' && character !== '\u200d' && character !== '\ufeff';
 }
 
 function addText(set, value) {

@@ -28,8 +28,10 @@ const next = works[(works.indexOf(work) + 1) % works.length];
         <div class="detail__rule"></div>
         <h2>简介</h2>
         <p class="detail__synopsis">{work.synopsis}</p>
-        <h2>{work.kind === 'film' ? '主演' : '人物'}</h2>
-        <ul class="people">{work.people.map((person) => <li><strong>{person.name}</strong><span>{person.role}</span></li>)}</ul>
+        {work.people.length > 0 && <>
+          <h2>{work.kind === 'film' ? '主演' : '人物'}</h2>
+          <ul class="people">{work.people.map((person) => <li><strong>{person.name}</strong><span>{person.role}</span></li>)}</ul>
+        </>}
         <div class="detail__actions"><a class="btn btn--solid" href={getDoubanSearchUrl(work)} target="_blank" rel="noopener noreferrer">去豆瓣看看 ↗</a><a class="btn btn--ghost" href="#quotes">看五句话 ↓</a></div>
       </div>
     </section>

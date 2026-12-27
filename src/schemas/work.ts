@@ -35,7 +35,7 @@ export const WorkSchema = z.object({
     role: z.string().min(1),
     name: z.string().min(1),
     avatar: urlOrPath.optional(),
-  })).min(1).max(8),
+  })).min(0).max(8),
   // Current catalogue holds 2–5 quotes per work; target is five once sources/editions are confirmed.
   quotes: z.array(QuoteSchema).min(1).max(10),
   doubanUrl: urlOrPath.optional(),

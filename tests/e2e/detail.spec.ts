@@ -20,6 +20,15 @@ test.describe('work details', () => {
     await expect(douban).toHaveAttribute('href', /^https:\/\/search\.douban\.com\/movie\/subject_search\?search_text=.*&cat=1002$/);
   });
 
+  test('imported film detail omits an empty people section and loads its local cover', async ({ page }) => {
+    await page.goto('/work/douban-6985810/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('狩猎');
+    await expect(page.getByRole('heading', { name: '主演' })).toHaveCount(0);
+    await expect(page.locator('.quote-item')).toHaveCount(1);
+    await expect(page.locator('.detail__cover img')).toHaveAttribute('src', /^\/covers\/film\/douban-6985810\.[0-9a-f]{8}\.webp$/);
+    await expect.poll(() => page.locator('.detail__cover img').evaluate((image) => (image as HTMLImageElement).naturalWidth), { timeout: 10_000 }).toBeGreaterThan(0);
+  });
+
   test('book detail renders book metadata, people, source attribution, and fallback', async ({ page }) => {
     await page.goto('/work/1984/');
     await expect(page.locator('.detail__cover .work-cover')).toBeVisible();
