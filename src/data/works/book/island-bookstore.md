@@ -28,6 +28,8 @@ quotes:
     source: 第七章
   - text: 一个人无法自成孤岛，要么至少，一个人无法自成最理想的孤岛。
     source: 第十九章
+  - text: "We read to know we’re not alone."
+    source: "Internet Archive public OCR text of *The Storied Life of A. J. Fikry* (Gabrielle Zevin), scanned item `the-storied-life-of-a.-j.-fikry` — OCR spacing in `we ’re` normalized to `we’re` — https://archive.org/download/the-storied-life-of-a.-j.-fikry/The-Storied-Life-of-A.%20J.%20Fikry_djvu.txt"
 publishedDate: 2026-07-03
 meta:
   pages: 288

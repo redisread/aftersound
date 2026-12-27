@@ -29,6 +29,12 @@ quotes:
     speaker: 瑞德
   - text: 监狱的高墙一开始你会恨它，然后你会习惯它，最后你会离不开它。
     speaker: 瑞德
+  - text: "Get busy living or get busy dying."
+    speaker: Andy
+    source: "IMSDb screenplay: https://imsdb.com/scripts/Shawshank-Redemption,-The.html"
+  - text: "Hope is a good thing, maybe the best of things, and no good thing ever dies."
+    speaker: Andy
+    source: "IMSDb screenplay: https://imsdb.com/scripts/Shawshank-Redemption,-The.html"
 publishedDate: 2026-06-30
 meta:
   duration: 142

@@ -29,6 +29,9 @@ quotes:
     speaker: 维托·柯里昂
   - text: 永远不要憎恨你的敌人，那会影响你的判断。
     speaker: 迈克尔·柯里昂
+  - text: "I'll make him an offer he can't refuse."
+    speaker: Don Corleone
+    source: "IMSDb screenplay: https://imsdb.com/scripts/Godfather.html"
 publishedDate: 2026-06-27
 meta:
   duration: 175

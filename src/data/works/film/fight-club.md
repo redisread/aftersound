@@ -29,6 +29,12 @@ quotes:
     speaker: 叙述者
   - text: 自我进步是手淫，而自我毁灭才是答案。
     speaker: 泰勒·德顿
+  - text: "The first rule of fight club is -- you don't talk about fight club."
+    speaker: Tyler
+    source: "IMSDb screenplay: https://imsdb.com/scripts/Fight-Club.html"
+  - text: 'The third rule of fight club is -- when someone says "stop" or goes limp, the fight is over.'
+    speaker: Tyler
+    source: "IMSDb screenplay: https://imsdb.com/scripts/Fight-Club.html"
 publishedDate: 2026-07-01
 meta:
   duration: 139

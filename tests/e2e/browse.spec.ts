@@ -5,11 +5,11 @@ test.describe('browse catalogue', () => {
     await page.goto('/browse/');
   });
 
-  test('renders the mixed 375-work list and keeps music unavailable', async ({ page }) => {
-    await expect(page.locator('[data-work-card]')).toHaveCount(375);
+  test('renders the mixed 376-work list and keeps music unavailable', async ({ page }) => {
+    await expect(page.locator('[data-work-card]')).toHaveCount(376);
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
-    await expect(page.locator('[data-visible-count]')).toHaveText('375');
-    await expect(page.locator('.work-list [data-kind="film"]')).toHaveCount(251);
+    await expect(page.locator('[data-visible-count]')).toHaveText('376');
+    await expect(page.locator('.work-list [data-kind="film"]')).toHaveCount(252);
     await expect(page.locator('.work-list [data-kind="book"]')).toHaveCount(124);
     await expect(page.getByRole('button', { name: '音乐 · 即将' })).toBeDisabled();
   });
@@ -17,7 +17,7 @@ test.describe('browse catalogue', () => {
   test('filters by kind and searches title, author, director, and quote', async ({ page }) => {
     await page.getByRole('button', { name: '电影' }).click();
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
-    await expect(page.locator('[data-visible-count]')).toHaveText('251');
+    await expect(page.locator('[data-visible-count]')).toHaveText('252');
     await expect(page.locator('[data-page]')).toHaveText('1 / 11');
 
     await page.getByRole('button', { name: '全部' }).click();

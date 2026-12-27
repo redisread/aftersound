@@ -13,13 +13,13 @@ test('browse filters works by media kind', async ({ page }) => {
   await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
   await page.getByRole('button', { name: '电影' }).click();
   await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
-  await expect(page.locator('[data-visible-count]')).toHaveText('251');
+  await expect(page.locator('[data-visible-count]')).toHaveText('252');
 });
 
 test('work detail has five-line section and douban link', async ({ page }) => {
   await page.goto('/work/cinema-paradiso/');
   await expect(page.getByRole('heading', { name: '五句话，留在心里。' })).toBeVisible();
-  await expect(page.locator('.quote-item')).toHaveCount(4);
+  await expect(page.locator('.quote-item')).toHaveCount(6);
   await expect(page.getByRole('link', { name: /去豆瓣看看/ })).toHaveAttribute('target', '_blank');
 });
 

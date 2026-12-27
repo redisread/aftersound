@@ -29,6 +29,12 @@ quotes:
     speaker: 辛德勒
   - text: 权力不是因为我们拥有什么，而是因为我们能给予什么。
     speaker: 辛德勒
+  - text: "Whoever saves one life, saves the world."
+    speaker: "Stern"
+    source: "IMSDb final-draft screenplay — https://imsdb.com/scripts/Schindler's-List.html"
+  - text: "That's power."
+    speaker: "Schindler"
+    source: "IMSDb final-draft screenplay — https://imsdb.com/scripts/Schindler's-List.html"
 publishedDate: 2026-06-26
 meta:
   duration: 195

@@ -1,21 +1,21 @@
 # 余响内容缺口调研（可落库草案）
 
-> 2026-12-27 更新：本文待裁定事项已落地；原有内容清理与 Top250 片库导入的裁定分别见 [docs/decisions/2026-12-content-cleanup.md](../decisions/2026-12-content-cleanup.md) 与 [docs/decisions/2026-12-library-import.md](../decisions/2026-12-library-import.md)。
+> 2026-12-27 更新：本轮已落库《机器人之梦》、既有电影的 19 条剧本核实引文、37 部片库电影的 74 条 IMSDb 引文、`robinson-crusoe-2026` 的 3 条 Project Gutenberg 引文，以及片库电影的 IMDb 主演批次；其余候选仍保留为缺口。详细逐条结果见 [docs/research/missing-data-2026-12.md](./missing-data-2026-12.md)。
 
-> 调研状态：候选引用与豆瓣条目均以“待核”优先，不把无法逐句/逐帧复核的内容伪装成已确认数据。本文是给开发落库与用户审阅的清单。
+> 调研状态：本文件保留历史候选与未核条目，**不等于生产数据**。生产数据只接受能回到片源/剧本/原书文本的短句；没有具体片源或书籍版次时，不写猜测的时间码、章节、角色或演员。
 
 ## 1. 结论与使用规则
 
-- **电影**：现有电影均列出 5 个 `quotes` 对象；片库新增 239 部各列 1 个 `quotes` 对象。现有句保留原文，缺少的 `speaker` / `timestamp` / `source` 显式标为 `待核`。原有电影新增候选共 23 条（11 部各 2 条，`cinema-paradiso` 1 条）。
-- **书**：8 部均列出 5 个 `quotes` 对象；新增候选共 18 条。能确定的只写章节/页码；未能取得实际版次正文的条目标为 `待核`，不得直接写入生产数据。
-- **豆瓣**：全部 375 个作品都保留 `doubanUrl` 缺省时的按媒介搜索兜底。只有在本次检索能把作品名、作者/导演、年份与唯一条目对应时才写直链；其余用豆瓣电影/读书搜索 URL 兜底，并保留“待核”状态。
+- **电影**：本轮片库扩展后共有 252 部电影、124 本书（376 部作品）。12 部既有电影中，`breaking-bad`、`fight-club`、`forrest-gump`、`inception`、`interstellar`、`schindlers-list`、`the-dark-knight`、`the-shawshank-redemption` 已补到 5 句，`cinema-paradiso` 有 6 句，`the-godfather` 有 4 句，`leon-the-professional` 和 `lonesome-dove` 各有 3 句。共落库 19 条来自 IMSDb 或 Scriptslug 剧本的英文原句；没有具体发行片源，因此不写时间码。240 部片库电影的主演批次另见缺口报告。指定的 38 个 IMSDb URL 中，37 部片目身份核对通过并各新增 2 条，Frozen 同名错片的 2 条已删除。当前片库分布为 203 部 1 句、37 部 3 句、0 部 5 句，仍缺 886 条达到五句目标的引文。
+- **书**：5 部不足 5 句的记录中，`robinson-crusoe-2026` 已补到 5 句，`deep-work` 与 `island-bookstore` 也已通过 Internet Archive 公开 OCR 原文补到 5 句；`1587` 与 `tokio-2026` 仍各缺 3 条，等待具体版次/电子版。
+- **豆瓣**：全部 376 个作品都保留 `doubanUrl` 缺省时的按媒介搜索兜底。只有在本次检索能把作品名、作者/导演、年份与唯一条目对应时才写直链；其余用豆瓣电影/读书搜索 URL 兜底，并保留“待核”状态。
 - **字段约定**：电影 `timestamp` 必须是 `HH:MM:SS`；当前没有具体片源/字幕版本的，不填猜测时间码。书用 `source`，页码只能针对实际版次。
 
 ## 2. Top250 片库导入缺口（2026-12-27）
 
-- 导入范围为 239 部有引文的电影；每部当前只有 1 句引文，且未填 `timestamp` / `source`。后续应逐片补到可核验的多句，并按具体片源补齐时间码。
-- 源片库 240 部中有 230 部没有演员表；本次实际导入的 239 部中有 229 部的 `people` 为空，详情页对此不渲染「主演」区。后续可按可靠演职员资料补齐，但不以猜测填充。
-- `douban-35426925`（机器人之梦）有海报与基础元数据，但没有引文，因此暂不导入；待补至少 1 句可核验引文后再进入片库。
+- 导入的 240 部片库电影首批各有 1 句引文。本轮读取指定的 38 个 IMSDb URL，37 部各新增 2 条逐字可核实短句，`douban-1292224` 重试抓取成功并新增 2 条；`douban-4202982` 的同名页面属于 2010 年恐怖片，错误的 2 条已删除。当前分布和逐部清单见 `missing-data-2026-12.md`。
+- 源片库 240 部中有 230 部没有演员表；本轮以 IMDb 公共数据集（`title.akas`、`title.basics`、`title.principals`、`name.basics`）按片名/原名/年份匹配，补入可获得角色字段的片库电影。匹配和剩余缺口见 `missing-data-2026-12.md`，不以猜测填充。
+- `douban-35426925`（机器人之梦）已收录为第 240 部片库电影。引文是影片反复使用的《September》原声歌词，不冒充角色对白；来源和核实方式见 `missing-data-2026-12.md`。
 - 片库导入记录：[`docs/decisions/2026-12-library-import.md`](../decisions/2026-12-library-import.md)。
 
 ## 3. 原有电影（每部 × 5 条）
@@ -398,7 +398,7 @@ doubanSearchFallback: "https://search.douban.com/movie/subject_search?search_tex
 doubanStatus: "待核；未确认唯一条目时走搜索兜底"
 ```
 
-## 4. 书（8 部补到 5 条）
+## 4. 书（5 部补到 5 条）
 
 ### `1587` · 万历十五年（1981，作者：黄仁宇）
 
@@ -589,7 +589,7 @@ doubanSearchFallback: "https://search.douban.com/book/subject_search?search_text
 doubanStatus: "待核；未确认唯一版本时走搜索兜底"
 ```
 
-## 5. 全量豆瓣登记（375 部）
+## 5. 全量豆瓣登记（376 部）
 
 以下登记从源数据读取标题、创作者与年份。`doubanUrl: null` 是刻意避免编造 subject id；`doubanSearchFallback` 是可直接写入缺省跳转逻辑的豆瓣搜索页。用户确认唯一版本后，将其替换为 `https://movie.douban.com/subject/<id>/` 或 `https://book.douban.com/subject/<id>/`。
 ### 电影登记
@@ -767,7 +767,7 @@ doubanStatus: "待核；未确认唯一版本时走搜索兜底"
 ### 5.1 处理结论
 
 - 本文只保留短句候选，不复制段落；所有“待核”内容不得在用户确认前落库。
-- 电影新增候选均缺具体发行版和时间码，故 `timestamp: "待核"`，不能用估算值替代。确定片源后，以字幕文件逐条取首个说话时间点，并在 `source` 写清片源/字幕版本。
+- 尚未落库的电影候选均缺具体发行版和时间码，故不写 `timestamp`；确定片源后，以字幕文件逐条取首个说话时间点，并在 `source` 写清片源/字幕版本。
 - 书的页码随译本变化；现有数据的 `page` 只作为线索，未注明 ISBN/版次，不能当成可复核页码。补句应改为章节名，或由用户指定版本后补页码。
 - `cognitive-awakening-revisit` 现有文件包含“推荐语”“书籍信息”“一段原文”正文块；产品规格只保留简介/人物/五句话/豆瓣，建议处理时删除正文块，并把原文压缩为短句后重新核对。
 - `island-bookstore` 与 `the-storied-life-2026` 同名同作者同年，后者 id 不能通过作品名唯一定位；必须先确认它是否为重复记录或不同版次。
@@ -787,8 +787,8 @@ doubanStatus: "待核；未确认唯一版本时走搜索兜底"
 
 ## 7. 待用户确认清单
 
-1. 为每部电影指定片源（院线/蓝光/流媒体及字幕语言/版本），否则 23 条新增候选无法产生合法 `HH:MM:SS`。
-2. 确认 8 本书的出版社、译者、ISBN 或电子版版本；尤其是 `brief-history-intelligence-2026`、`the-storied-life-2026`。
+1. 为 `leon-the-professional`、`lonesome-dove` 和 `the-godfather` 的 5 条剩余电影缺句指定片源（院线/蓝光/流媒体及字幕语言/版本），否则无法产生合法 `HH:MM:SS`。
+2. 确认 `1587` 与 `tokio-2026` 两本书的出版社、译者、ISBN 或电子版版本，共 6 条书摘缺口。
 3. 确认豆瓣唯一条目后，把全量登记中的 `null` 替换为 subject 直链；在此之前保持搜索兜底，不写猜测 id。
 4. 确认是否接受把现有数据中疑似二次改写/长段引用删短或替换。
 
@@ -798,16 +798,15 @@ doubanStatus: "待核；未确认唯一版本时走搜索兜底"
 
 | 范围 | 条目 | 待确认内容 |
 |---|---|---|
-| 电影新增 | `breaking-bad`、`fight-club`、`forrest-gump`、`inception`、`interstellar`、`leon-the-professional`、`lonesome-dove`、`schindlers-list`、`the-dark-knight`、`the-godfather`、`the-shawshank-redemption` | 每部 2 条候选，共 22 条：原文/中文译法、说话角色、具体发行版字幕、`HH:MM:SS` 时间码 |
-| 电影新增 | `cinema-paradiso` | 1 条候选：原文/中文译法、角色、具体发行版字幕、时间码 |
-| 书新增 | `1587`、`brief-history-intelligence-2026`、`cognitive-awakening-revisit`、`deep-work`、`island-bookstore`、`robinson-crusoe-2026`、`the-storied-life-2026`、`tokio-2026` | 共 18 条：出版社/译者/ISBN 或电子版、短句原文、章节；页码只在版本确定后填写 |
-| 豆瓣 | 全部 375 个作品 | 逐条确认作品名 + 作者/导演 + 年份与唯一 subject；确认后替换 `null`，否则保留搜索兜底 |
+| 电影新增 | `leon-the-professional`、`lonesome-dove`、`the-godfather` | 5 条剩余缺句：原文/中文译法、说话角色、具体发行版字幕、`HH:MM:SS` 时间码 |
+| 书新增 | `1587`、`tokio-2026` | 共 6 条：出版社/译者/ISBN 或电子版、短句原文、章节；页码只在版本确定后填写 |
+| 豆瓣 | 全部 376 个作品 | 逐条确认作品名 + 作者/导演 + 年份与唯一 subject；确认后替换 `null`，否则保留搜索兜底 |
 | 数据清理 | `cognitive-awakening-revisit`、`island-bookstore`、`the-storied-life-2026`、`brief-history-intelligence-2026` | 长引文、正文块、重复书目或书目身份均待用户裁定 |
 
 ## 9. 本轮检索记录
 
 - 规格：[`docs/SPEC.md`](../SPEC.md)，确认目标数量、字段与版权原则。
-- 源数据：251 部电影与 124 本书的原始 Markdown（共 375 部作品；原有内容清理见 [docs/decisions/2026-12-content-cleanup.md](../decisions/2026-12-content-cleanup.md)，片库导入见 [docs/decisions/2026-12-library-import.md](../decisions/2026-12-library-import.md)）。
+- 源数据：252 部电影与 124 本书的原始 Markdown（共 376 部作品；原有内容清理见 [docs/decisions/2026-12-content-cleanup.md](../decisions/2026-12-content-cleanup.md)，片库导入见 [docs/decisions/2026-12-library-import.md](../decisions/2026-12-library-import.md)）。
 - SearXNG：本地实例用于查询豆瓣搜索结果；查询入口保留在每条 `doubanSearchFallback` 中。
 - 电影脚本线索：部分候选句附 [IMSDb screenplay](https://imsdb.com/) 页面；IMSDb 不是发行字幕，仍必须以选定片源逐帧核对。
 - OpenCLI：已尝试 Reddit 搜索，但当前网络安全策略对 Reddit `/by_id` 返回 403；GitHub adapter 当前仅提供 login/whoami，X adapter 未发现可用命令。因此没有把社交平台结果当作引用证据。
