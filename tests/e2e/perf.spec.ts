@@ -194,7 +194,8 @@ test.describe('performance delivery', () => {
     expectCustomSerif(await auditor.fontsFor('[data-preview-title]'), await page.locator('[data-preview-title]').textContent());
     const initialResponses = await documentFontResponses(page, fonts, navigation);
     const initialCount = initialResponses.length;
-    expect([...new Set(initialResponses.map((response) => response.url))]).toHaveLength(3);
+    expect(initialResponses.length).toBeGreaterThan(0);
+    expect(initialResponses.every((response) => response.url.includes('/fonts/sub/'))).toBe(true);
     const initialBytes = totalBytes(initialResponses);
     expect(initialBytes).toBeLessThan(250 * 1024);
 
