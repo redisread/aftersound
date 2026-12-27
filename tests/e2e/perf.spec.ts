@@ -23,10 +23,14 @@ function trackFonts(page: Page): FontTracker {
     if (request.resourceType() !== 'font') return;
     const requestGeneration = requestGenerations.get(request) ?? generation;
     const pendingResponse = (async () => {
-      const response = await request.response();
-      if (!response) return;
-      const body = await response.body();
-      tracker.responses.push({ generation: requestGeneration, url: response.url(), bytes: body.length });
+      try {
+        const response = await request.response();
+        if (!response || !response.ok()) return;
+        const body = await response.body();
+        tracker.responses.push({ generation: requestGeneration, url: response.url(), bytes: body.length });
+      } catch {
+        // Redirected or failed font requests do not contribute to the byte budget.
+      }
     })();
     tracker.pending.add(pendingResponse);
     void pendingResponse.finally(() => tracker.pending.delete(pendingResponse));
@@ -53,14 +57,6 @@ async function documentFontResponses(page: Page, tracker: FontTracker, generatio
     .map((entry) => entry.name)
     .filter((name) => name.endsWith('.woff2'))));
   return tracker.responsesFor(generation).filter((response) => urls.has(response.url));
-}
-
-async function clearServiceWorkerState(page: Page) {
-  await page.goto('/');
-  await page.evaluate(async () => {
-    await Promise.all((await navigator.serviceWorker.getRegistrations()).map((registration) => registration.unregister()));
-    await Promise.all((await caches.keys()).map((key) => caches.delete(key)));
-  });
 }
 
 function totalBytes(responses: FontResponse[]) {
@@ -135,9 +131,10 @@ test.describe('performance delivery', () => {
     expectCustomSerif(await auditor.fontsFor('.detail__synopsis'), await page.locator('.detail__synopsis').textContent());
   });
 
-  test('browse hides later pages in SSR and loads the next font block on pagination', async ({ page }) => {
+  test('browse hides later pages in SSR and loads the next font block on pagination', async ({ browser }) => {
+    const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4321', serviceWorkers: 'block' });
+    const page = await context.newPage();
     const fonts = trackFonts(page);
-    await clearServiceWorkerState(page);
     const navigation = fonts.beginNavigation();
     await page.goto('/browse/');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
@@ -154,6 +151,7 @@ test.describe('performance delivery', () => {
     const auditor = await createFontAuditor(page);
     const visibleTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
     expectCustomSerif(await auditor.fontsFor('[data-work-card]:not([hidden]) .work-card__title strong'), await visibleTitle.textContent());
+    await context.close();
   });
 
   test('random work font is injected before the resolved title is shown', async ({ page }) => {
