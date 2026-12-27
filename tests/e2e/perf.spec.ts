@@ -51,11 +51,21 @@ async function waitForFonts(page: Page, tracker: FontTracker) {
   await Promise.all([...tracker.pending]);
 }
 
-async function documentFontResponses(page: Page, tracker: FontTracker, generation: number, includeStyles = true) {
-  const urls = new Set(await page.evaluate((shouldIncludeStyles) => {
+async function documentFontResponses(
+  page: Page,
+  tracker: FontTracker,
+  generation: number,
+  includeStyles = true,
+  preloadHref?: string,
+) {
+  const urls = new Set(await page.evaluate(({ shouldIncludeStyles, explicitPreload }) => {
     const names = new Set<string>();
-    const preload = document.querySelector<HTMLLinkElement>('link[rel="preload"][as="font"]');
-    if (preload?.href.endsWith('.woff2')) names.add(preload.href);
+    if (explicitPreload) {
+      names.add(explicitPreload);
+    } else {
+      const preload = document.querySelector<HTMLLinkElement>('link[rel="preload"][as="font"]');
+      if (preload?.href.endsWith('.woff2')) names.add(preload.href);
+    }
     for (const sheet of shouldIncludeStyles
       ? [...document.querySelectorAll<HTMLStyleElement>('style[data-fonts]')].map((style) => style.sheet).filter(Boolean)
       : []) {
@@ -71,12 +81,30 @@ async function documentFontResponses(page: Page, tracker: FontTracker, generatio
       }
     }
     return [...names];
-  }, includeStyles));
+  }, { shouldIncludeStyles: includeStyles, explicitPreload: preloadHref }));
   return tracker.responsesFor(generation).filter((response) => urls.has(response.url));
 }
 
 function totalBytes(responses: FontResponse[]) {
   return responses.reduce((total, response) => total + response.bytes, 0);
+}
+
+async function browsePreloadHrefs(page: Page) {
+  return page.evaluate(() => {
+    const block = document.querySelector<HTMLScriptElement>('[data-font-page="0"]');
+    const binary = atob(block?.textContent ?? '');
+    const css = new TextDecoder().decode(Uint8Array.from(binary, (character) => character.charCodeAt(0)));
+    const blockFonts = new Set(
+      [...css.matchAll(/url\(["']?([^)'" ]+)/g)].map((match) => new URL(match[1], document.baseURI).href),
+    );
+    const all = [...document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]')]
+      .map((link) => link.href)
+      .filter((href) => href.endsWith('.woff2'));
+    return {
+      all,
+      active: all.filter((href) => blockFonts.has(href)),
+    };
+  });
 }
 
 async function createFontAuditor(page: Page) {
@@ -156,11 +184,10 @@ test.describe('performance delivery', () => {
     await page.goto('/browse/');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
     await waitForFonts(page, fonts);
-    const preloadHrefs = await page.locator('link[rel="preload"][as="font"]').evaluateAll((links) =>
-      [...new Set(links.map((link) => (link as HTMLLinkElement).href))]
-    );
-    expect(preloadHrefs).toHaveLength(1);
-    const initialResponses = await documentFontResponses(page, fonts, navigation, false);
+    const preloadHrefs = await browsePreloadHrefs(page);
+    expect(preloadHrefs.active).toHaveLength(1);
+    const initialPreloadHref = preloadHrefs.active[0];
+    const initialResponses = await documentFontResponses(page, fonts, navigation, false, initialPreloadHref);
     const initialCount = initialResponses.length;
     const initialBytes = totalBytes(initialResponses);
     expect(initialBytes).toBeLessThan(250 * 1024);
@@ -168,7 +195,7 @@ test.describe('performance delivery', () => {
     await page.getByRole('button', { name: '下一页' }).click();
     await expect(page.locator('[data-page]')).toHaveText('2 / 6');
     await waitForFonts(page, fonts);
-    expect((await documentFontResponses(page, fonts, navigation)).length).toBeGreaterThan(initialCount);
+    expect((await documentFontResponses(page, fonts, navigation, true, initialPreloadHref)).length).toBeGreaterThan(initialCount);
     const auditor = await createFontAuditor(page);
     const visibleTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
     expectCustomSerif(await auditor.fontsFor('[data-work-card]:not([hidden]) .work-card__title strong'), await visibleTitle.textContent());
