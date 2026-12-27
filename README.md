@@ -21,7 +21,8 @@
 - Astro 7 + TypeScript + Zod 4，静态预渲染
 - Cloudflare Workers Static Assets，自定义域名 `aftersound.jiahongw.com`
 - Vitest 单测 + Playwright E2E
-- GitHub Actions：PR 跑 `npm run verify`，`main` 合并后自动 `wrangler deploy`
+- GitHub Actions：PR 与 `main` 推送跑 `npm run verify` + Playwright E2E + Wrangler dry-run
+- Cloudflare Workers Builds（Git 集成）：`main` 有推送即自动 `npm run build` → `npx wrangler deploy --strict` 部署
 
 ### 性能与字体缓存
 

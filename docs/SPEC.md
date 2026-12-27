@@ -127,9 +127,10 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 
 ## 8. CI / 自动部署
 
-- GitHub Actions，Node 24，`npm ci`。
-- PR 到 `main`：`npm run verify`（lint、typecheck、test、build、E2E）+ Wrangler dry-run。
-- push 到 `main`：先 verify，通过后 `npx wrangler deploy --strict`；使用 repo secrets `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`（已在新仓库配置好）。
+- GitHub Actions（Node 24，`npm ci`）：PR 到 `main` 与 push 到 `main` 都跑 `npm run verify`（lint、typecheck、test、build）+ Playwright E2E + `npx wrangler deploy --dry-run --strict`。工作流不负责部署，也不需要 Cloudflare 凭据。
+- 自动部署：Cloudflare **Workers Builds** Git 集成（Worker `aftersound` ↔ 仓库 `redisread/aftersound`，生产分支 `main`）。push 到 `main` 后由 Cloudflare 构建镜像自动安装依赖（Node 24 默认）并执行构建命令 `npm run build`、部署命令 `npx wrangler deploy --strict`；构建日志与部署记录见 Cloudflare 后台该 Worker 的「部署 / 构建」页。首次连接于 2026-12-27。
+- 合并约定：PR 必须等 GitHub Actions Verify 全绿再由维护者 squash merge；合并到 `main` 即触发自动部署（Workers Builds 不等待 GitHub Actions，因此不在 `main` 上直接提交）。
+- 手动兜底：Workers Builds 不可用时，在本机已登录 Wrangler OAuth 的干净 `main` 工作树执行 `npm run build && npx wrangler deploy --strict`。
 - Worker 名 `aftersound`，自定义域名 `aftersound.jiahongw.com`（`jiahongw.com` zone 已确认可用；若后续改用其他域名，只需改 `wrangler.jsonc` 的 routes 与 `Layout.astro` / manifest 里的站点 URL）。
 - 部署后 smoke：`curl -fsS https://aftersound.jiahongw.com/` 返回 200 且包含「余响」。
 
