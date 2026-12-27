@@ -55,6 +55,14 @@ async function documentFontResponses(page: Page, tracker: FontTracker, generatio
   return tracker.responsesFor(generation).filter((response) => urls.has(response.url));
 }
 
+async function clearServiceWorkerState(page: Page) {
+  await page.goto('/');
+  await page.evaluate(async () => {
+    await Promise.all((await navigator.serviceWorker.getRegistrations()).map((registration) => registration.unregister()));
+    await Promise.all((await caches.keys()).map((key) => caches.delete(key)));
+  });
+}
+
 function totalBytes(responses: FontResponse[]) {
   return responses.reduce((total, response) => total + response.bytes, 0);
 }
@@ -129,6 +137,7 @@ test.describe('performance delivery', () => {
 
   test('browse hides later pages in SSR and loads the next font block on pagination', async ({ page }) => {
     const fonts = trackFonts(page);
+    await clearServiceWorkerState(page);
     const navigation = fonts.beginNavigation();
     await page.goto('/browse/');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
@@ -136,7 +145,7 @@ test.describe('performance delivery', () => {
     const initialResponses = await documentFontResponses(page, fonts, navigation);
     const initialCount = initialResponses.length;
     const initialBytes = totalBytes(initialResponses);
-    expect(initialBytes, `document font responses: ${JSON.stringify(initialResponses)}`).toBeLessThan(250 * 1024);
+    expect(initialBytes).toBeLessThan(250 * 1024);
 
     await page.getByRole('button', { name: '下一页' }).click();
     await expect(page.locator('[data-page]')).toHaveText('2 / 6');
