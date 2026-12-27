@@ -1,29 +1,46 @@
 # 余响 · AFTERSOUND
 
-> 书、电影与音乐里，仍在回响的句子。
-> 散场之后，还在响的话。
+> 书合上，电影散场，歌停了。还有一句话没有走。
 
-余响是一个极简的经典作品摘句收藏：每部电影 / 每本书只保留 **简介 + 人物 + 摘录 + 豆瓣**。
-当前收录 252 部电影、124 本书、12 首音乐，共 388 部作品；音乐使用静态版本核对与原创听觉笔记，不展示歌词、不接入 Apple Music API、个人资料库或在线播放；另有 3 首备用候选保留在研究文档中，未进入作品池。
+余响是一座不急着更新的静态片库：把作品里值得多停一会儿的句子，留给下一次打开。
 
-- 线上地址：https://aftersound.jiahongw.com
-- 产品与工程规格：[docs/SPEC.md](./docs/SPEC.md)
-- UI 设计稿：[docs/design.html](./docs/design.html)
+**252 部电影 · 124 本书 · 12 首音乐 · 共 388 部作品**
 
-## 三个入口
+音乐是静态的版本记录与原创听觉笔记：不展示歌词，不提供播放，也不接入账号、个人资料库或运行时 API。
 
-- **随机**：每次打开随机抽到一部作品 —— 电影用「胶片老虎机 · 片门落定」，书用「卡片目录 · 抽卡落定」，音乐用「黑胶落针」。
-- **导航**：全部 388 部混排列表，支持类型筛选与搜索（片名 / 书名 / 歌名 / 作者 / 导演 / 歌手 / 台词 / 听觉笔记）。
-- **关于**：数据来源、摘录原则与版权说明。
+- 在线：<https://aftersound.jiahongw.com>
+- 规格：[docs/SPEC.md](./docs/SPEC.md)
+- 设计稿：[docs/design.html](./docs/design.html)
+- 内容研究：[docs/research/](./docs/research/)
+- 动效视觉证据：[docs/evidence/](./docs/evidence/)
 
-## 技术栈
+## 怎么逛
 
-- Astro 7 + TypeScript + Zod 4，静态预渲染
-- Cloudflare Workers Static Assets，自定义域名 `aftersound.jiahongw.com`
-- Vitest 单测 + Playwright E2E
-- GitHub Actions：PR 与 `main` 推送跑 `npm run verify` + Playwright E2E + Wrangler dry-run
-- Cloudflare Workers Builds（Git 集成）：`main` 有推送即自动 `npm run build` → `npx wrangler deploy --strict` 部署
+- **随机** `/`：从 388 部作品里抽一部。电影放映、书页翻阅、音乐落针，各有自己的落定方式。
+- **导航** `/browse`：混排浏览、按媒介筛选、搜索作品与摘录，悬停可预览。
+- **关于** `/about`：来源、摘录原则与版权边界。
 
-### 性能与字体缓存
+每部作品只留下简介、人物、摘录和外部链接；不写“为什么看”，不塞编辑按语。
 
-`npm run build` 会在 Astro 静态构建后按页面可见字形生成 Noto Serif SC、Cormorant Garamond Italic 与 IBM Plex Mono 子集，并把缺失的 Google Fonts 子集缓存到 `src/generated/fonts/`。生成的字体 CSS 会内联进页面，哈希命名的字体、海报 WebP 与 Astro 资源使用 immutable 缓存，Service Worker v3 对导航使用 stale-while-revalidate，对静态资源使用 cache-first。构建只在缓存缺失时需要联网，缓存命中时可以离线构建。`astro dev` 使用系统字体，查看真实字体请运行 `npm run build && npm run preview`。
+## 纯静态，真的
+
+Astro 预渲染全部页面，Cloudflare Workers Static Assets 负责分发；没有 React、D1、运行时 API 或动态数据库。作品数据在 `src/data/works/{film,book,music}/`，由 TypeScript + Zod 校验。
+
+## 本地运行
+
+```bash
+npm ci
+npm run dev                    # 开发服务器
+npm run build                  # 生成静态站点
+npm run preview                # 预览 dist（先 build）
+npm run verify                 # lint、类型检查、单测、构建
+npm run test:e2e               # Playwright E2E
+```
+
+想看构建期字体与最终资源，请运行 `npm run build && npm run preview`；`npm run dev` 使用系统字体。
+
+## 部署
+
+- **PR Preview**：提交 PR 后由 Cloudflare Workers Builds 生成预览；GitHub Actions 同时运行质量检查与 Wrangler dry-run，但不负责部署。
+- **Production**：合并并推送 `main` 后，Workers Builds 执行 `npm run build` 与 `npx wrangler deploy --strict`，发布到 <https://aftersound.jiahongw.com>。
+- **手动兜底**：`npm run deploy`；仅检查部署包可用性用 `npm run deploy:dry-run`。
