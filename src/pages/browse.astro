@@ -77,7 +77,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
   const previewQuote = document.querySelector<HTMLElement>('[data-preview-quote]');
   const previewLink = document.querySelector<HTMLAnchorElement>('[data-preview-link]');
   const pageSize = 24;
-  const pagedFontStyles = [...document.querySelectorAll<HTMLStyleElement>('[data-font-page]')];
+  const pagedFontStyles = [...document.querySelectorAll<HTMLTemplateElement>('[data-font-page]')];
   let page = 1;
   let kind = 'all';
   let activeRow = rows[0];
@@ -85,10 +85,13 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
   function activateFontsForCurrentView() {
     const hasQuery = Boolean(search?.value.trim());
     const styles = kind === 'all' && !hasQuery ? pagedFontStyles.slice(0, page) : pagedFontStyles;
-    styles.forEach((style) => {
-      style.type = 'text/css';
-      style.disabled = false;
-      style.media = 'all';
+    styles.forEach((template) => {
+      if (!template.isConnected) return;
+      const style = document.createElement('style');
+      style.dataset.fonts = '';
+      style.dataset.fontPage = template.dataset.fontPage ?? '';
+      style.textContent = template.content.textContent;
+      template.replaceWith(style);
     });
   }
 
