@@ -350,7 +350,7 @@ function injectHead(html, css, preload, extra = '') {
 
 function injectPagedHead(html, cssPages, preload) {
   const styles = cssPages.map((css, index) => index
-    ? `<template data-font-page="${index}">${css}</template>`
+    ? `<script type="application/octet-stream" data-font-page="${index}">${Buffer.from(css).toString('base64')}</script>`
     : `<style data-fonts>${css}</style>`
   ).join('');
   const addition = `${styles}${preload ? `<link rel="preload" as="font" type="font/woff2" href="${preload}" crossorigin>` : ''}`;
