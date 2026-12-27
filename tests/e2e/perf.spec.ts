@@ -142,7 +142,12 @@ test.describe('performance delivery', () => {
     const initialResponses = await documentFontResponses(page, fonts, navigation);
     const initialCount = initialResponses.length;
     const initialBytes = totalBytes(initialResponses);
-    expect(initialBytes).toBeLessThan(250 * 1024);
+    const browseState = await page.evaluate(() => ({
+      search: (document.querySelector('[data-search]') as HTMLInputElement | null)?.value,
+      encodedBlocks: document.querySelectorAll('script[data-font-page]').length,
+      activeBlocks: document.querySelectorAll('style[data-fonts][data-font-page]').length,
+    }));
+    expect(initialBytes, `browse state: ${JSON.stringify(browseState)} responses: ${JSON.stringify(initialResponses)}`).toBeLessThan(250 * 1024);
 
     await page.getByRole('button', { name: '下一页' }).click();
     await expect(page.locator('[data-page]')).toHaveText('2 / 6');
