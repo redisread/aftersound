@@ -23,7 +23,7 @@ export const WorkSchema = z.object({
   // Negative years represent BCE publication dates in the source catalogue.
   year: z.number().int().min(-3000).max(2100),
   genres: z.array(z.string().min(1)).min(1),
-  rating: z.number().min(0).max(10),
+  rating: z.number().min(0).max(10).optional(),
   synopsis: z.string().min(1).max(600),
   cover: z.object({
     url: urlOrPath.optional(),
@@ -36,7 +36,7 @@ export const WorkSchema = z.object({
     name: z.string().min(1),
     avatar: urlOrPath.optional(),
   })).min(0).max(8),
-  // Current catalogue holds 2–5 quotes per work; target is five once sources/editions are confirmed.
+  // The catalogue keeps only verified excerpts or original listening notes; length is content-driven.
   quotes: z.array(QuoteSchema).min(1).max(10),
   doubanUrl: urlOrPath.optional(),
   publishedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
@@ -44,7 +44,17 @@ export const WorkSchema = z.object({
     duration: z.number().int().positive().optional(),
     pages: z.number().int().positive().optional(),
     category: z.string().min(1).optional(),
+    album: z.string().min(1).optional(),
+    version: z.string().min(1).optional(),
+    storefront: z.string().regex(/^[A-Z]{2}$/).optional(),
+    trackId: z.number().int().positive().optional(),
+    credits: z.array(z.string().min(1)).min(1).max(8).optional(),
+    externalUrl: urlOrPath.optional(),
   }).optional(),
+}).superRefine((work, ctx) => {
+  if (work.kind !== 'music' && work.rating === undefined) {
+    ctx.addIssue({ code: 'custom', path: ['rating'], message: 'Film and book works require a rating' });
+  }
 });
 
 export type WorkKind = z.infer<typeof WorkKindSchema>;

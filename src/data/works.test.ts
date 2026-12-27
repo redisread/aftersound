@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { books, films, getDoubanSearchUrl, works, workSearchText } from './works';
+import { books, films, getDoubanSearchUrl, music, works, workSearchText } from './works';
 
 function searchWorks(query: string) {
   const normalized = query.trim().toLocaleLowerCase();
@@ -7,17 +7,26 @@ function searchWorks(query: string) {
 }
 
 describe('works loader', () => {
-  it('loads all 376 works and splits films from books', () => {
-    expect(works).toHaveLength(376);
+  it('loads all 388 works and splits films, books, and music', () => {
+    expect(works).toHaveLength(388);
     expect(films).toHaveLength(252);
     expect(books).toHaveLength(124);
-    expect(new Set(works.map((work) => work.id)).size).toBe(376);
+    expect(music).toHaveLength(12);
+    expect(new Set(works.map((work) => work.id)).size).toBe(388);
     const identities = works.map((work) => `${work.kind}|${work.title}|${work.creator.name}|${work.year}`);
     expect(new Set(identities).size).toBe(works.length);
     expect(films.every((work) => work.kind === 'film')).toBe(true);
     expect(books.every((work) => work.kind === 'book')).toBe(true);
-    expect(works.every((work) => work.kind !== 'music')).toBe(true);
+    expect(music.every((work) => work.kind === 'music')).toBe(true);
+    expect(music.every((work) => work.quotes.every((quote) => !quote.text.includes('歌词')))).toBe(true);
   });
+
+  it('keeps music as static, versioned notes without playback fields', () => {
+    expect(music.every((work) => work.rating === undefined)).toBe(true);
+    expect(music.every((work) => work.meta?.trackId && work.meta.storefront && work.meta.version && work.meta.album && work.meta.externalUrl)).toBe(true);
+    expect(music.every((work) => work.quotes.every((quote) => !quote.timestamp))).toBe(true);
+  });
+
 
   it('keeps quote text unique within each work', () => {
     for (const work of works) {
@@ -66,8 +75,10 @@ describe('works loader', () => {
   it('falls back to a kind-specific Douban search URL when a link is absent', () => {
     const film = works.find((item) => item.id === 'cinema-paradiso');
     const book = works.find((item) => item.id === '1984');
+    const song = music.find((item) => item.id === 'zhao-lei-i-remember');
     expect(film).toBeDefined();
     expect(book).toBeDefined();
+    expect(song).toBeDefined();
 
     const filmUrl = getDoubanSearchUrl(film!);
     expect(filmUrl.startsWith('https://search.douban.com/movie/subject_search?')).toBe(true);
@@ -82,5 +93,12 @@ describe('works loader', () => {
     const bookQuery = new URL(bookUrl).searchParams.get('search_text') ?? '';
     expect(bookQuery).toContain(book!.title);
     expect(bookQuery).toContain(book!.creator.name);
+
+    const musicUrl = getDoubanSearchUrl(song!);
+    expect(musicUrl.startsWith('https://search.douban.com/music/subject_search?')).toBe(true);
+    expect(new URL(musicUrl).searchParams.get('cat')).toBe('1003');
+    const musicQuery = new URL(musicUrl).searchParams.get('search_text') ?? '';
+    expect(musicQuery).toContain(song!.title);
+    expect(musicQuery).toContain(song!.creator.name);
   });
 });

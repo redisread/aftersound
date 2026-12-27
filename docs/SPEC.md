@@ -7,8 +7,8 @@
 
 ## 1. 产品定位
 
-- 余响收录 252 部电影与 124 本书（含 Top250 片库导入及《机器人之梦》），共 376 部作品。
-- 当前只支持 `film` 与 `book`；音乐 `music` 在数据模型、导航、索引筛选与动效中预留，本期不实现。
+- 余响收录 252 部电影、124 本书与 12 首音乐，共 388 部作品；另有 3 首备用候选仅保留在音乐研究文档中。
+- 支持 `film`、`book` 与 `music`；音乐为静态作品记录，不接入账号、MusicKit/API、个人资料库、在线播放或 D1。
 - 不做 API、不做运行时健康检查路由；静态预渲染 + Cloudflare Workers Static Assets。
 - 不做「为什么看这部」、不做「原始策展笔记 / 编辑的话 / 正文渲染」；每部作品只保留：**简介 + 人物 + 摘录 + 豆瓣**。
 - 站点不是「每日更新」叙事：首页每次随机抽到一部作品，文案随媒介切换（正在放映 / 正在翻阅，换一部 / 换一本）。
@@ -20,7 +20,7 @@
 | 路由 | 名称 | 说明 |
 | --- | --- | --- |
 | `/` | 随机 | 每次打开随机抽到一部电影或书；显示主台词/书摘、封面、元数据、两个按钮（看简介与摘录 / 换一部或换一本）、上一部·下一部 |
-| `/browse`（或 `/guide`） | 导航 | 全部 376 部混排列表：类型标签（影/书）、筛选（全部 · 电影 · 书 · 音乐·即将）、搜索（片名/书名/作者/导演/台词）、悬停预览、分页 |
+| `/browse`（或 `/guide`） | 导航 | 全部 388 部混排列表：类型标签（影/书/乐）、筛选（全部 · 电影 · 书 · 音乐）、搜索（片名/书名/歌名/作者/导演/歌手/听觉笔记）、悬停预览、分页 |
 | `/work/[id]` | 详情 | 封面 → 标题与元数据 → 故事 → 人物 → 看摘录 / 豆瓣；第二屏为深色「摘录」区 |
 | `/about` | 关于 | 数据来源、摘录原则、版权与链接说明 |
 
@@ -28,7 +28,7 @@
 
 - 电影：`角色 · 时间码`（如：瑞德 · Red, 00:42:17）
 - 书：`作者或书中人物 · 章节 / 页码`
-- 音乐（预留）：`歌手 · 时间码`
+- 音乐：`歌手 · 版本 / 专辑 / 时长`；听觉笔记不展示歌词，只有实际核对的时间段才写入时间码。
 
 豆瓣链接：指向豆瓣电影 / 豆瓣读书 / 豆瓣音乐；缺 `doubanUrl` 时按 `kind` 跳对应豆瓣搜索（标题 + 作者/导演）。
 
@@ -38,26 +38,26 @@
 // src/schemas/work.ts（Zod 4）
 type Work = {
   id: string;
-  kind: 'film' | 'book'; // 预留 'music'
+  kind: 'film' | 'book' | 'music';
   title: string;
   titleOriginal?: string;
   creator: { role: string; name: string }; // 导演 / 作者 / 音乐人
   year: number;
   genres: string[];
-  rating: number; // 豆瓣 10 分制
+  rating?: number; // 电影/书为豆瓣 10 分制；音乐省略，不填虚假评分
   synopsis: string; // 简介 ≤ 160 字
   cover: { url?: string; bg?: string; title?: string; author?: string };
   people: { role: string; name: string; avatar?: string }[]; // 主演+角色 / 作者·译者
-  quotes: { text: string; speaker?: string; source?: string; timestamp?: string }[]; // 1–10 条（现状 2–5 条），目标 5 条
+  quotes: { text: string; speaker?: string; source?: string; timestamp?: string }[]; // 1–10 条，数量由已核内容决定
   doubanUrl?: string;
   publishedDate?: string;
   // 媒介专属元数据
-  meta?: { duration?: number; pages?: number; category?: string };
+  meta?: { duration?: number; pages?: number; category?: string; album?: string; version?: string; storefront?: string; trackId?: number; credits?: string[]; externalUrl?: string };
 };
 ```
 
-- 目录：`src/data/works/{film,book}/<id>.md`，frontmatter 存全部字段；`works.ts` 加载并按 `kind` 做 Zod 校验。
-- 数据来源：`src/data/works/{film,book}/<id>.md`（252 部电影 + 124 本书；Top250 片库导入及《机器人之梦》（2026-12-27）后共 376 部）；电影封面为本地 `/covers/film/*.webp` 或版式封面。片库电影首批每部保留 1 句引文，本轮其中 37 部各新增 2 条 IMSDb 引文，当前为 203 部 1 句、37 部 3 句；239 / 240 部片库电影依据 IMDb 公共数据集补入至少 2 位主演与角色，`douban-1307315` 仅保留 1 位可核实中文原声 credit，另为《机器人之梦》补入 IMDb 可核对的两个非言语角色；导入片不写 `publishedDate`。
+- 目录：`src/data/works/{film,book,music}/<id>.md`，frontmatter 存全部字段；`works.ts` 加载并按 `kind` 做 Zod 校验。
+- 数据来源：`src/data/works/{film,book,music}/<id>.md`（252 部电影 + 124 本书 + 12 首音乐）；电影封面为本地 `/covers/film/*.webp` 或版式封面，音乐使用静态 1:1 版式封面。
 - 书的封面使用**版式封面**（深底 `#14120F` + 书名 + 作者 + 朱砂元素），不依赖外链图片；电影海报保留图片，加载失败时回退版式封面。
 - 数据缺口（见 §9）：2 本书不足 5 句；电影侧仍有既有片和片库引文缺口，`doubanUrl` 待补。
 
@@ -75,7 +75,7 @@ type Work = {
 
 - 字体：标题与句子使用构建期按页生成并缓存于 `src/generated/fonts/` 的 Noto Serif SC 可变字体子集（Google Fonts `text=` 子集）。西文原名使用同样按页子集化的 Cormorant Garamond Italic，元信息使用同样按页子集化的 IBM Plex Mono，正文使用系统无衬线。
 - 形态：按钮圆角 999px、标签 4px、封面 2px；无阴影、无渐变按钮；无主题切换。
-- 类型标签：`影`（墨黑实底）、`书`（墨线描边）；`音乐 · 即将` 为不可点弱化态。
+- 类型标签：`影`（墨黑实底）、`书`（墨线描边）、`乐`（朱砂描边）。
 - 响应式：移动端一列、平板两列、桌面三至四列（导航/索引表格在桌面为列表 + 右侧预览）。
 - PWA：`manifest.webmanifest` 与 `theme-color` 保持同步；`sw.js` 的 `CACHE_NAME` 每次样式变更需 bump。
 
@@ -94,7 +94,7 @@ type Work = {
 - 质感层：电影 = 颗粒 / 片门抖动 / 划痕 / 暗角 / 暖光束；书 = 纸纹 / 卡片边缘阴影 / 墨点 / 灯下微尘。
 - 禁用：CRT 扫描线、色散、整屏高频闪烁、漏光、VHS 故障、打字机、8→1 倒计时、整页抖动。
 - `prefers-reduced-motion: reduce`：150ms 交叉淡化 + `aria-live` 播报「已换到《…》」。按钮 `aria-label` 随状态更新。
-- 随机池：全部 376 部混抽；电影与书都会出现在首页。
+- 随机池：全部 388 部混抽；电影、书与音乐都会出现在首页。
 
 ## 6. 技术栈与目录
 
@@ -138,7 +138,7 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 
 | 项 | 现状 | 目标 |
 | --- | --- | --- |
-| 书摘数量 | 124 本中仍有 2 本不足 5 句；`robinson-crusoe-2026` 已补到 5 句，`deep-work` 与 `island-bookstore` 也已通过公开 OCR 原文补到 5 句 | `1587` 与 `tokio-2026` 需提供出版社/译者/ISBN 或固定电子版后补到 5 句（缺口清单见 `docs/research/missing-data-2026-12.md`） |
+| 书摘数量 | 124 本中仍有 2 本不足 5 句；`robinson-crusoe-2026` 已补到 5 句，`deep-work` 与 `island-bookstore` 也已通过公开 OCR 原文补到 5 句 | `1587` 与 `tokio-2026` 需提供出版社/译者/ISBN 或固定电子版后补充已核内容（缺口清单见 `docs/research/missing-data-2026-12.md`） |
 | 电影台词 | 252 部；既有 12 部中 8 部已到 5 句，`cinema-paradiso` 有 6 句，`the-godfather` 有 4 句，`leon-the-professional` 与 `lonesome-dove` 各有 3 句；片库批次逐条登记；剧本来源不写猜测时间码 | 提供具体片源/字幕版本后，按原文、说话者与 `HH:MM:SS` 分批补齐；未核内容不落库 |
 | 豆瓣链接 | 全部缺 `doubanUrl`（不写未核实 subject id） | 缺失时按 `kind` 跳豆瓣对应搜索（电影 `movie/subject_search`、书 `book/subject_search`）；用户确认唯一条目后再回填直链 |
 | 书摘 speaker | 目前只有章节 | 可选补充说话人物（书中角色） |
@@ -147,6 +147,6 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 
 ## 10. 里程碑
 
-- **P1 产品上线**：脚手架 + 统一模型 + 收录 376 部作品（252 部电影、124 本书）+ 首页双态 + 导航页 + 详情/摘录 + 双轨动效 + 清理旧 API 与旧文案 + CI 自动部署。
+- **P1 产品上线**：脚手架 + 统一模型 + 收录 388 部作品（252 部电影、124 本书、12 首音乐）+ 首页三态 + 导航页 + 详情/摘录 + 三轨动效 + 清理旧 API 与旧文案 + CI 自动部署。
 - **P2 内容补齐**：引文补齐（书 2 本 + 现有电影及片库缺句）与豆瓣链接、RSS 输出（可选）、PWA 复核。
-- **P3 音乐预留**：点亮 `kind: 'music'`、索引筛选、黑胶落针动效、1:1 封面 —— 本期不实现。
+- **P3 音乐首发**：点亮 `kind: 'music'`、索引筛选、黑胶落针动效、1:1 封面；首发 12 首，3 首备用候选留在研究文档。

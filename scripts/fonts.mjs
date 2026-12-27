@@ -314,7 +314,7 @@ function browseGlyphBlocks(html) {
       attribute(card, 'data-cover-title'),
       attribute(card, 'data-cover-author'),
       attribute(card, 'data-quote'),
-      `余响 · ${kind === 'book' ? 'BOOK' : 'FILM'} ${year}`,
+      `余响 · ${kind === 'book' ? 'BOOK' : kind === 'music' ? 'MUSIC' : 'FILM'} ${year}`,
       '“”·',
     ].forEach((value) => addText(set, value));
     return set;

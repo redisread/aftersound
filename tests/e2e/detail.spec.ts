@@ -32,6 +32,17 @@ test.describe('work details', () => {
     await expect.poll(() => page.locator('.detail__cover img').evaluate((image) => (image as HTMLImageElement).naturalWidth), { timeout: 10_000 }).toBeGreaterThan(0);
   });
 
+  test('music detail renders static version metadata and original listening-note label', async ({ page }) => {
+    await page.goto('/work/passenger-let-her-go-acoustic/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let Her Go');
+    await expect(page.locator('.detail__top .meta')).toHaveText('静态记录');
+    await expect(page.locator('.detail__meta')).toContainText('04:27');
+    await expect(page.locator('.detail__meta')).toContainText('Acoustic Version');
+    await expect(page.locator('.detail__music-source')).toHaveText('版本核对 · Apple Music / TW · 不提供播放');
+    await expect(page.getByRole('link', { name: /在 Apple Music 打开/ })).toHaveAttribute('href', /music\.apple\.com\/tw\/album\/.*i=1446508279/);
+    await expect(page.locator('.quote-item').first().locator('p')).toHaveText('AFTERSOUND 原创听觉笔记');
+  });
+
   test('book detail renders book metadata, people, source attribution, and fallback', async ({ page }) => {
     await page.goto('/work/1984/');
     await expect(page.locator('.detail__cover .work-cover')).toBeVisible();

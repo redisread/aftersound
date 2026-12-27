@@ -26,6 +26,7 @@ export const works: Work[] = Object.entries(workDocuments)
 
 export const films = works.filter((work) => work.kind === 'film');
 export const books = works.filter((work) => work.kind === 'book');
+export const music = works.filter((work) => work.kind === 'music');
 
 export function getWorkById(id: string): Work | undefined {
   return works.find((work) => work.id === id);
@@ -40,6 +41,7 @@ export function getDoubanSearchUrl(work: Work): string {
   const query = encodeURIComponent(`${work.title} ${work.creator.name}`);
   if (work.kind === 'film') return `https://search.douban.com/movie/subject_search?search_text=${query}&cat=1002`;
   if (work.kind === 'book') return `https://search.douban.com/book/subject_search?search_text=${query}&cat=1001`;
+  if (work.kind === 'music') return `https://search.douban.com/music/subject_search?search_text=${query}&cat=1003`;
   return `https://www.douban.com/search?q=${query}`;
 }
 

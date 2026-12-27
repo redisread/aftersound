@@ -3,25 +3,28 @@ import type { Work } from '../schemas/work';
 interface Props { work: Work; eager?: boolean; class?: string; }
 const { work, eager = false, class: className = '' } = Astro.props;
 const isBook = work.kind === 'book';
+const isMusic = work.kind === 'music';
+const kindLabel = isBook ? '书' : isMusic ? '乐' : '影';
 ---
 <div class:list={['work-cover', `work-cover--${work.kind}`, className]} style={`--cover-bg: ${work.cover.bg}`}>
-  {isBook ? (
+  {isBook || isMusic ? (
     <div class="work-cover__type">
-      <span class="work-cover__small">余响 · BOOK {work.year}</span>
+      <span class="work-cover__small">余响 · {isMusic ? 'MUSIC' : 'BOOK'} {work.year}</span>
       <strong>{work.cover.title ?? work.title}</strong>
       <span>{work.cover.author ?? work.creator.name}</span>
-      <i aria-hidden="true">·</i>
+      <i aria-hidden="true">{isMusic ? '◌' : '·'}</i>
     </div>
   ) : work.cover.url ? (
     <img src={work.cover.url} alt={`《${work.title}》封面`} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={eager ? 'async' : undefined} width="600" height="900" />
   ) : (
     <div class="work-cover__type"><strong>{work.title}</strong><span>{work.creator.name}</span></div>
   )}
-  <span class="work-cover__kind" aria-hidden="true">{isBook ? '书' : '影'}</span>
+  <span class="work-cover__kind" aria-hidden="true">{kindLabel}</span>
 </div>
 
 <style>
   .work-cover { position: relative; overflow: hidden; aspect-ratio: 2 / 3; background: var(--cover-bg); color: var(--paper); }
+  .work-cover--music { aspect-ratio: 1; }
   .work-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
   .work-cover:hover img { transform: scale(1.04); }
   .work-cover__type { display: flex; height: 100%; flex-direction: column; padding: 1.4rem; background: var(--cover-bg); }
