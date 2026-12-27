@@ -13,7 +13,7 @@ genres:
 rating: 9.2
 synopsis: 蝙蝠侠与戈登警长、检察官哈维·丹特联手打击犯罪，但神秘的小丑出现，用混乱和恐惧挑战蝙蝠侠的道德底线，迫使他在正义与黑暗之间做出选择。
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/1/1c/The_Dark_Knight_%282008_film%29.jpg
+  url: /covers/film/the-dark-knight.8f71ac15.webp
   bg: "linear-gradient(145deg, #1a1a1a, #3a3a3a, #1a1a1a)"
 people:
   - role: 蝙蝠侠/布鲁斯·韦恩

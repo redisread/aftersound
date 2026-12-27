@@ -13,7 +13,7 @@ genres:
 rating: 9.3
 synopsis: 地球环境恶化，前NASA飞行员库珀为了拯救人类，告别儿女，与其他探险家一起穿越虫洞，寻找人类的新家园。
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg
+  url: /covers/film/interstellar.70fe42e3.webp
   bg: "linear-gradient(145deg, #0a0a1a, #1a1a3a, #0a0a1a)"
 people:
   - role: 库珀

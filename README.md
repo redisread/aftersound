@@ -23,6 +23,10 @@
 - Vitest 单测 + Playwright E2E
 - GitHub Actions：PR 跑 `npm run verify`，`main` 合并后自动 `wrangler deploy`
 
+### 性能与字体缓存
+
+`npm run build` 会在 Astro 静态构建后按页面可见字形生成 Noto Serif SC、Cormorant Garamond Italic 与 IBM Plex Mono 子集，并把缺失的 Google Fonts 子集缓存到 `src/generated/fonts/`。生成的字体 CSS 会内联进页面，哈希命名的字体、海报 WebP 与 Astro 资源使用 immutable 缓存，Service Worker v3 对导航使用 stale-while-revalidate，对静态资源使用 cache-first。构建只在缓存缺失时需要联网，缓存命中时可以离线构建。`astro dev` 使用系统字体，查看真实字体请运行 `npm run build && npm run preview`。
+
 ## 来源
 
 合并自 [daily-movie](https://github.com/redisread/daily-movie) 与 [daily-book](https://github.com/redisread/daily-book)。

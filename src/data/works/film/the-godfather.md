@@ -13,7 +13,7 @@ genres:
 rating: 9.3
 synopsis: 以维托·柯里昂为首的黑帮家族在纽约势力庞大，小儿子迈克尔本不想参与家族生意，但在父亲被暗杀后，他被迫卷入黑帮斗争，最终成为新一代教父。
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg
+  url: /covers/film/the-godfather.ee695d14.webp
   bg: "linear-gradient(145deg, #0a0a0a, #2a2a2a, #0a0a0a)"
 people:
   - role: 维托·柯里昂

@@ -14,7 +14,7 @@ rating: 9.2
 synopsis: 二战后的西西里小镇，童年托托与「天堂电影院」的盲人放映师阿尔弗雷多结下忘年之交。阿尔弗雷多教他放电影，也用经典影片教他做人。多年后，已成为著名导演的萨尔瓦多在罗马接到阿尔弗雷多的死讯，赶回阔别三十年的故乡。遗孀交给他一卷被神父剪掉的所有吻戏胶片——Alfredo
   把它悄悄留给了他。托托终于明白：所谓「永不回头」，是放手让你去远方；而真正爱你的人，会替你守着那些被剪掉的光。
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/8/86/CinemaParadiso.jpg
+  url: /covers/film/cinema-paradiso.e56a174c.webp
   bg: "linear-gradient(145deg, #2a1a0a, #5a3a1a, #2a1a0a)"
 people:
   - role: 阿尔弗雷多（放映师）

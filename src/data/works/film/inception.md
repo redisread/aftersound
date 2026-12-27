@@ -13,7 +13,7 @@ genres:
 rating: 9.3
 synopsis: 柯布是一名经验丰富的盗梦者，擅长在目标人物睡着时潜入其梦境窃取机密。为了回家与孩子团聚，他接受了一项看似不可能的任务：在目标脑中植入一个想法。
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg
+  url: /covers/film/inception.195c2ea7.webp
   bg: "linear-gradient(145deg, #1a1a2a, #2a2a4a, #1a1a2a)"
 people:
   - role: 柯布

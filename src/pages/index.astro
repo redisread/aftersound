@@ -53,7 +53,7 @@ function kindLabel(kind: string) {
       </div>
       <div class="home__cover-wrap">
         <div class:list={['home__cover', `home__cover--${fallback.kind}`]} data-random-cover style={`--cover-bg: ${fallback.cover.bg}`}>
-          {fallback.cover.url && <img data-random-cover-image src={fallback.cover.url} alt={`《${fallback.title}》封面`} loading="eager" width="600" height="900" />}
+          {fallback.cover.url && <img data-random-cover-image src={fallback.cover.url} alt={`《${fallback.title}》封面`} loading="eager" fetchpriority="high" decoding="async" width="600" height="900" />}
           <div class="home__cover-type" data-random-cover-type hidden={Boolean(fallback.cover.url)}>
             <span class="home__cover-small" data-random-cover-small>{fallback.kind === 'book' ? `余响 · BOOK ${fallback.year}` : `余响 · FILM ${fallback.year}`}</span>
             <strong data-random-cover-title>{fallback.cover.title ?? fallback.title}</strong>
@@ -92,6 +92,9 @@ function kindLabel(kind: string) {
   };
   const indexElement = document.querySelector('#random-index');
   const workIndex = JSON.parse(indexElement?.textContent ?? '[]') as RandomWork[];
+  const fontIndexElement = document.querySelector('#font-index');
+  const fontIndex = JSON.parse(fontIndexElement?.textContent ?? '{}') as Record<string, string>;
+  const injectedFonts = new Set<string>();
   const initialId = document.querySelector<HTMLElement>('[data-random-root]')?.dataset.workId ?? '';
   const root = document.querySelector<HTMLElement>('[data-random-root]')!;
   const title = document.querySelector<HTMLElement>('[data-random-title]');
@@ -134,6 +137,18 @@ function kindLabel(kind: string) {
     if (previous) previous.disabled = historyCursor <= 0;
     if (next) next.disabled = historyCursor < 0 || historyCursor >= history.length - 1;
     if (position) position.textContent = `本次抽选 ${Math.max(historyCursor + 1, 1)} / ${Math.max(history.length, 1)}`;
+  }
+
+  function ensureFont(workId: string) {
+    if (injectedFonts.has(workId)) return;
+    const href = fontIndex[workId];
+    if (!href) return;
+    injectedFonts.add(workId);
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.dataset.font = workId;
+    link.href = href;
+    document.head.appendChild(link);
   }
 
   function updateCover(work: RandomWork) {
@@ -185,7 +200,10 @@ function kindLabel(kind: string) {
     liveRegion,
     busyControls: [previous, next].filter((button): button is HTMLButtonElement => Boolean(button)),
     getReducedMotion: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    prepare: (work) => renderWork(work, pendingSource),
+    prepare: (work) => {
+      ensureFont(work.id);
+      renderWork(work, pendingSource);
+    },
   });
 
   function transitionTo(work: RandomWork, source: string) {
@@ -220,6 +238,7 @@ function kindLabel(kind: string) {
     const first = randomWork(initialId);
     history.push(first.id);
     historyCursor = 0;
+    ensureFont(first.id);
     renderWork(first, 'initial');
     root.dataset.randomStage = 'resolved';
     root.dataset.motionState = 'idle';

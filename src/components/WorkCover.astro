@@ -13,7 +13,7 @@ const isBook = work.kind === 'book';
       <i aria-hidden="true">·</i>
     </div>
   ) : work.cover.url ? (
-    <img src={work.cover.url} alt={`《${work.title}》封面`} loading={eager ? 'eager' : 'lazy'} width="600" height="900" />
+    <img src={work.cover.url} alt={`《${work.title}》封面`} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={eager ? 'async' : undefined} width="600" height="900" />
   ) : (
     <div class="work-cover__type"><strong>{work.title}</strong><span>{work.creator.name}</span></div>
   )}

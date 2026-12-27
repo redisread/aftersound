@@ -9,6 +9,9 @@ interface Props {
 
 const { title = '余响 / AFTERSOUND', description = '书、电影与音乐里的五句话。散场之后，还在响的话。', image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://aftersound.jiahongw.com');
+const imageUrl = image && image.startsWith('/')
+  ? new URL(image, Astro.site ?? 'https://aftersound.jiahongw.com').href
+  : image;
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -20,7 +23,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://aftersound.
     <link rel="canonical" href={canonical} />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {image && <meta property="og:image" content={image} />}
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <title>{title}</title>

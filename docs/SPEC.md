@@ -73,7 +73,7 @@ type Work = {
 | `--muted` | `#7A7166` | 次要文字 |
 | `--line` | `#D8CCB8` | 分割线 / 边框 |
 
-- 字体：标题与句子 Noto Serif SC（自托管子集）；西文原名 Cormorant Garamond Italic；元信息 mono；正文系统无衬线。
+- 字体：标题与句子使用构建期按页生成并缓存于 `src/generated/fonts/` 的 Noto Serif SC 可变字体子集（Google Fonts `text=` 子集）。西文原名使用同样按页子集化的 Cormorant Garamond Italic，元信息使用同样按页子集化的 IBM Plex Mono，正文使用系统无衬线。
 - 形态：按钮圆角 999px、标签 4px、封面 2px；无阴影、无渐变按钮；无主题切换。
 - 类型标签：`影`（墨黑实底）、`书`（墨线描边）；`音乐 · 即将` 为不可点弱化态。
 - 响应式：移动端一列、平板两列、桌面三至四列（导航/索引表格在桌面为列表 + 右侧预览）。
@@ -110,12 +110,22 @@ src/
   pages/        # index.astro / browse.astro（或 guide）/ work/[id].astro / about.astro / 404.astro / rss.xml.ts
   schemas/      # work.ts、__tests__/
   styles/       # tokens.css、global.css
-public/         # covers/、fonts/、favicon、manifest、sw.js
+  generated/fonts/ # 构建期按页字体子集缓存
+scripts/        # fonts.mjs 等构建脚本
+public/         # covers/、_headers、favicon、manifest、sw.js
 tests/e2e/      # home.spec.ts、guide.spec.ts、work.spec.ts
 wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；assets ./dist
 ```
 
-## 7. CI / 自动部署
+## 7. 性能与缓存
+
+- 字体按页面可见字形生成子集。作品详情合并详情页与首页随机渲染字段，首页为每部作品生成可动态注入的字体 CSS，导航按 24 行分页生成互不重叠的字体块。Google Fonts 的 `text=` 请求每块最多 500 个字符，缓存命中时构建不重复联网。
+- 页面 CSS 使用 Astro `inlineStylesheets: 'always'` 内联，页面不请求 `/_astro/*.css`。字体子集保存在 `src/generated/fonts/`，构建产物复制到 `dist/fonts/sub/`。
+- `public/_headers` 为字体、海报和 Astro 资源设置一年 immutable 缓存。HTML 保持默认的重新验证策略，`sw.js` 使用 no-cache。
+- Service Worker v3 对导航采用 stale-while-revalidate，对同源字体、海报、Astro 资源、favicon 与 manifest 采用 cache-first。只缓存成功的同源基础响应，离线导航无缓存时返回 503 文本提示。
+- 电影海报自托管为带内容哈希的 WebP，书籍继续使用版式封面。构建只在字体子集缓存缺失时需要联网。
+
+## 8. CI / 自动部署
 
 - GitHub Actions，Node 24，`npm ci`。
 - PR 到 `main`：`npm run verify`（lint、typecheck、test、build、E2E）+ Wrangler dry-run。
@@ -124,7 +134,7 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 - 部署后 smoke：`curl -fsS https://aftersound.jiahongw.com/` 返回 200 且包含「余响」。
 - 不保留旧项目的 `daily-movie.jiahongw.com` / `daily-book.jiahongw.com` 路由；旧站待新站验收后再由用户决定下线/重定向时间。
 
-## 8. 数据待补（内容侧，可与开发并行）
+## 9. 数据待补（内容侧，可与开发并行）
 
 | 项 | 现状 | 目标 |
 | --- | --- | --- |
@@ -135,7 +145,7 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 
 版权与引用原则：短句摘录、署名并链接原书/原片豆瓣页；不整段复制正文；台词尽量核对原片字幕来源。
 
-## 9. 里程碑
+## 10. 里程碑
 
 - **P1 合并上线**：脚手架 + 统一模型 + 迁移 136 部作品 + 首页双态 + 导航页 + 详情/五句话 + 双轨动效 + 清理旧 API 与旧文案 + CI 自动部署。
 - **P2 内容补齐**：五句话补齐（书 8 本 + 电影 12 部）与豆瓣链接、RSS 输出（可选）、PWA 复核。

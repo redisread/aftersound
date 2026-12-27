@@ -13,7 +13,7 @@ genres:
 rating: 9
 synopsis: 一个患有失眠症的办公室职员（叙述者）与神秘的肥皂商人泰勒·德顿相遇，两人创立了一个秘密的搏击俱乐部，逐渐演变成全国性的地下组织。当叙述者发现泰勒的真实意图时，一场关于自我毁灭与重生的心理战争就此展开。
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/f/fc/Fight_Club_poster.jpg
+  url: /covers/film/fight-club.ef0ffd06.webp
   bg: "linear-gradient(145deg, #2a1a1a, #4a2a2a, #2a1a1a)"
 people:
   - role: 泰勒·德顿
