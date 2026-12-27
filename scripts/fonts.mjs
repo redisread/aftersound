@@ -348,13 +348,6 @@ function injectHead(html, css, preload, extra = '') {
   return html.replace('</head>', `${addition}</head>`);
 }
 
-function injectPagedHead(html, cssPages, preload) {
-  const styles = cssPages.map((css, index) => `<script type="application/octet-stream" data-font-page="${index}">${Buffer.from(css).toString('base64')}</script>`).join('');
-  const addition = `${styles}${preload ? `<link rel="preload" as="font" type="font/woff2" href="${preload}" crossorigin>` : ''}`;
-  if (!html.includes('</head>')) throw new Error('HTML 缺少 </head>，无法注入字体。');
-  return html.replace('</head>', `${addition}</head>`);
-}
-
 function writeHtml(filePath, content) {
   fs.writeFileSync(filePath, content);
 }
@@ -445,7 +438,7 @@ for (const [workId, characters] of workCharacters) {
 const homeJob = byKey.get('home');
 writeHtml(homePath, injectHead(homeHtml, homeJob.css, homeJob.notoUrl, `<script type="application/json" id="font-index">${JSON.stringify(homeFontIndex)}</script>`));
 const browseJobs = browseBlocks.map((_, index) => byKey.get(`browse:${index}`));
-writeHtml(browsePath, injectPagedHead(browseHtml, browseJobs.map((job) => job.css), browseJobs[0].notoUrl));
+writeHtml(browsePath, injectHead(browseHtml, browseJobs.map((job) => job.css).join(''), browseJobs[0].notoUrl));
 for (const filePath of workPages) {
   const workId = path.basename(path.dirname(filePath));
   const job = byKey.get(`work:${workId}`);

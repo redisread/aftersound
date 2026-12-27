@@ -51,60 +51,30 @@ async function waitForFonts(page: Page, tracker: FontTracker) {
   await Promise.all([...tracker.pending]);
 }
 
-async function documentFontResponses(
-  page: Page,
-  tracker: FontTracker,
-  generation: number,
-  includeStyles = true,
-  preloadHref?: string,
-) {
-  const urls = new Set(await page.evaluate(({ shouldIncludeStyles, explicitPreload }) => {
+async function documentFontResponses(page: Page, tracker: FontTracker, generation: number) {
+  const urls = new Set(await page.evaluate(() => {
     const names = new Set<string>();
-    if (explicitPreload) {
-      names.add(explicitPreload);
-    } else {
-      const preload = document.querySelector<HTMLLinkElement>('link[rel="preload"][as="font"]');
-      if (preload?.href.endsWith('.woff2')) names.add(preload.href);
-    }
-    for (const sheet of shouldIncludeStyles
-      ? [...document.querySelectorAll<HTMLStyleElement>('style[data-fonts]')].map((style) => style.sheet).filter(Boolean)
-      : []) {
+    for (const style of document.querySelectorAll<HTMLStyleElement>('style[data-fonts]')) {
+      const sheet = style.sheet;
+      if (!sheet) continue;
       try {
-        for (const rule of [...(sheet as CSSStyleSheet).cssRules]) {
-          for (const match of rule.cssText.matchAll(/url\(["']?([^)'" ]+)/g)) {
+        for (const rule of [...sheet.cssRules]) {
+          for (const match of rule.cssText.matchAll(/url\(["']?([^)\'" ]+)/g)) {
             const url = new URL(match[1], document.baseURI).href;
             if (url.endsWith('.woff2')) names.add(url);
           }
         }
       } catch {
-        // Cross-origin stylesheets are not part of this same-origin static build.
+        // Same-origin inline styles are expected in this static build.
       }
     }
     return [...names];
-  }, { shouldIncludeStyles: includeStyles, explicitPreload: preloadHref }));
+  }));
   return tracker.responsesFor(generation).filter((response) => urls.has(response.url));
 }
 
 function totalBytes(responses: FontResponse[]) {
   return responses.reduce((total, response) => total + response.bytes, 0);
-}
-
-async function browsePreloadHrefs(page: Page) {
-  return page.evaluate(() => {
-    const block = document.querySelector<HTMLScriptElement>('[data-font-page="0"]');
-    const binary = atob(block?.textContent ?? '');
-    const css = new TextDecoder().decode(Uint8Array.from(binary, (character) => character.charCodeAt(0)));
-    const blockFonts = new Set(
-      [...css.matchAll(/url\(["']?([^)'" ]+)/g)].map((match) => new URL(match[1], document.baseURI).href),
-    );
-    const all = [...document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]')]
-      .map((link) => link.href)
-      .filter((href) => href.endsWith('.woff2'));
-    return {
-      all,
-      active: all.filter((href) => blockFonts.has(href)),
-    };
-  });
 }
 
 async function createFontAuditor(page: Page) {
@@ -133,6 +103,39 @@ function expectCustomSerif(fonts: PlatformFont[], text: string | null = '') {
 
 function expectCustomFamily(fonts: PlatformFont[], family: string) {
   expect(fonts.some((font) => font.isCustomFont && font.glyphCount > 0 && font.familyName.includes(family))).toBe(true);
+}
+
+async function expectCustomSerifCharacters(page: Page, auditor: Awaited<ReturnType<typeof createFontAuditor>>, selector: string) {
+  const text = await page.locator(selector).first().textContent() ?? '';
+  const characters = [...text].filter((character) => !/\s/u.test(character));
+  await page.evaluate(({ sourceSelector, values }) => {
+    const source = document.querySelector<HTMLElement>(sourceSelector);
+    if (!source) throw new Error(`无法找到字体审计节点: ${sourceSelector}`);
+    const computed = getComputedStyle(source);
+    const host = document.createElement('span');
+    host.dataset.fontAudit = '';
+    host.style.cssText = 'position:fixed;inset:0 auto auto 0;z-index:9999;display:block;white-space:pre;';
+    host.style.fontFamily = computed.fontFamily;
+    host.style.fontSize = computed.fontSize;
+    host.style.fontWeight = computed.fontWeight;
+    host.style.fontStyle = computed.fontStyle;
+    host.style.lineHeight = computed.lineHeight;
+    values.forEach((value, index) => {
+      const character = document.createElement('span');
+      character.dataset.fontAuditChar = String(index);
+      character.textContent = value;
+      host.append(character);
+    });
+    document.body.append(host);
+  }, { sourceSelector: selector, values: characters });
+  try {
+    for (let index = 0; index < characters.length; index += 1) {
+      const fonts = await auditor.fontsFor(`[data-font-audit-char="${index}"]`);
+      expect(fonts.some((font) => font.isCustomFont && font.glyphCount > 0 && font.familyName.includes('Noto Serif SC'))).toBe(true);
+    }
+  } finally {
+    await page.locator('[data-font-audit]').evaluate((node) => node.remove());
+  }
 }
 
 test.describe('performance delivery', () => {
@@ -183,20 +186,24 @@ test.describe('performance delivery', () => {
     const navigation = fonts.beginNavigation();
     await page.goto('/browse/');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
+    await expect(page.locator('style[data-fonts]')).toHaveCount(1);
     await waitForFonts(page, fonts);
-    const preloadHrefs = await browsePreloadHrefs(page);
-    expect(preloadHrefs.active).toHaveLength(1);
-    const initialPreloadHref = preloadHrefs.active[0];
-    const initialResponses = await documentFontResponses(page, fonts, navigation, false, initialPreloadHref);
+    const auditor = await createFontAuditor(page);
+    const firstTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
+    expectCustomSerif(await auditor.fontsFor('.browse h1'), await page.locator('.browse h1').textContent());
+    expectCustomSerif(await auditor.fontsFor('[data-work-card]:not([hidden]) .work-card__title strong'), await firstTitle.textContent());
+    await expectCustomSerifCharacters(page, auditor, '[data-work-card]:not([hidden]) blockquote');
+    expectCustomSerif(await auditor.fontsFor('[data-preview-title]'), await page.locator('[data-preview-title]').textContent());
+    const initialResponses = await documentFontResponses(page, fonts, navigation);
     const initialCount = initialResponses.length;
+    expect([...new Set(initialResponses.map((response) => response.url))]).toHaveLength(3);
     const initialBytes = totalBytes(initialResponses);
     expect(initialBytes).toBeLessThan(250 * 1024);
 
     await page.getByRole('button', { name: '下一页' }).click();
     await expect(page.locator('[data-page]')).toHaveText('2 / 6');
     await waitForFonts(page, fonts);
-    expect((await documentFontResponses(page, fonts, navigation, true, initialPreloadHref)).length).toBeGreaterThan(initialCount);
-    const auditor = await createFontAuditor(page);
+    expect((await documentFontResponses(page, fonts, navigation)).length).toBeGreaterThan(initialCount);
     const visibleTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
     expectCustomSerif(await auditor.fontsFor('[data-work-card]:not([hidden]) .work-card__title strong'), await visibleTitle.textContent());
     await context.close();
