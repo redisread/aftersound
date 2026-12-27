@@ -77,9 +77,16 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
   const previewQuote = document.querySelector<HTMLElement>('[data-preview-quote]');
   const previewLink = document.querySelector<HTMLAnchorElement>('[data-preview-link]');
   const pageSize = 24;
+  const pagedFontStyles = [...document.querySelectorAll<HTMLStyleElement>('[data-font-page]')];
   let page = 1;
   let kind = 'all';
   let activeRow = rows[0];
+
+  function activateFontsForCurrentView() {
+    const hasQuery = Boolean(search?.value.trim());
+    const styles = kind === 'all' && !hasQuery ? pagedFontStyles.slice(0, page) : pagedFontStyles;
+    styles.forEach((style) => { style.media = 'all'; });
+  }
 
   function kindLabel(value: string) {
     return value === 'film' ? '影' : value === 'book' ? '书' : '音乐';
@@ -121,6 +128,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
   }
 
   function render() {
+    activateFontsForCurrentView();
     const matching = matchingRows();
     const pages = Math.max(1, Math.ceil(matching.length / pageSize));
     page = Math.min(page, pages);
