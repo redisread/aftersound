@@ -7,10 +7,10 @@
 | 范围 | 本轮落库 | 当前剩余缺口 | 处理原则 |
 | --- | ---: | ---: | --- |
 | 《机器人之梦》 | 新增 1 句原声歌词；新增作品记录 | 0 句缺口 | 明确标为歌曲歌词，不冒充角色对白 |
-| 既有 12 部电影 | 新增 10 句，均来自可打开的 IMSDb 或 Scriptslug 剧本 | 5 句缺口（`leon-the-professional` 与 `lonesome-dove` 各 2 句，`the-godfather` 1 句） | 剧本不是指定发行片源，因此不写时间码 |
+| 既有 12 部电影 | 新增 19 句：首批 9 条（§2）+追加 10 条（§6），均来自可打开的 IMSDb 或 Scriptslug 剧本 | 5 句缺口（`leon-the-professional` 与 `lonesome-dove` 各 2 句，`the-godfather` 1 句） | 剧本不是指定发行片源，因此不写时间码 |
 | 5 本不足 5 句的书 | `robinson-crusoe-2026` 新增 3 句、`deep-work` 新增 2 句、`island-bookstore` 新增 1 句，三者均达到 5 句 | `1587` 与 `tokio-2026` 共缺 6 句 | 未确认出版社/译者/ISBN 或电子版，不猜章节/页码 |
 | 片库主演 | 240 / 240 部片库电影均有至少 2 个角色记录；《机器人之梦》补入 IMDb 记录的 Dog/Robot 两个角色（同一演员） | 0 个空 `people` 记录 | IMDb `title.basics`/`title.akas` 逐条核对片名与年份，角色取匹配 tt id 的 `title.principals` 字段 |
-| 片库引文 | 片库 240 部仍各保留首句，未把无法同时核实角色与原文的剧本候选批量写入 | 约 960 条目标缺句 | 先完成来源覆盖率评估，不把搜索结果或二次整理台词直接落库 |
+| 片库引文 | 37 部片库电影各新增 2 条 IMSDb 引文，共 74 条；其余 203 部仍保留首句 | 886 条目标缺句；分布为 203 部 1 句、37 部 3 句、0 部达到 5 句 | 只落库逐字可回到剧本角色块的短句，不写时间码 |
 
 ## 1. 《机器人之梦》（`douban-35426925`）
 
@@ -26,13 +26,13 @@
 
 ## 2. 既有 12 部电影的逐条落库记录
 
-以下表格记录首批从 IMSDb 页面读取并落库的句子。追加调研的 10 条来源分别列在第 6 节。所有新增句都只保留短句或单句片段，不添加推测时间码。IMSDb 或 Scriptslug 是剧本来源，不代表用户指定的字幕版本，因此 `timestamp` 省略。
+以下表格记录首批从 IMSDb 页面读取并落库的句子。首批 9 条（下表）+追加 10 条（第 6 节）共 19 条。所有新增句都只保留短句或单句片段，不添加推测时间码。IMSDb 或 Scriptslug 是剧本来源，不代表用户指定的字幕版本，因此 `timestamp` 省略。
 
 | 作品 | 新增句数 | 新增原文（落库文本） | 说话者 | 核实来源 |
 | --- | ---: | --- | --- | --- |
 | `fight-club` | 2 | `The first rule of fight club is -- you don't talk about fight club.`；`The third rule of fight club is -- when someone says "stop" or goes limp, the fight is over.` | Tyler；Tyler | <https://imsdb.com/scripts/Fight-Club.html>；逐句在 HTML 剧本中搜索并核对角色块 |
 | `forrest-gump` | 2 | `Life was like a box of chocolates. You never know what you're gonna get.`；`Now, my Momma always told me that miracles happen every day.` | Forrest | <https://imsdb.com/scripts/Forrest-Gump.html>；逐句在 HTML 剧本中搜索并核对角色块 |
-| `inception` | 2 | `Resilient, highly contagious.`；`Shouldn't be afraid to dream a little bigger, Arthur.` | Cobb；Eames | <https://imsdb.com/scripts/Inception.html>；逐句在 HTML 剧本中搜索并核对角色块 |
+| `inception` | 2 | `Resilient, highly contagious.`；`Shouldn't be afraid to dream a little bigger, Arthur-` | Cobb；Eames | <https://imsdb.com/scripts/Inception.html>；逐句在 HTML 剧本中搜索并核对角色块 |
 | `the-godfather` | 1 | `I'll make him an offer he can't refuse.` | Don Corleone | <https://imsdb.com/scripts/Godfather.html>；逐句在 HTML 剧本中搜索并核对角色块 |
 | `the-shawshank-redemption` | 2 | `Get busy living or get busy dying.`；`Hope is a good thing, maybe the best of things, and no good thing ever dies.` | Andy | <https://imsdb.com/scripts/Shawshank-Redemption,-The.html>；逐句在 HTML 剧本中搜索并核对角色块 |
 
@@ -53,7 +53,7 @@
 | `the-godfather` | 4 | 1 | 部分补齐；剩余候选未因常见网络台词而直接落库 |
 | `the-shawshank-redemption` | 5 | 0 | 已补齐 |
 
-**电影补句完成度：本轮新增 10 条，当前仍缺 5 条。** 保留缺口不是“待核”数据对象，也没有写入 frontmatter。
+**电影补句完成度：既有电影本轮新增 19 条，片库本轮新增 74 条；既有电影仍缺 5 条，片库仍有 886 条达到五句目标的缺口。** 保留缺口不是“待核”数据对象，也没有写入 frontmatter。
 
 ## 3. 5 本不足 5 句的书
 
@@ -70,8 +70,6 @@
 | id | 当前句数 | 缺少 | 未落库原因 | 需要的用户输入 |
 | --- | ---: | ---: | --- | --- |
 | `1587` | 2 | 3 | 现有中文句没有可回到唯一版次的正文证据；不能从网络摘句猜章节 | 出版社、译者、ISBN 或指定电子版 |
-| `deep-work` | 3 | 2 | 需要确认当前中文译本/英文版次；官方博客或书评不能替代书中章节定位 | 出版社、译者、ISBN 或指定电子版 |
-| `island-bookstore` | 4 | 1 | 现有记录绑定章节，但新增候选未能在作者/出版社一手可访问文本中逐句确认 | 出版社、译者、ISBN 或指定电子版 |
 | `tokio-2026` | 2 | 3 | 译本措辞与章节无法由现有记录唯一确定 | 出版社、译者、ISBN 或指定电子版 |
 
 **书摘补齐完成度：6 / 12 条候选落库；6 条保留缺口。** 未写入页码、虚构章节或“待核”占位。
@@ -88,7 +86,7 @@
 - `title.principals.tsv.gz`：<https://datasets.imdbws.com/title.principals.tsv.gz>，只接受 `actor`/`actress`/`self` 且 `characters` 字段有值的记录。
 - `name.basics.tsv.gz`：<https://datasets.imdbws.com/name.basics.tsv.gz>，把 `nconst` 映射为姓名。
 
-处理步骤：先按 `titleOriginal`/`title` 与年份匹配，并回读 `title.basics` 核对 IMDb 主标题、原始标题、年份和电影类型；亚洲片名用 `title.akas` 补充别名，但不单凭别名决定条目。再从最终匹配 tt id 的 `title.principals` 取排序靠前、带角色字段的 2–4 个角色对象。每个姓名和角色都来自数据字段，不翻译或猜测角色名。`douban-1300299` 纠正为 `tt0353969`，`douban-4920389` 纠正为 `tt1677720`。`douban-1418019` 复核为 `tt0059855`，去掉与中文片不相称的 `Storyteller (Sweden)` credit，并删除同一演员重复的 `Monkey King` 角色。`douban-1307315` 复核为 `tt0354770`，报告明确其 IMDb principals 含国际配音 credit，不能把这些姓名描述为中文原声演员。《机器人之梦》单独按 `tt13429870` 核对。
+处理步骤：先按 `titleOriginal`/`title` 与年份匹配，并回读 `title.basics` 核对 IMDb 主标题、原始标题、年份和电影类型；亚洲片名用 `title.akas` 补充别名，但不单凭别名决定条目。再从最终匹配 tt id 的 `title.principals` 取排序靠前、带角色字段的 2–4 个角色对象。每个姓名和角色都来自数据字段，不翻译或猜测角色名。`douban-1300299` 纠正为 `tt0353969`，`douban-4920389` 纠正为 `tt1677720`。`douban-1418019` 复核为 `tt0059855`，去掉与中文片不相称的 `Storyteller (Sweden)` credit，并删除同一演员重复的 `Monkey King` 角色。`douban-1307315` 复核为 `tt0354770`，生产数据只保留可核实的 `Ke Bi` 一人。其余 IMDb principals（Banjo Ginga、Daisuke Gori、Junko Hori）属于国际配音 credit，不能把这些姓名描述为中文原声演员，原声演员缺口如实保留。《机器人之梦》单独按 `tt13429870` 核对。
 
 ### 结果
 
@@ -351,12 +349,56 @@
 
 ## 5. 片库引文补句评估
 
-本轮对 240 部片库电影逐一与 IMSDb 索引比对。IMDb/IMSDb 能解析到完整 screenplay URL 的片库电影为 37 部，另有 5 部既有电影和《机器人之梦》有独立来源。逐条抽查后，没有把无法同时确认角色与原文的片库剧本候选写入生产数据，因此片库仍保持每部 1 条首句。片库目标缺句约 960 条，主要原因是无公开完整剧本、页面只有索引摘要，或剧本与当前版本无法逐字确认。本轮没有把 IMDb、豆瓣搜索结果、社交平台帖子或未经片源绑定的台词站内容直接当作片中引文。可核实覆盖率评估如下：
+本轮对 Steven 指定的 38 部片库电影逐一读取 IMSDb URL。37 部页面有可读 screenplay 正文，各落库 2 条短句，共新增 74 条。`douban-1292224`（《飞越疯人院》）的指定 URL 返回空 `<pre>`，没有可逐字核实的剧本正文，因此没有写入猜测句。片库 240 部当前分布为 **203 部各 1 句、37 部各 3 句、0 部达到 5 句**，全部仍至少有 1 句。按每部 5 句计算，尚缺 **886 条**。
 
-- **可直接核实**：有公开完整剧本、能逐句定位角色的影片；本轮为 5 部既有电影落库 10 条剧本引文。
-- **不能安全写入时间码**：公开剧本没有对应用户片源/字幕版本；因此新增句只写 `source`，不写 `timestamp`。
-- **片库批量缺口**：约 960 条目标缺句仍待具体发行片源或字幕文件。本轮没有把片库剧本候选直接写入数据，因为不能从索引摘要、常见台词列表或机器翻译确认句子、说话者和时间码。
-- **建议下一批输入**：按优先级提供片源名称、发行版本、字幕语言与字幕文件（或合法可访问的字幕 URL）；每批可逐条核对原文、说话者和 `HH:MM:SS` 首次出现时间。
+所有新增句都逐字出现在对应 IMSDb 页面，并按页面角色块记录 `speaker`。剧本没有绑定用户指定的发行片源或字幕版本，因此只写 `source`，不填写 timestamp。
+
+### 本批逐部落库清单
+
+| douban id | IMDb tt id | IMSDb screenplay | 新增句数 |
+| --- | --- | --- | ---: |
+| `douban-1291545` | `tt0319061` | <https://imsdb.com/scripts/Big-Fish.html> | 2 |
+| `douban-1291548` | `tt0097165` | <https://imsdb.com/scripts/Dead-Poets-Society.html> | 2 |
+| `douban-1291822` | `tt0395169` | <https://imsdb.com/scripts/Hotel-Rwanda.html> | 2 |
+| `douban-1291832` | `tt0110912` | <https://imsdb.com/scripts/Pulp-Fiction.html> | 2 |
+| `douban-1292223` | `tt0114369` | <https://imsdb.com/scripts/Se7en.html> | 2 |
+| `douban-1292224` | `tt0073486` | <https://imsdb.com/scripts/One-Flew-Over-the-Cuckoo's-Nest.html> | 0 |
+| `douban-1292226` | `tt0062622` | <https://imsdb.com/scripts/2001-A-Space-Odyssey.html> | 2 |
+| `douban-1292370` | `tt0099487` | <https://imsdb.com/scripts/Edward-Scissorhands.html> | 2 |
+| `douban-1292656` | `tt0119217` | <https://imsdb.com/scripts/Good-Will-Hunting.html> | 2 |
+| `douban-1292722` | `tt0120338` | <https://imsdb.com/scripts/Titanic.html> | 2 |
+| `douban-1292849` | `tt0120815` | <https://imsdb.com/scripts/Saving-Private-Ryan.html> | 2 |
+| `douban-1293181` | `tt0054215` | <https://imsdb.com/scripts/Psycho.html> | 2 |
+| `douban-1293350` | `tt0120735` | <https://imsdb.com/scripts/Lock,-Stock-and-Two-Smoking-Barrels.html> | 2 |
+| `douban-1294639` | `tt0112573` | <https://imsdb.com/scripts/Braveheart.html> | 2 |
+| `douban-1300117` | `tt0119177` | <https://imsdb.com/scripts/Gattaca.html> | 2 |
+| `douban-1304447` | `tt0209144` | <https://imsdb.com/scripts/Memento.html> | 2 |
+| `douban-1305487` | `tt0264464` | <https://imsdb.com/scripts/Catch-Me-If-You-Can.html> | 2 |
+| `douban-1306861` | `tt0277027` | <https://imsdb.com/scripts/I-am-Sam.html> | 2 |
+| `douban-1417598` | `tt0387564` | <https://imsdb.com/scripts/Saw.html> | 2 |
+| `douban-1418200` | `tt0414387` | <https://imsdb.com/scripts/Pride-and-Prejudice.html> | 2 |
+| `douban-1419936` | `tt0399295` | <https://imsdb.com/scripts/Lord-of-War.html> | 2 |
+| `douban-1438652` | `tt0361748` | <https://imsdb.com/scripts/Inglourious-Basterds.html> | 2 |
+| `douban-1652587` | `tt0499549` | <https://imsdb.com/scripts/Avatar.html> | 2 |
+| `douban-1793929` | `tt0790636` | <https://imsdb.com/scripts/Dallas-Buyers-Club.html> | 2 |
+| `douban-1929463` | `tt0454876` | <https://imsdb.com/scripts/Life-of-Pi.html> | 2 |
+| `douban-1978709` | `tt0947798` | <https://imsdb.com/scripts/Black-Swan.html> | 2 |
+| `douban-20495023` | `tt2380307` | <https://imsdb.com/scripts/Coco.html> | 2 |
+| `douban-2129039` | `tt1049413` | <https://imsdb.com/scripts/Up.html> | 2 |
+| `douban-2131459` | `tt0910970` | <https://imsdb.com/scripts/Wall-E.html> | 2 |
+| `douban-2209573` | `tt1010048` | <https://imsdb.com/scripts/Slumdog-Millionaire.html> | 2 |
+| `douban-2353023` | `tt0892769` | <https://imsdb.com/scripts/How-to-Train-Your-Dragon.html> | 2 |
+| `douban-25662329` | `tt2948356` | <https://imsdb.com/scripts/Zootopia.html> | 2 |
+| `douban-25773932` | `tt2582802` | <https://imsdb.com/scripts/Whiplash.html> | 2 |
+| `douban-25934014` | `tt3783958` | <https://imsdb.com/scripts/La-La-Land.html> | 2 |
+| `douban-27119724` | `tt7286456` | <https://imsdb.com/scripts/Joker.html> | 2 |
+| `douban-3075287` | `tt0945513` | <https://imsdb.com/scripts/Source-Code.html> | 2 |
+| `douban-4202982` | `tt2294629` | <https://imsdb.com/scripts/Frozen.html> | 2 |
+| `douban-6307447` | `tt1853728` | <https://imsdb.com/scripts/Django-Unchained.html> | 2 |
+
+- **失败记录**：`douban-1292224` / `tt0073486` / <https://imsdb.com/scripts/One-Flew-Over-the-Cuckoo's-Nest.html> 下载页面存在站点外壳，但 `<pre>` 正文为空，无法确认任何角色对白，因此本批新增 0 条。
+- **来源边界**：本批只使用 IMSDb screenplay 正文，不把 IMDb、豆瓣搜索结果、社交平台帖子或未经剧本核验的台词站内容当作片中引文。
+- **后续缺口**：片库剩余 886 条目标缺句仍需更多公开剧本、合法字幕或指定发行片源；当前批次已先落库可直接逐字核实的结果。
 
 ## 6. 追加调研结果（2026-12-27）
 
@@ -373,7 +415,7 @@
 
 ### 片库剧本覆盖
 
-对 240 部片库电影记录逐一查询 IMSDb all-scripts index。42 部命中脚本索引，其中 37 部解析出 canonical `/scripts/` 页面。逐条抽查后，未把片库候选句写入 frontmatter，因为现有页面不足以同时确认当前片源对应的角色和原文。其余记录和已命中的但无法安全选句的记录保留缺口，并记录在本报告的覆盖统计中。
+对 240 部片库电影记录逐一查询 IMSDb all-scripts index。42 部命中脚本索引，其中至少 37 部解析出可读 canonical `/scripts/` 页面。本批按指定清单读取 38 个 URL，37 部落库 74 条，1 部因正文为空保留失败记录。
 
 ## 7. SearXNG 与 OpenCLI 记录
 
@@ -381,11 +423,11 @@
 
 - 本地常见 SearXNG 端口（8080/8888）没有运行实例；公共 `searx.be` 返回浏览器验证页，另一个公共实例 TLS 连接失败。
 - OpenCLI GitHub `whoami` 成功，GitHub 仅暴露 login/whoami 读写命令；X/Twitter 搜索可用，搜索结果只用于发现《September》相关线索；Reddit 搜索在帖子 hydration 阶段被网络安全策略返回 403；没有任何社交结果进入数据字段。
-- 最终落库证据仅使用：豆瓣 subject abstract、IMDb 公共数据集、IMSDb 剧本、Project Gutenberg 原文和歌曲视频页；每类来源均在上文列出链接与核实方式。
+- 最终落库证据仅使用：豆瓣 subject abstract、IMDb 公共数据集、IMSDb 剧本、Scriptslug screenplay PDF、Project Gutenberg 原文、Internet Archive OCR 和歌曲视频页；每类来源均在上文列出链接与核实方式。
 
 ## 8. 后续缺口与所需输入
 
 1. 为 240 部片库电影提供片源/字幕版本，优先处理高知名度影片；每批记录影片 id、字幕文件校验值、句子、说话者、时间码。
-2. 为 `1587`、`deep-work`、`island-bookstore`、`tokio-2026` 提供出版社/译者/ISBN 或固定电子版。
+2. 为 `1587`、`tokio-2026` 提供出版社/译者/ISBN 或固定电子版；如果需要中文版引文，再提供对应中文版信息。
 3. 为 12 部既有电影剩余 5 条缺句提供可访问剧本、字幕或指定片源；`lonesome-dove` 还需要季/集信息。
 4. 若希望把 IMDb 角色名翻译成中文，应提供人工确认的角色名表；本轮保持 IMDb 原文角色名以避免猜测。

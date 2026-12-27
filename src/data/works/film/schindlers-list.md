@@ -32,7 +32,7 @@ quotes:
   - text: "Whoever saves one life, saves the world."
     speaker: "Stern"
     source: "IMSDb final-draft screenplay — https://imsdb.com/scripts/Schindler's-List.html"
-  - text: "That’s power."
+  - text: "That's power."
     speaker: "Schindler"
     source: "IMSDb final-draft screenplay — https://imsdb.com/scripts/Schindler's-List.html"
 publishedDate: 2026-06-26

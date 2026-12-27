@@ -32,7 +32,7 @@ quotes:
   - text: "Resilient, highly contagious."
     speaker: Cobb
     source: "IMSDb screenplay: https://imsdb.com/scripts/Inception.html"
-  - text: "Shouldn't be afraid to dream a little bigger, Arthur."
+  - text: "Shouldn't be afraid to dream a little bigger, Arthur-"
     speaker: Eames
     source: "IMSDb screenplay: https://imsdb.com/scripts/Inception.html"
 publishedDate: 2026-06-25
