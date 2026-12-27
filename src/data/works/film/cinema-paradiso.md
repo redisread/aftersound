@@ -34,6 +34,12 @@ quotes:
     speaker: 成年萨尔瓦多
   - text: 每个人心里都有一座天堂电影院，关门之后，银幕上的光还在。
     speaker: 阿尔弗雷多
+  - text: "He'll remember! He'll remember!"
+    speaker: "Maria"
+    source: "IMSDb shooting script — https://imsdb.com/scripts/Cinema-Paradiso.html"
+  - text: "You must not come here! How many times do I have to tell you?"
+    speaker: "Alfredo"
+    source: "IMSDb shooting script — https://imsdb.com/scripts/Cinema-Paradiso.html"
 publishedDate: 2026-07-05
 meta:
   duration: 155

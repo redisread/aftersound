@@ -32,7 +32,7 @@ quotes:
   - text: "The first rule of fight club is -- you don't talk about fight club."
     speaker: Tyler
     source: "IMSDb screenplay: https://imsdb.com/scripts/Fight-Club.html"
-  - text: "The third rule of fight club is -- when someone says "stop" or goes limp, the fight is over."
+  - text: 'The third rule of fight club is -- when someone says "stop" or goes limp, the fight is over.'
     speaker: Tyler
     source: "IMSDb screenplay: https://imsdb.com/scripts/Fight-Club.html"
 publishedDate: 2026-07-01

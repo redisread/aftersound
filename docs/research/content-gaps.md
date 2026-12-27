@@ -1,19 +1,19 @@
 # 余响内容缺口调研（可落库草案）
 
-> 2026-12-27 更新：本轮已落库《机器人之梦》、5 部既有电影的 9 条剧本核实引文、`robinson-crusoe-2026` 的 3 条 Project Gutenberg 引文，以及片库电影的 IMDb 主演批次；其余候选仍保留为缺口。详细逐条结果见 [docs/research/missing-data-2026-12.md](./missing-data-2026-12.md)。
+> 2026-12-27 更新：本轮已落库《机器人之梦》、5 部既有电影的 10 条剧本核实引文、`robinson-crusoe-2026` 的 3 条 Project Gutenberg 引文，以及片库电影的 IMDb 主演批次；其余候选仍保留为缺口。详细逐条结果见 [docs/research/missing-data-2026-12.md](./missing-data-2026-12.md)。
 
 > 调研状态：本文件保留历史候选与未核条目，**不等于生产数据**。生产数据只接受能回到片源/剧本/原书文本的短句；没有具体片源或书籍版次时，不写猜测的时间码、章节、角色或演员。
 
 ## 1. 结论与使用规则
 
-- **电影**：本轮片库扩展后共有 252 部电影、124 本书（376 部作品）。12 部既有电影中，`fight-club`、`forrest-gump`、`inception`、`the-shawshank-redemption` 已补到 5 句；`the-godfather` 已补到 4 句；其余 7 部仍为 3–4 句。共落库 9 条来自 IMSDb 剧本的英文原句；没有具体发行片源，因此不写时间码。239 部片库电影的主演批次另见缺口报告。
-- **书**：5 部不足 5 句的记录中，`robinson-crusoe-2026` 已补到 5 句，新增 3 条均来自 Project Gutenberg eBook 521 并标注章节；`1587`、`deep-work`、`island-bookstore`、`tokio-2026` 的 9 条候选仍未落库，等待具体版次/电子版。
+- **电影**：本轮片库扩展后共有 252 部电影、124 本书（376 部作品）。12 部既有电影中，`breaking-bad`、`fight-club`、`forrest-gump`、`inception`、`interstellar`、`schindlers-list`、`the-dark-knight`、`the-shawshank-redemption` 已补到 5 句，`cinema-paradiso` 有 6 句，`the-godfather` 有 4 句，`leon-the-professional` 和 `lonesome-dove` 各有 3 句。共落库 10 条来自 IMSDb 或 Scriptslug 剧本的英文原句；没有具体发行片源，因此不写时间码。240 部片库电影的主演批次另见缺口报告。已对 IMSDb 索引逐片评估，片库仍约有 960 条目标缺句，未把无法同时确认角色与原文的候选句写入生产数据。
+- **书**：5 部不足 5 句的记录中，`robinson-crusoe-2026` 已补到 5 句，`deep-work` 与 `island-bookstore` 也已通过 Internet Archive 公开 OCR 原文补到 5 句；`1587` 与 `tokio-2026` 仍缺 6 条，等待具体版次/电子版。
 - **豆瓣**：全部 376 个作品都保留 `doubanUrl` 缺省时的按媒介搜索兜底。只有在本次检索能把作品名、作者/导演、年份与唯一条目对应时才写直链；其余用豆瓣电影/读书搜索 URL 兜底，并保留“待核”状态。
 - **字段约定**：电影 `timestamp` 必须是 `HH:MM:SS`；当前没有具体片源/字幕版本的，不填猜测时间码。书用 `source`，页码只能针对实际版次。
 
 ## 2. Top250 片库导入缺口（2026-12-27）
 
-- 导入的 239 部片库电影首批各有 1 句引文，均未因缺少具体发行片源而批量添加台词。其余缺句按影片逐条登记在 `missing-data-2026-12.md`。
+- 导入的 239 部片库电影首批各有 1 句引文，均未因缺少具体发行片源而批量添加台词。本轮逐一评估 IMSDb 覆盖，但没有把无法同时确认角色与原文的片库候选句写入生产数据。具体尝试路径与剩余缺口见 `missing-data-2026-12.md`。
 - 源片库 240 部中有 230 部没有演员表；本轮以 IMDb 公共数据集（`title.akas`、`title.basics`、`title.principals`、`name.basics`）按片名/原名/年份匹配，补入可获得角色字段的片库电影。匹配和剩余缺口见 `missing-data-2026-12.md`，不以猜测填充。
 - `douban-35426925`（机器人之梦）已收录为第 240 部片库电影。引文是影片反复使用的《September》原声歌词，不冒充角色对白；来源和核实方式见 `missing-data-2026-12.md`。
 - 片库导入记录：[`docs/decisions/2026-12-library-import.md`](../decisions/2026-12-library-import.md)。
@@ -767,7 +767,7 @@ doubanStatus: "待核；未确认唯一版本时走搜索兜底"
 ### 5.1 处理结论
 
 - 本文只保留短句候选，不复制段落；所有“待核”内容不得在用户确认前落库。
-- 电影新增候选均缺具体发行版和时间码，故 `timestamp: "待核"`，不能用估算值替代。确定片源后，以字幕文件逐条取首个说话时间点，并在 `source` 写清片源/字幕版本。
+- 尚未落库的电影候选均缺具体发行版和时间码，故不写 `timestamp`；确定片源后，以字幕文件逐条取首个说话时间点，并在 `source` 写清片源/字幕版本。
 - 书的页码随译本变化；现有数据的 `page` 只作为线索，未注明 ISBN/版次，不能当成可复核页码。补句应改为章节名，或由用户指定版本后补页码。
 - `cognitive-awakening-revisit` 现有文件包含“推荐语”“书籍信息”“一段原文”正文块；产品规格只保留简介/人物/五句话/豆瓣，建议处理时删除正文块，并把原文压缩为短句后重新核对。
 - `island-bookstore` 与 `the-storied-life-2026` 同名同作者同年，后者 id 不能通过作品名唯一定位；必须先确认它是否为重复记录或不同版次。
@@ -787,8 +787,8 @@ doubanStatus: "待核；未确认唯一版本时走搜索兜底"
 
 ## 7. 待用户确认清单
 
-1. 为每部电影指定片源（院线/蓝光/流媒体及字幕语言/版本），否则 23 条新增候选无法产生合法 `HH:MM:SS`。
-2. 确认 8 本书的出版社、译者、ISBN 或电子版版本；尤其是 `brief-history-intelligence-2026`、`the-storied-life-2026`。
+1. 为 `leon-the-professional`、`lonesome-dove` 和 `the-godfather` 的 5 条剩余电影缺句指定片源（院线/蓝光/流媒体及字幕语言/版本），否则无法产生合法 `HH:MM:SS`。
+2. 确认 `1587` 与 `tokio-2026` 两本书的出版社、译者、ISBN 或电子版版本，共 6 条书摘缺口。
 3. 确认豆瓣唯一条目后，把全量登记中的 `null` 替换为 subject 直链；在此之前保持搜索兜底，不写猜测 id。
 4. 确认是否接受把现有数据中疑似二次改写/长段引用删短或替换。
 
@@ -798,9 +798,8 @@ doubanStatus: "待核；未确认唯一版本时走搜索兜底"
 
 | 范围 | 条目 | 待确认内容 |
 |---|---|---|
-| 电影新增 | `breaking-bad`、`fight-club`、`forrest-gump`、`inception`、`interstellar`、`leon-the-professional`、`lonesome-dove`、`schindlers-list`、`the-dark-knight`、`the-godfather`、`the-shawshank-redemption` | 每部 2 条候选，共 22 条：原文/中文译法、说话角色、具体发行版字幕、`HH:MM:SS` 时间码 |
-| 电影新增 | `cinema-paradiso` | 1 条候选：原文/中文译法、角色、具体发行版字幕、时间码 |
-| 书新增 | `1587`、`brief-history-intelligence-2026`、`cognitive-awakening-revisit`、`deep-work`、`island-bookstore`、`robinson-crusoe-2026`、`the-storied-life-2026`、`tokio-2026` | 共 18 条：出版社/译者/ISBN 或电子版、短句原文、章节；页码只在版本确定后填写 |
+| 电影新增 | `leon-the-professional`、`lonesome-dove`、`the-godfather` | 5 条剩余缺句：原文/中文译法、说话角色、具体发行版字幕、`HH:MM:SS` 时间码 |
+| 书新增 | `1587`、`tokio-2026` | 共 6 条：出版社/译者/ISBN 或电子版、短句原文、章节；页码只在版本确定后填写 |
 | 豆瓣 | 全部 376 个作品 | 逐条确认作品名 + 作者/导演 + 年份与唯一 subject；确认后替换 `null`，否则保留搜索兜底 |
 | 数据清理 | `cognitive-awakening-revisit`、`island-bookstore`、`the-storied-life-2026`、`brief-history-intelligence-2026` | 长引文、正文块、重复书目或书目身份均待用户裁定 |
 

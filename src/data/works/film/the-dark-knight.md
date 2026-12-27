@@ -29,6 +29,12 @@ quotes:
     speaker: 哈维·丹特
   - text: 英雄不会放弃。
     speaker: 蝙蝠侠
+  - text: "If you're good at something, never do it for free."
+    speaker: "The Joker"
+    source: "Scriptslug, The Dark Knight final screenplay PDF — https://www.scriptslug.com/script/the-dark-knight-2008"
+  - text: "Why so serious?"
+    speaker: "The Joker"
+    source: "Scriptslug, The Dark Knight final screenplay PDF — https://www.scriptslug.com/script/the-dark-knight-2008"
 publishedDate: 2026-06-23
 meta:
   duration: 152

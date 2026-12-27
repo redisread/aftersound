@@ -29,6 +29,12 @@ quotes:
     speaker: 古斯塔沃·弗林
   - text: 我做的这一切都是为了这个家。
     speaker: 沃尔特·怀特
+  - text: "Chemistry is the study of change."
+    speaker: "Walt"
+    source: "Scriptslug, Breaking Bad 1x01 “Pilot” screenplay PDF — https://www.scriptslug.com/script/breaking-bad-101-pilot-2008"
+  - text: "The shit you cook is shit."
+    speaker: "Walt"
+    source: "Scriptslug, Breaking Bad 1x01 “Pilot” screenplay PDF — https://www.scriptslug.com/script/breaking-bad-101-pilot-2008"
 publishedDate: 2026-07-02
 meta:
   duration: 49

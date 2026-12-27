@@ -59,7 +59,7 @@ type Work = {
 - 目录：`src/data/works/{film,book}/<id>.md`，frontmatter 存全部字段；`works.ts` 加载并按 `kind` 做 Zod 校验。
 - 数据来源：`src/data/works/{film,book}/<id>.md`（252 部电影 + 124 本书；Top250 片库导入及《机器人之梦》（2026-12-27）后共 376 部）；电影封面为本地 `/covers/film/*.webp` 或版式封面。片库电影首批每部保留 1 句引文；其中 239 部片库电影已依据 IMDb 公共数据集补入 2–4 位主演与角色，另为《机器人之梦》补入 IMDb 可核对的两个非言语角色；导入片不写 `publishedDate`。
 - 书的封面使用**版式封面**（深底 `#14120F` + 书名 + 作者 + 朱砂元素），不依赖外链图片；电影海报保留图片，加载失败时回退版式封面。
-- 数据缺口（见 §9）：8 本书不足 5 句；电影侧需补齐到 5 句并加时间码；`doubanUrl` 待补。
+- 数据缺口（见 §9）：2 本书不足 5 句；电影侧仍有既有片和片库引文缺口，`doubanUrl` 待补。
 
 ## 4. 视觉系统：旧纸 · 墨黑 · 朱砂
 
@@ -138,8 +138,8 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 
 | 项 | 现状 | 目标 |
 | --- | --- | --- |
-| 书摘数量 | 124 本中仍有 4 本不足 5 句；`robinson-crusoe-2026` 已补到 5 句，新增句标注 Project Gutenberg 章节 | 其余记录需提供出版社/译者/ISBN 或固定电子版后补到 5 句（缺口清单见 `docs/research/missing-data-2026-12.md`） |
-| 电影台词 | 252 部；既有 12 部中 4 部已到 5 句、1 部为 4 句，其余缺口与 239 部片库批次均逐条登记；剧本来源不写猜测时间码 | 提供具体片源/字幕版本后，按原文、说话者与 `HH:MM:SS` 分批补齐；未核内容不落库 |
+| 书摘数量 | 124 本中仍有 2 本不足 5 句；`robinson-crusoe-2026` 已补到 5 句，`deep-work` 与 `island-bookstore` 也已通过公开 OCR 原文补到 5 句 | `1587` 与 `tokio-2026` 需提供出版社/译者/ISBN 或固定电子版后补到 5 句（缺口清单见 `docs/research/missing-data-2026-12.md`） |
+| 电影台词 | 252 部；既有 12 部中 8 部已到 5 句，`cinema-paradiso` 有 6 句，`the-godfather` 有 4 句，`leon-the-professional` 与 `lonesome-dove` 各有 3 句；片库批次逐条登记；剧本来源不写猜测时间码 | 提供具体片源/字幕版本后，按原文、说话者与 `HH:MM:SS` 分批补齐；未核内容不落库 |
 | 豆瓣链接 | 全部缺 `doubanUrl`（不写未核实 subject id） | 缺失时按 `kind` 跳豆瓣对应搜索（电影 `movie/subject_search`、书 `book/subject_search`）；用户确认唯一条目后再回填直链 |
 | 书摘 speaker | 目前只有章节 | 可选补充说话人物（书中角色） |
 
@@ -148,5 +148,5 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 ## 10. 里程碑
 
 - **P1 产品上线**：脚手架 + 统一模型 + 收录 376 部作品（252 部电影、124 本书）+ 首页双态 + 导航页 + 详情/五句话 + 双轨动效 + 清理旧 API 与旧文案 + CI 自动部署。
-- **P2 内容补齐**：五句话补齐（书 8 本 + 现有电影及片库缺句）与豆瓣链接、RSS 输出（可选）、PWA 复核。
+- **P2 内容补齐**：五句话补齐（书 2 本 + 现有电影及片库缺句）与豆瓣链接、RSS 输出（可选）、PWA 复核。
 - **P3 音乐预留**：点亮 `kind: 'music'`、索引筛选、黑胶落针动效、1:1 封面 —— 本期不实现。

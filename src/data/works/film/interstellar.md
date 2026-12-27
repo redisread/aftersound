@@ -29,6 +29,12 @@ quotes:
     speaker: 布兰德博士
   - text: 我们曾仰望星空，思索我们在星辰中的位置。现在我们只会俯视大地，担心尘埃中的位置。
     speaker: 库珀
+  - text: "Whatever happens, you have to keep exploring. Keep learning. One good idea isn't enough. You'll need more and more of them just to survive. Do you understand?"
+    speaker: "Roth"
+    source: "IMSDb screenplay — https://imsdb.com/scripts/Interstellar.html"
+  - text: "A new home for humanity. We'll set up a colony, then return to bring more people across."
+    speaker: "Brand"
+    source: "IMSDb screenplay — https://imsdb.com/scripts/Interstellar.html"
 publishedDate: 2026-06-24
 meta:
   duration: 169

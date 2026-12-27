@@ -24,6 +24,10 @@ quotes:
     source: "78"
   - text: 在当今社会，深度工作是一种稀缺技能，因此掌握它将获得巨大优势。
     source: "24"
+  - text: "Deep Work: Professional activities performed in a state of distraction-free concentration that push your cognitive capabilities to their limit."
+    source: "Internet Archive public OCR text of *Deep Work* (Cal Newport), Introduction, scanned item `deep-work-by-carl-newport` — https://archive.org/download/deep-work-by-carl-newport/Deep%20Work%20by%20Carl%20Newport_djvu.txt"
+  - text: "Shallow Work: Noncognitively demanding, logistical-style tasks, often performed while distracted."
+    source: "Internet Archive public OCR text of *Deep Work* (Cal Newport), Introduction, scanned item `deep-work-by-carl-newport` — https://archive.org/download/deep-work-by-carl-newport/Deep%20Work%20by%20Carl%20Newport_djvu.txt"
 publishedDate: 2026-07-02
 meta:
   pages: 304
