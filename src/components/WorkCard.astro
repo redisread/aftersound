@@ -1,8 +1,8 @@
 ---
 import type { Work } from '../schemas/work';
 
-interface Props { work: Work; index?: number; }
-const { work, index = 0 } = Astro.props;
+interface Props { work: Work; index?: number; hidden?: boolean; }
+const { work, index = 0, hidden = false } = Astro.props;
 const kindLabel = work.kind === 'film' ? '影' : work.kind === 'book' ? '书' : '音乐';
 const searchText = [
   work.title,
@@ -32,6 +32,7 @@ const searchText = [
   data-quote={work.quotes[0]?.text ?? ''}
   data-speaker={work.quotes[0]?.speaker ?? work.creator.name}
   style={`--delay: ${Math.min(index * 18, 180)}ms`}
+  hidden={hidden}
 >
   <span class:list={['pill', `pill--${work.kind}`, 'work-card__kind']}>{kindLabel}</span>
   <span class="work-card__title"><strong>{work.title}</strong>{work.titleOriginal && <em>{work.titleOriginal}</em>}</span>

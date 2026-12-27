@@ -342,14 +342,6 @@ function browseGlyphBlocks(html) {
   return blocks;
 }
 
-function keepFontFamilies(css, families) {
-  return [...css.matchAll(/@font-face\{([^}]*)\}/g)]
-    .map((match) => match[1])
-    .filter((body) => families.some((family) => body.includes(family)))
-    .map((body) => `@font-face{${body}}`)
-    .join('');
-}
-
 function injectHead(html, css, preload, extra = '') {
   const addition = `<style data-fonts>${css}</style>${preload ? `<link rel="preload" as="font" type="font/woff2" href="${preload}" crossorigin>` : ''}${extra}`;
   if (!html.includes('</head>')) throw new Error('HTML 缺少 </head>，无法注入字体。');
@@ -444,7 +436,7 @@ for (const [workId, characters] of workCharacters) {
 }
 
 const homeJob = byKey.get('home');
-writeHtml(homePath, injectHead(homeHtml, keepFontFamilies(homeJob.css, ["'Cormorant Garamond'", "'IBM Plex Mono'"]), '', `<script type="application/json" id="font-index">${JSON.stringify(homeFontIndex)}</script>`));
+writeHtml(homePath, injectHead(homeHtml, homeJob.css, homeJob.notoUrl, `<script type="application/json" id="font-index">${JSON.stringify(homeFontIndex)}</script>`));
 writeHtml(browsePath, injectHead(browseHtml, byKey.get('browse:0').css + built.filter((job) => job.key.startsWith('browse:') && job.key !== 'browse:0').map((job) => job.css).join(''), byKey.get('browse:0').notoUrl));
 for (const filePath of workPages) {
   const workId = path.basename(path.dirname(filePath));

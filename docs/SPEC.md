@@ -59,7 +59,7 @@ type Work = {
 - 目录：`src/data/works/{film,book}/<id>.md`，frontmatter 存全部字段；`works.ts` 加载并按 `kind` 做 Zod 校验。
 - 迁移来源：`daily-movie`（origin/main 的 12 部电影与 `public/covers/original/douban-*.png` 封面）与 `daily-book`（129 本书，`src/data/books/*.md`；2026-12-27 去重与清理后为 124 本，见 `docs/decisions/2026-12-content-cleanup.md`）。
 - 书的封面使用**版式封面**（深底 `#14120F` + 书名 + 作者 + 朱砂元素），不依赖外链图片；电影海报保留图片，加载失败时回退版式封面。
-- 数据缺口（见 §8）：8 本书不足 5 句；电影侧需补齐到 5 句并加时间码；`doubanUrl` 待补。
+- 数据缺口（见 §9）：8 本书不足 5 句；电影侧需补齐到 5 句并加时间码；`doubanUrl` 待补。
 
 ## 4. 视觉系统：旧纸 · 墨黑 · 朱砂
 
