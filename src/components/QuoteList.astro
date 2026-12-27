@@ -5,14 +5,14 @@ const { work } = Astro.props;
 ---
 <section class="quote-section" aria-labelledby="quotes-title">
   <div class="page-shell">
-    <p class="eyebrow">THE AFTERSOUND / {work.quotes.length} {work.quotes.length === 1 ? 'LINE' : 'LINES'}</p>
-    <h2 id="quotes-title" class="display">留下来的句子。</h2>
+    <p class="eyebrow">THE AFTERSOUND / {work.quotes.length} {work.kind === 'music' ? (work.quotes.length === 1 ? 'NOTE' : 'NOTES') : (work.quotes.length === 1 ? 'LINE' : 'LINES')}</p>
+    <h2 id="quotes-title" class="display">{work.kind === 'music' ? '留下来的声音。' : '留下来的句子。'}</h2>
     <ol class="quote-list">
       {work.quotes.map((quote, index) => (
         <li class="quote-item">
           <span class="quote-item__number">0{index + 1}</span>
           <blockquote>“{quote.text}”</blockquote>
-          <p>{quote.speaker ?? (work.kind === 'film' ? '影片台词' : work.creator.name)}{quote.timestamp ? ` · ${quote.timestamp}` : ''}{quote.source ? ` · ${quote.source}` : ''}</p>
+          <p>{work.kind === 'music' ? '听觉笔记' : (quote.speaker ?? (work.kind === 'film' ? '影片台词' : work.creator.name))}{quote.timestamp ? ` · ${quote.timestamp}` : ''}{quote.source ? ` · ${quote.source}` : ''}</p>
         </li>
       ))}
     </ol>

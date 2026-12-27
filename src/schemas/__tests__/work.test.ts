@@ -20,7 +20,7 @@ describe('WorkSchema', () => {
     expect(WorkSchema.safeParse(validWork).success).toBe(true);
   });
 
-  it('accepts the reserved music kind as a schema value', () => {
+  it('accepts the music kind as a schema value', () => {
     const result = WorkSchema.safeParse({ ...validWork, id: 'test-music', kind: 'music' });
     expect(result.success).toBe(true);
     if (result.success) expect(result.data.kind).toBe('music');

@@ -7,11 +7,11 @@ import { works } from '../data/works';
 const initialWork = works[0];
 const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind === 'book' ? '书' : '音乐';
 ---
-<Layout title="导航 · 余响" description="浏览余响收录的电影与书。">
+<Layout title="导航 · 余响" description="浏览余响收录的电影、书与音乐。">
   <SiteHeader current="browse" />
   <main class="browse page-shell">
     <header class="browse__heading">
-      <div><p class="eyebrow">THE GUIDE / {works.length} WORKS</p><h1 class="display">导航</h1><p class="muted">从一部电影，或一本书开始。音乐入口已留在这里，稍后开放。</p></div>
+      <div><p class="eyebrow">THE GUIDE / {works.length} WORKS</p><h1 class="display">导航</h1><p class="muted">从一部电影、一本书，或一首歌开始。</p></div>
       <p class="browse__count"><strong data-visible-count>{works.length}</strong><span>部作品</span></p>
     </header>
     <div class="browse__tools">
@@ -20,7 +20,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
         <button type="button" class="filter is-active" data-filter="all">全部</button>
         <button type="button" class="filter" data-filter="film">电影</button>
         <button type="button" class="filter" data-filter="book">书</button>
-        <button type="button" class="filter filter--disabled" disabled>音乐 · 即将</button>
+        <button type="button" class="filter" data-filter="music">音乐</button>
       </div>
     </div>
     <div class="browse__content">
@@ -32,7 +32,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
         <div class="preview-cover" data-preview-cover style={`--cover-bg: ${initialWork.cover.bg}`}>
           <img data-preview-image src={initialWork.cover.url ?? '/favicon.svg'} alt={`《${initialWork.title}》封面`} loading="lazy" width="600" height="900" hidden={!initialWork.cover.url} />
           <div class="preview-cover__type" data-preview-type hidden={Boolean(initialWork.cover.url)}>
-            <span class="preview-cover__small" data-preview-cover-small>余响 · BOOK {initialWork.year}</span>
+            <span class="preview-cover__small" data-preview-cover-small>余响 · {initialWork.kind === 'book' ? 'BOOK' : initialWork.kind === 'music' ? 'MUSIC' : 'FILM'} {initialWork.year}</span>
             <strong data-preview-cover-title>{initialWork.cover.title ?? initialWork.title}</strong>
             <span data-preview-cover-author>{initialWork.cover.author ?? initialWork.creator.name}</span>
             <i aria-hidden="true">·</i>
@@ -49,7 +49,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
       </aside>
     </div>
     <p class="empty" data-empty hidden>没有找到对应的作品。换个关键词试试。</p>
-    <nav class="pagination" aria-label="导航分页"><button type="button" data-prev disabled>← 上一页</button><span data-page>1 / 16</span><button type="button" data-next>下一页 →</button></nav>
+    <nav class="pagination" aria-label="导航分页"><button type="button" data-prev disabled>← 上一页</button><span data-page>1 / {Math.ceil(works.length / 24)}</span><button type="button" data-next>下一页 →</button></nav>
   </main>
   <footer class="site-footer"><span>© {new Date().getFullYear()} AFTERSOUND</span><span>全部作品，安静地排列在这里</span><a href="/about/">关于</a></footer>
 </Layout>
@@ -99,6 +99,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
     const label = kindLabel(rowKind);
     const coverUrl = row.dataset.coverUrl ?? '';
     preview.dataset.kind = rowKind;
+    previewCover?.setAttribute('data-kind', rowKind);
     previewCover?.style.setProperty('--cover-bg', row.dataset.coverBg ?? '#14120f');
     if (previewImage) {
       previewImage.hidden = !coverUrl;
@@ -106,7 +107,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
       previewImage.alt = `《${row.dataset.title ?? ''}》封面`;
     }
     if (previewType) previewType.hidden = Boolean(coverUrl);
-    if (previewCoverSmall) previewCoverSmall.textContent = `余响 · ${rowKind === 'book' ? 'BOOK' : 'FILM'} ${row.dataset.year ?? ''}`;
+    if (previewCoverSmall) previewCoverSmall.textContent = `余响 · ${rowKind === 'book' ? 'BOOK' : rowKind === 'music' ? 'MUSIC' : 'FILM'} ${row.dataset.year ?? ''}`;
     if (previewCoverTitle) previewCoverTitle.textContent = row.dataset.coverTitle ?? row.dataset.title ?? '';
     if (previewCoverAuthor) previewCoverAuthor.textContent = row.dataset.coverAuthor ?? row.dataset.creator ?? '';
     if (previewKind) previewKind.textContent = label;
@@ -171,6 +172,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
   .browse__content { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(17rem, .65fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
   .browse__preview { position: sticky; top: 6.5rem; min-width: 0; padding-left: clamp(1rem, 3vw, 2rem); border-left: 1px solid var(--line); }
   .preview-cover { position: relative; overflow: hidden; width: min(100%, 15rem); aspect-ratio: 2 / 3; margin: 1rem 0 1.5rem; background: var(--cover-bg); color: var(--paper); }
+  .preview-cover[data-kind='music'] { aspect-ratio: 1; }
   .preview-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .preview-cover__type { display: flex; height: 100%; flex-direction: column; padding: 1.2rem; background: var(--cover-bg); }
   .preview-cover__type strong { margin: auto 0 .5rem; font-family: var(--serif); font-size: clamp(1.25rem, 2.6vw, 2rem); font-weight: 600; line-height: 1.25; }

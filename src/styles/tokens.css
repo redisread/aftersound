@@ -48,6 +48,7 @@ img { max-width: 100%; }
 .pill { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: .22rem .65rem; color: var(--muted); font-family: var(--mono); font-size: .64rem; letter-spacing: .04em; }
 .pill--film { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .pill--book { border-color: var(--ink); color: var(--ink); }
+.pill--music { border-color: var(--vermilion); color: var(--vermilion); }
 .pill--soon { color: color-mix(in srgb, var(--muted) 70%, transparent); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 2.8rem; border: 1px solid var(--ink); border-radius: 999px; padding: .65rem 1rem; transition: background .2s, color .2s, border-color .2s; }

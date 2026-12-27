@@ -20,9 +20,9 @@ describe('random motion timeline', () => {
     expect(phaseAt(1500)).toBe(MOTION_STATES.revealing);
   });
 
-  it('exposes film and book labels while reserving music', () => {
+  it('exposes labels and adapters for all three media kinds', () => {
     expect(motionAdapters.film?.labels).toEqual({ idle: '换一部', busy: '放映中…' });
     expect(motionAdapters.book?.labels).toEqual({ idle: '换一本', busy: '翻页中…' });
-    expect(motionAdapters.music).toBeUndefined();
+    expect(motionAdapters.music?.labels).toEqual({ idle: '换一首', busy: '落针中…' });
   });
 });

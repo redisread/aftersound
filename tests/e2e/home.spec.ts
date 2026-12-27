@@ -4,7 +4,7 @@ test('home shows the random work experience', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/余响/);
   await expect(page.getByRole('navigation', { name: '主导航' })).toContainText('导航');
-  await expect(page.getByRole('button', { name: /换一部|换一本/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /换一部|换一本|换一首/ })).toBeVisible();
   await expect(page.locator('.home__quote')).toBeVisible();
 });
 
@@ -28,10 +28,10 @@ test('random motion updates busy label and announces the settled target', async 
   await page.goto('/');
   const trigger = page.locator('[data-random-trigger]');
   await trigger.click();
-  await expect(trigger).toHaveAttribute('aria-label', /放映中…|翻页中…/);
+  await expect(trigger).toHaveAttribute('aria-label', /放映中…|翻页中…|落针中…/);
   await expect(page.locator('[data-random-root]')).toHaveAttribute('data-random-stage', 'resolved', { timeout: 4_000 });
   await expect(page.locator('[data-motion-status]')).toHaveText(/^已换到《.+》$/);
-  await expect(trigger).toHaveAttribute('aria-label', /换一部|换一本/);
+  await expect(trigger).toHaveAttribute('aria-label', /换一部|换一本|换一首/);
 });
 
 test('reduced motion crossfades and announces within the short path', async ({ page }) => {
@@ -41,5 +41,5 @@ test('reduced motion crossfades and announces within the short path', async ({ p
   await trigger.click();
   await expect(page.locator('[data-random-root]')).toHaveAttribute('data-random-stage', 'resolved', { timeout: 1_000 });
   await expect(page.locator('[data-motion-status]')).toHaveText(/^已换到《.+》$/);
-  await expect(trigger).toHaveAttribute('aria-label', /换一部|换一本/);
+  await expect(trigger).toHaveAttribute('aria-label', /换一部|换一本|换一首/);
 });

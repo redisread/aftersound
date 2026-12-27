@@ -22,9 +22,16 @@ const bookAdapter: MotionAdapter = Object.freeze({
   },
 });
 
-/** Reserved for the future vinyl track. It is intentionally not implemented. */
+const musicAdapter: MotionAdapter = Object.freeze({
+  kind: 'music',
+  labels: Object.freeze({ idle: '换一首', busy: '落针中…' }),
+  prepare(root: HTMLElement) {
+    root.dataset.motionTrack = 'music';
+  },
+});
+
 export const motionAdapters: Readonly<Record<MotionKind, MotionAdapter | undefined>> = Object.freeze({
   film: filmAdapter,
   book: bookAdapter,
-  music: undefined,
+  music: musicAdapter,
 });

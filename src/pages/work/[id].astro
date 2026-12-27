@@ -21,15 +21,17 @@ const next = works[(works.indexOf(work) + 1) % works.length];
     <section class="detail page-shell">
       <div class="detail__cover"><WorkCover work={work} eager /></div>
       <div class="detail__copy">
-        <div class="detail__top"><span class:list={['pill', `pill--${work.kind}`]}>{kindLabel}</span><span class="meta">{work.year} / {work.rating.toFixed(1)} 豆瓣</span></div>
+        <div class="detail__top"><span class:list={['pill', `pill--${work.kind}`]}>{kindLabel}</span><span class="meta">{work.kind === 'music' ? '静态记录' : `${work.year} / ${work.rating.toFixed(1)} 豆瓣`}</span></div>
         <h1 class="display">{work.title}</h1>
         {work.titleOriginal && <p class="detail__original">{work.titleOriginal}</p>}
-        <p class="detail__meta">{creatorLabel} · {work.creator.name}<br />{work.genres.join(' / ')}{work.meta?.duration ? ` · ${work.meta.duration} 分钟` : ''}{work.meta?.pages ? ` · ${work.meta.pages} 页` : ''}</p>
+        <p class="detail__meta">{creatorLabel} · {work.creator.name}<br />{work.genres.join(' / ')}{work.meta?.duration ? ` · ${work.meta.duration} 分钟` : ''}{work.meta?.pages ? ` · ${work.meta.pages} 页` : ''}{work.meta?.version ? <><br />版本 · {work.meta.version}</> : ''}{work.meta?.album ? <><br />专辑 · {work.meta.album}</> : ''}</p>
+        {work.kind === 'music' && work.meta?.storefront && <p class="detail__music-source">版本核对 · Apple Music / {work.meta.storefront} · 不提供播放</p>}
+        {work.kind === 'music' && work.meta?.credits && <p class="detail__credits">{work.meta.credits.join(' · ')}</p>}
         <div class="detail__rule"></div>
         <h2>简介</h2>
         <p class="detail__synopsis">{work.synopsis}</p>
         {work.people.length > 0 && <>
-          <h2>{work.kind === 'film' ? '主演' : '人物'}</h2>
+          <h2>{work.kind === 'film' ? '主演' : work.kind === 'music' ? '参与者' : '人物'}</h2>
           <ul class="people">{work.people.map((person) => <li><strong>{person.name}</strong><span>{person.role}</span></li>)}</ul>
         </>}
         <div class="detail__actions"><a class="btn btn--solid" href={getDoubanSearchUrl(work)} target="_blank" rel="noopener noreferrer">去豆瓣看看 ↗</a><a class="btn btn--ghost" href="#quotes">看摘录 ↓</a></div>
@@ -49,6 +51,8 @@ const next = works[(works.indexOf(work) + 1) % works.length];
   .detail h1 { margin: 1.6rem 0 0; font-size: clamp(3.2rem, 7vw, 6.5rem); }
   .detail__original { margin: .8rem 0 0; color: var(--muted); font-family: var(--latin); font-size: 1.2rem; font-style: italic; }
   .detail__meta { margin: 1.2rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.9; }
+  .detail__music-source { margin: .8rem 0 0; color: var(--vermilion); font-family: var(--mono); font-size: .65rem; letter-spacing: .04em; }
+  .detail__credits { margin: .45rem 0 0; color: var(--muted); font-family: var(--mono); font-size: .65rem; }
   .detail__rule { width: 3rem; height: 2px; margin: 2.5rem 0 2rem; background: var(--vermilion); }
   .detail h2 { margin: 1.7rem 0 .5rem; font-family: var(--serif); font-size: 1rem; font-weight: 600; }
   .detail__synopsis { max-width: 34rem; margin: 0; color: var(--muted); font-family: var(--serif); font-size: 1rem; line-height: 1.9; }

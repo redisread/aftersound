@@ -25,7 +25,15 @@ const randomWorks = works.map((work) => ({
 const randomWorksJson = JSON.stringify(randomWorks).replace(/</g, '\\u003c');
 
 function kindLabel(kind: string) {
-  return kind === 'film' ? '影' : kind === 'book' ? '书' : '音乐';
+  return kind === 'film' ? '影' : kind === 'book' ? '书' : '乐';
+}
+
+function kindName(kind: string) {
+  return kind === 'film' ? 'FILM' : kind === 'book' ? 'BOOK' : 'MUSIC';
+}
+
+function drawLabel(kind: string) {
+  return kind === 'film' ? '换一部' : kind === 'book' ? '换一本' : '换一首';
 }
 ---
 <Layout title={`余响 · ${fallback.title}`} description="书、电影与音乐里，仍在回响的句子。" image={fallback.cover.url}>
@@ -35,7 +43,7 @@ function kindLabel(kind: string) {
     <section class="home__hero" aria-labelledby="home-title">
       <div class="home__copy">
         <p class="eyebrow">AFTERSOUND / RANDOM DRAW</p>
-        <p class="home__kicker" data-random-kicker>{fallback.kind === 'film' ? '正在放映' : '正在翻阅'}</p>
+        <p class="home__kicker" data-random-kicker>{fallback.kind === 'film' ? '正在放映' : fallback.kind === 'book' ? '正在翻阅' : '正在聆听'}</p>
         <h1 id="home-title" class="display" data-random-title>{fallback.title}</h1>
         <p class="home__original" data-random-original hidden>{fallback.titleOriginal}</p>
         <p class="home__meta" data-random-meta>{fallback.creator.role} · {fallback.creator.name} · {fallback.year} · {fallback.genres.join(' / ')}</p>
@@ -43,7 +51,7 @@ function kindLabel(kind: string) {
         <blockquote class="home__quote">“<span data-random-quote>{fallback.quotes[0]?.text}</span>”<cite data-random-credit>{fallback.quotes[0]?.speaker ?? fallback.creator.name}</cite></blockquote>
         <div class="home__actions">
           <a class="btn btn--solid" data-random-entry href={`/work/${fallback.id}/`}>进入作品 <span aria-hidden="true">↗</span></a>
-          <button class="btn btn--ghost" type="button" data-random-trigger><span data-random-action-label>{fallback.kind === 'film' ? '换一部' : '换一本'}</span> <span aria-hidden="true">✦</span></button>
+          <button class="btn btn--ghost" type="button" data-random-trigger><span data-random-action-label>{drawLabel(fallback.kind)}</span> <span aria-hidden="true">✦</span></button>
         </div>
         <nav class="home__history" aria-label="随机历史">
           <button type="button" data-random-prev disabled>← 上一部</button>
@@ -55,14 +63,14 @@ function kindLabel(kind: string) {
         <div class:list={['home__cover', `home__cover--${fallback.kind}`]} data-random-cover style={`--cover-bg: ${fallback.cover.bg}`}>
           {fallback.cover.url && <img data-random-cover-image src={fallback.cover.url} alt={`《${fallback.title}》封面`} loading="eager" fetchpriority="high" decoding="async" width="600" height="900" />}
           <div class="home__cover-type" data-random-cover-type hidden={Boolean(fallback.cover.url)}>
-            <span class="home__cover-small" data-random-cover-small>{fallback.kind === 'book' ? `余响 · BOOK ${fallback.year}` : `余响 · FILM ${fallback.year}`}</span>
+            <span class="home__cover-small" data-random-cover-small>余响 · {kindName(fallback.kind)} {fallback.year}</span>
             <strong data-random-cover-title>{fallback.cover.title ?? fallback.title}</strong>
             <span data-random-cover-author>{fallback.cover.author ?? fallback.creator.name}</span>
             <i aria-hidden="true">·</i>
           </div>
           <span class="home__cover-kind" data-random-cover-kind aria-hidden="true">{kindLabel(fallback.kind)}</span>
         </div>
-        <div class="home__caption"><span data-random-caption-kind>{fallback.kind === 'film' ? 'FILM' : 'BOOK'} / RANDOM</span><span>主台词 / 书摘</span></div>
+        <div class="home__caption"><span data-random-caption-kind>{kindName(fallback.kind)} / RANDOM</span><span>{fallback.kind === 'music' ? '听觉笔记' : '主台词 / 书摘'}</span></div>
       </div>
     </section>
     <section class="home__manifesto" aria-label="余响介绍">
@@ -71,7 +79,7 @@ function kindLabel(kind: string) {
     </section>
   </main>
   <p class="motion-status" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
-  <footer class="site-footer"><span>© {new Date().getFullYear()} AFTERSOUND</span><span>书 · 电影 · 摘录</span><a href="/about/">关于</a></footer>
+  <footer class="site-footer"><span>© {new Date().getFullYear()} AFTERSOUND</span><span>书 · 电影 · 音乐 · 摘录</span><a href="/about/">关于</a></footer>
 </Layout>
 
 <script>
@@ -125,7 +133,15 @@ function kindLabel(kind: string) {
 
 
   function labelFor(kind: RandomWork['kind']) {
-    return kind === 'film' ? '影' : kind === 'book' ? '书' : '音乐';
+    return kind === 'film' ? '影' : kind === 'book' ? '书' : '乐';
+  }
+
+  function nameFor(kind: RandomWork['kind']) {
+    return kind === 'film' ? 'FILM' : kind === 'book' ? 'BOOK' : 'MUSIC';
+  }
+
+  function drawLabelFor(kind: RandomWork['kind']) {
+    return kind === 'film' ? '换一部' : kind === 'book' ? '换一本' : '换一首';
   }
 
   function randomWork(excludeId: string): RandomWork {
@@ -156,6 +172,7 @@ function kindLabel(kind: string) {
     cover.style.setProperty('--cover-bg', work.cover.bg);
     cover.classList.toggle('home__cover--film', work.kind === 'film');
     cover.classList.toggle('home__cover--book', work.kind === 'book');
+    cover.classList.toggle('home__cover--music', work.kind === 'music');
     coverKind.textContent = labelFor(work.kind);
     if (work.cover.url && coverImage) {
       coverImage.src = work.cover.url;
@@ -166,7 +183,7 @@ function kindLabel(kind: string) {
       coverImage?.removeAttribute('src');
       if (coverImage) coverImage.hidden = true;
       coverType.hidden = false;
-      if (coverSmall) coverSmall.textContent = `余响 · ${work.kind === 'book' ? 'BOOK' : 'FILM'} ${work.year}`;
+      if (coverSmall) coverSmall.textContent = `余响 · ${nameFor(work.kind)} ${work.year}`;
       if (coverTitle) coverTitle.textContent = work.cover.title || work.title;
       if (coverAuthor) coverAuthor.textContent = work.cover.author || work.creator.name;
     }
@@ -181,12 +198,12 @@ function kindLabel(kind: string) {
       original.textContent = work.titleOriginal;
       original.hidden = !work.titleOriginal;
     }
-    if (kicker) kicker.textContent = work.kind === 'film' ? '正在放映' : '正在翻阅';
+    if (kicker) kicker.textContent = work.kind === 'film' ? '正在放映' : work.kind === 'book' ? '正在翻阅' : '正在聆听';
     if (meta) meta.textContent = `${work.creator.role} · ${work.creator.name} · ${work.year} · ${work.genres.join(' / ')}`;
     if (quote) quote.textContent = work.quote;
     if (credit) credit.textContent = work.speaker;
     if (entry) entry.href = `/work/${work.id}/`;
-    if (captionKind) captionKind.textContent = `${work.kind === 'film' ? 'FILM' : 'BOOK'} / RANDOM`;
+    if (captionKind) captionKind.textContent = `${nameFor(work.kind)} / RANDOM`;
     updateCover(work);
     updateHistoryControls();
     window.dispatchEvent(new CustomEvent('aftersound:random-change', {
@@ -243,8 +260,8 @@ function kindLabel(kind: string) {
     root.dataset.randomStage = 'resolved';
     root.dataset.motionState = 'idle';
     root.dataset.motionTrack = first.kind;
-    trigger.setAttribute('aria-label', first.kind === 'film' ? '换一部' : '换一本');
-    if (actionLabel) actionLabel.textContent = first.kind === 'film' ? '换一部' : '换一本';
+    trigger.setAttribute('aria-label', drawLabelFor(first.kind));
+    if (actionLabel) actionLabel.textContent = drawLabelFor(first.kind);
   }
 
   trigger.addEventListener('click', chooseRandom);
@@ -272,6 +289,7 @@ function kindLabel(kind: string) {
   .home__history button:disabled { cursor: not-allowed; opacity: .35; }
   .home__cover-wrap { position: relative; width: min(100%, 25rem); justify-self: end; }
   .home__cover { position: relative; overflow: hidden; aspect-ratio: 2 / 3; background: var(--cover-bg); color: var(--paper); }
+  .home__cover--music { aspect-ratio: 1; }
   .home__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .home__cover-type { display: flex; height: 100%; flex-direction: column; padding: 1.4rem; background: var(--cover-bg); }
   .home__cover-type strong { margin: auto 0 .6rem; font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 600; line-height: 1.25; }
@@ -292,14 +310,18 @@ function kindLabel(kind: string) {
   .home > * { position: relative; z-index: 1; }
   .home.is-animating::before { animation: motion-blackout 2160ms linear both; }
   .home.is-animating[data-motion-track='film'] .home__cover-wrap::before,
-  .home.is-animating[data-motion-track='book'] .home__cover-wrap::before { position: absolute; z-index: 3; inset: 0; pointer-events: none; content: ''; opacity: 0; }
+  .home.is-animating[data-motion-track='book'] .home__cover-wrap::before,
+  .home.is-animating[data-motion-track='music'] .home__cover-wrap::before { position: absolute; z-index: 3; inset: 0; pointer-events: none; content: ''; opacity: 0; }
   .home.is-animating[data-motion-track='film'] .home__cover-wrap::before { background: repeating-linear-gradient(to right, rgba(243,237,224,.4) 0 2.1rem, transparent 2.1rem 4.2rem); animation: film-pass 720ms steps(18, end) 180ms 1 both; }
   .home.is-animating[data-motion-track='book'] .home__cover-wrap::before { background-image: radial-gradient(rgba(216,204,184,.2) 0 1px, transparent 1px); background-size: 5px 5px; animation: paper-riffle 720ms steps(18, end) 180ms 1 both; }
+  .home.is-animating[data-motion-track='music'] .home__cover-wrap::before { inset: 8%; border: 1px solid rgba(240,222,188,.28); border-radius: 50%; background: repeating-radial-gradient(circle, rgba(240,222,188,.16) 0 1px, transparent 1px 9px); animation: vinyl-spin 720ms linear 180ms 1 both; }
   .home.is-animating[data-motion-track='film'] .home__cover-wrap::after { position: absolute; z-index: 4; top: 30%; left: 50%; width: 2.75rem; height: 4.25rem; border: 1px solid #6a6257; pointer-events: none; content: ''; opacity: 0; transform: translateX(-50%); animation: gate-on 2160ms linear both; }
   .home.is-animating[data-motion-track='book'] .home__cover-wrap::after { position: absolute; z-index: 4; inset: 0; border: 1px dashed rgba(240,222,188,.65); pointer-events: none; content: ''; opacity: 0; animation: slot-settle 2160ms linear both; }
+  .home.is-animating[data-motion-track='music'] .home__cover-wrap::after { position: absolute; z-index: 4; top: 4%; right: 18%; width: 1px; height: 38%; background: var(--tungsten); pointer-events: none; content: ''; opacity: 0; transform-origin: top; animation: needle-drop 2160ms linear both; }
   .home.is-animating[data-motion-track='film'] .home__cover-wrap::after { box-shadow: inset 0 0 0 1px transparent; }
   .home.is-animating[data-motion-track='film'] .home__cover,
-  .home.is-animating[data-motion-track='book'] .home__cover { animation: cover-reveal 2160ms linear both; }
+  .home.is-animating[data-motion-track='book'] .home__cover,
+  .home.is-animating[data-motion-track='music'] .home__cover { animation: cover-reveal 2160ms linear both; }
   .home.is-animating .home__copy { animation: copy-reveal 2160ms linear both; }
   .home.is-animating[data-motion-track='film'] .home__cover { box-shadow: inset 0 0 4rem rgba(0,0,0,.58); }
   .home.is-animating[data-motion-track='film'] .home__cover img { animation: film-image-reveal 2160ms linear both; }
@@ -311,6 +333,8 @@ function kindLabel(kind: string) {
   @keyframes motion-blackout { 0%, 8.333% { opacity: 0; } 12% { opacity: .65; } 69% { opacity: .65; } 100% { opacity: 0; } }
   @keyframes film-pass { 0% { opacity: 0; transform: translateX(-90%); } 8% { opacity: .38; } 92% { opacity: .38; } 100% { opacity: 0; transform: translateX(90%); } }
   @keyframes paper-riffle { 0% { opacity: 0; transform: translateX(-1.5rem) rotate(-3deg); } 10% { opacity: .45; } 90% { opacity: .45; } 100% { opacity: 0; transform: translateX(1.5rem) rotate(3deg); } }
+  @keyframes vinyl-spin { 0% { opacity: 0; transform: rotate(-15deg) scale(.8); } 12% { opacity: .7; } 69% { opacity: .7; transform: rotate(340deg) scale(1); } 100% { opacity: 0; transform: rotate(360deg) scale(1); } }
+  @keyframes needle-drop { 0%, 8.333% { opacity: 0; transform: rotate(-22deg); } 12% { opacity: .8; transform: rotate(-22deg); } 69% { opacity: .8; transform: rotate(0deg); } 100% { opacity: 0; transform: rotate(0deg); } }
   @keyframes gate-on { 0%, 8.333% { opacity: 0; transform: translateX(-50%); } 12% { opacity: 1; transform: translateX(-50%) translateY(0); } 20% { opacity: 1; transform: translateX(-50%) translateY(.5px); } 28% { opacity: 1; transform: translateX(-50%) translateY(-.5px); } 36% { opacity: 1; transform: translateX(-50%) translateY(.5px); } 69% { opacity: 1; transform: translateX(-50%) translateY(0); } 70% { opacity: .82; transform: translateX(-50%); } 100% { opacity: 0; transform: translateX(-50%); } }
   @keyframes slot-settle { 0%, 8.333% { opacity: 0; transform: translateY(-.4rem); } 12%, 69% { opacity: .7; transform: translateY(0); } 67.59% { transform: translateY(.4rem); } 73.15% { transform: translateY(0); } 100% { opacity: 0; } }
   @keyframes cover-reveal { 0%, 8.333% { filter: blur(0); opacity: 1; transform: translateY(0) scale(1); } 12% { filter: blur(8px); opacity: .42; transform: translateY(-.5rem) scale(1.04); } 41.666% { filter: blur(8px); opacity: .48; transform: translateY(-.25rem) scale(1.04); } 67.13% { filter: blur(0); opacity: 1; transform: translateY(0) scale(1.04); } 67.59% { transform: translateY(6px) scale(1.04); } 73.15% { transform: translateY(0) scale(1.04); } 100% { filter: blur(0); opacity: 1; transform: translateY(0) scale(1); } }
