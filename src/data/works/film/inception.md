@@ -29,7 +29,7 @@ quotes:
     speaker: 阿瑟
   - text: 一个意念就像病毒一样，具有强大的自我复制能力。
     speaker: 柯布
-  - text: "An idea is like a virus... resilient, highly contagious."
+  - text: "Resilient, highly contagious."
     speaker: Cobb
     source: "IMSDb screenplay: https://imsdb.com/scripts/Inception.html"
   - text: "Shouldn't be afraid to dream a little bigger, Arthur."

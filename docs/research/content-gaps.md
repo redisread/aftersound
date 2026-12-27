@@ -13,7 +13,7 @@
 
 ## 2. Top250 片库导入缺口（2026-12-27）
 
-- 导入的 239 部片库电影首批各有 1 句引文；本轮新增 9 条可回到 IMSDb 剧本的英文原句，均省略时间码（剧本不是具体发行片源）。其余缺句按影片逐条登记在 `missing-data-2026-12.md`。
+- 导入的 239 部片库电影首批各有 1 句引文，均未因缺少具体发行片源而批量添加台词。其余缺句按影片逐条登记在 `missing-data-2026-12.md`。
 - 源片库 240 部中有 230 部没有演员表；本轮以 IMDb 公共数据集（`title.akas`、`title.basics`、`title.principals`、`name.basics`）按片名/原名/年份匹配，补入可获得角色字段的片库电影。匹配和剩余缺口见 `missing-data-2026-12.md`，不以猜测填充。
 - `douban-35426925`（机器人之梦）已收录为第 240 部片库电影。引文是影片反复使用的《September》原声歌词，不冒充角色对白；来源和核实方式见 `missing-data-2026-12.md`。
 - 片库导入记录：[`docs/decisions/2026-12-library-import.md`](../decisions/2026-12-library-import.md)。

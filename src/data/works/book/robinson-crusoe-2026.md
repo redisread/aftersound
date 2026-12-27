@@ -22,12 +22,12 @@ quotes:
     source: "89"
   - text: 一个人只是呆呆地坐着，空想自己所得不到的东西，是没有用的。
     source: "156"
-  - text: "It was in vain to sit still and wish for what was not to be had."
-    source: "Project Gutenberg eBook 521, Chapter IV: First Weeks on the Island — https://www.gutenberg.org/cache/epub/521/pg521.txt"
-  - text: "Thus, fear of danger is ten thousand times more terrifying than danger itself, when apparent to the eyes."
-    source: "Project Gutenberg eBook 521, Chapter XI: Finds Print of Man's Foot on the Sand — https://www.gutenberg.org/cache/epub/521/pg521.txt"
+  - text: "It was in vain to sit still and wish for what was not to be had;"
+    source: "Project Gutenberg eBook 521, Chapter IV: First Weeks on the Island — excerpt ends at the semicolon — https://www.gutenberg.org/cache/epub/521/pg521.txt"
+  - text: "Thus, fear of danger is ten thousand times more terrifying than danger itself, when apparent to the eyes;"
+    source: "Project Gutenberg eBook 521, Chapter XI: Finds Print of Man's Foot on the Sand — excerpt ends at the semicolon — https://www.gutenberg.org/cache/epub/521/pg521.txt"
   - text: "All evils are to be considered with the good that is in them, and with what worse attends them."
-    source: "Project Gutenberg eBook 521, Chapter VI: Ill and Conscience-Stricken — https://www.gutenberg.org/cache/epub/521/pg521.txt"
+    source: "Project Gutenberg eBook 521, Chapter IV: First Weeks on the Island — https://www.gutenberg.org/cache/epub/521/pg521.txt"
 publishedDate: 2026-06-27
 meta:
   pages: 320
