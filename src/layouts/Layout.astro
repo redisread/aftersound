@@ -7,7 +7,7 @@ interface Props {
   image?: string;
 }
 
-const { title = '余响 / AFTERSOUND', description = '书、电影与音乐里的五句话。散场之后，还在响的话。', image } = Astro.props;
+const { title = '余响 / AFTERSOUND', description = '书、电影与音乐里，仍在回响的句子。', image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://aftersound.jiahongw.com');
 const imageUrl = image && image.startsWith('/')
   ? new URL(image, Astro.site ?? 'https://aftersound.jiahongw.com').href
