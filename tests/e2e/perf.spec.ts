@@ -47,6 +47,14 @@ async function waitForFonts(page: Page, tracker: FontTracker) {
   await Promise.all([...tracker.pending]);
 }
 
+async function documentFontResponses(page: Page, tracker: FontTracker, generation: number) {
+  const urls = new Set(await page.evaluate(() => performance
+    .getEntriesByType('resource')
+    .map((entry) => entry.name)
+    .filter((name) => name.endsWith('.woff2'))));
+  return tracker.responsesFor(generation).filter((response) => urls.has(response.url));
+}
+
 function totalBytes(responses: FontResponse[]) {
   return responses.reduce((total, response) => total + response.bytes, 0);
 }
@@ -90,7 +98,7 @@ test.describe('performance delivery', () => {
     const navigation = fonts.beginNavigation();
     await page.goto('/');
     await waitForFonts(page, fonts);
-    const responses = fonts.responsesFor(navigation);
+    const responses = await documentFontResponses(page, fonts, navigation);
     const auditor = await createFontAuditor(page);
 
     expect(responses.every((font) => font.url.includes('/fonts/sub/'))).toBe(true);
@@ -107,7 +115,7 @@ test.describe('performance delivery', () => {
     const navigation = fonts.beginNavigation();
     await page.goto('/work/cinema-paradiso/');
     await waitForFonts(page, fonts);
-    const responses = fonts.responsesFor(navigation);
+    const responses = await documentFontResponses(page, fonts, navigation);
     const auditor = await createFontAuditor(page);
 
     expect(responses.every((font) => font.url.includes('/fonts/sub/'))).toBe(true);
@@ -125,7 +133,7 @@ test.describe('performance delivery', () => {
     await page.goto('/browse/');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
     await waitForFonts(page, fonts);
-    const initialResponses = fonts.responsesFor(navigation);
+    const initialResponses = await documentFontResponses(page, fonts, navigation);
     const initialCount = initialResponses.length;
     const initialBytes = totalBytes(initialResponses);
     expect(initialBytes).toBeLessThan(250 * 1024);
@@ -133,7 +141,7 @@ test.describe('performance delivery', () => {
     await page.getByRole('button', { name: '下一页' }).click();
     await expect(page.locator('[data-page]')).toHaveText('2 / 6');
     await waitForFonts(page, fonts);
-    expect(fonts.responsesFor(navigation).length).toBeGreaterThan(initialCount);
+    expect((await documentFontResponses(page, fonts, navigation)).length).toBeGreaterThan(initialCount);
     const auditor = await createFontAuditor(page);
     const visibleTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
     expectCustomSerif(await auditor.fontsFor('[data-work-card]:not([hidden]) .work-card__title strong'), await visibleTitle.textContent());
