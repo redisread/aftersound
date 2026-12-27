@@ -7,11 +7,11 @@ function searchWorks(query: string) {
 }
 
 describe('works loader', () => {
-  it('loads all 136 works and splits films from books', () => {
-    expect(works).toHaveLength(136);
-    expect(films).toHaveLength(12);
+  it('loads all 375 works and splits films from books', () => {
+    expect(works).toHaveLength(375);
+    expect(films).toHaveLength(251);
     expect(books).toHaveLength(124);
-    expect(new Set(works.map((work) => work.id)).size).toBe(136);
+    expect(new Set(works.map((work) => work.id)).size).toBe(375);
     const identities = works.map((work) => `${work.kind}|${work.title}|${work.creator.name}|${work.year}`);
     expect(new Set(identities).size).toBe(works.length);
     expect(films.every((work) => work.kind === 'film')).toBe(true);
@@ -23,18 +23,31 @@ describe('works loader', () => {
     ['片名', '天堂电影院', ['cinema-paradiso']],
     ['书名', '1984', ['1984']],
     ['作者', '乔治·奥威尔', ['1984', 'animal-farm']],
-    ['导演', '朱塞佩·托纳多雷', ['cinema-paradiso']],
+    ['导演', '朱塞佩·托纳多雷', ['cinema-paradiso', 'douban-1292001', 'douban-1292402']],
     ['台词', '谁控制过去就控制未来', ['1984']],
   ])('matches %s without returning unrelated works', (_label, query, expectedIds) => {
     const matches = searchWorks(query).map((work) => work.id);
     expect(matches).toEqual(expectedIds);
   });
 
-  it('does not match a query that only belongs to another field', () => {
+  it('matches all works that share a director name', () => {
     const matches = searchWorks('朱塞佩·托纳多雷');
-    expect(matches).toHaveLength(1);
-    expect(matches[0].id).toBe('cinema-paradiso');
+    expect(matches).toHaveLength(3);
+    expect(matches.map((work) => work.id)).toEqual(['cinema-paradiso', 'douban-1292001', 'douban-1292402']);
     expect(matches.some((work) => work.id === '1984')).toBe(false);
+  });
+
+  it('loads an imported film with its minimal source fields', () => {
+    const work = works.find((item) => item.id === 'douban-6985810');
+    expect(work).toMatchObject({
+      kind: 'film',
+      title: '狩猎',
+      quotes: [{ text: 'Look into my eyes.', speaker: '卢卡斯' }],
+      people: [],
+    });
+    expect(work?.quotes).toHaveLength(1);
+    expect(work?.cover.url).toMatch(/^\/covers\/film\/douban-6985810\.[0-9a-f]{8}\.webp$/);
+    expect(work?.publishedDate).toBeUndefined();
   });
 
   it('uses a direct Douban URL when present', () => {

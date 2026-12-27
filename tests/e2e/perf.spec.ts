@@ -200,7 +200,7 @@ test.describe('performance delivery', () => {
     expect(initialBytes).toBeLessThan(250 * 1024);
 
     await page.getByRole('button', { name: '下一页' }).click();
-    await expect(page.locator('[data-page]')).toHaveText('2 / 6');
+    await expect(page.locator('[data-page]')).toHaveText('2 / 16');
     const visibleTitle = page.locator('[data-work-card]:not([hidden]) .work-card__title strong').first();
     await visibleTitle.scrollIntoViewIfNeeded();
     await waitForFonts(page, fonts);

@@ -5,26 +5,27 @@ test.describe('browse catalogue', () => {
     await page.goto('/browse/');
   });
 
-  test('renders the mixed 136-work list and keeps music unavailable', async ({ page }) => {
-    await expect(page.locator('[data-work-card]')).toHaveCount(136);
+  test('renders the mixed 375-work list and keeps music unavailable', async ({ page }) => {
+    await expect(page.locator('[data-work-card]')).toHaveCount(375);
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
-    await expect(page.locator('[data-visible-count]')).toHaveText('136');
-    await expect(page.locator('.work-list [data-kind="film"]')).toHaveCount(12);
+    await expect(page.locator('[data-visible-count]')).toHaveText('375');
+    await expect(page.locator('.work-list [data-kind="film"]')).toHaveCount(251);
     await expect(page.locator('.work-list [data-kind="book"]')).toHaveCount(124);
     await expect(page.getByRole('button', { name: '音乐 · 即将' })).toBeDisabled();
   });
 
   test('filters by kind and searches title, author, director, and quote', async ({ page }) => {
     await page.getByRole('button', { name: '电影' }).click();
-    await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(12);
-    await expect(page.locator('[data-visible-count]')).toHaveText('12');
+    await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
+    await expect(page.locator('[data-visible-count]')).toHaveText('251');
+    await expect(page.locator('[data-page]')).toHaveText('1 / 11');
 
     await page.getByRole('button', { name: '全部' }).click();
     const search = page.locator('[data-search]');
     const cases = [
       { query: '1984', count: 1, titles: ['1984'] },
       { query: '乔治·奥威尔', count: 2, titles: ['1984', '动物农场'] },
-      { query: '朱塞佩·托纳多雷', count: 1, titles: ['天堂电影院'] },
+      { query: '朱塞佩·托纳多雷', count: 3, titles: ['天堂电影院', '西西里的美丽传说', '海上钢琴师'] },
       { query: '谁控制过去就控制未来', count: 1, titles: ['1984'] },
     ] as const;
     for (const item of cases) {
@@ -49,10 +50,10 @@ test.describe('browse catalogue', () => {
     await search.fill('');
     const firstPageId = await page.locator('[data-work-card]:not([hidden])').first().getAttribute('data-work-id');
     await page.getByRole('button', { name: '下一页' }).click();
-    await expect(page.locator('[data-page]')).toHaveText('2 / 6');
+    await expect(page.locator('[data-page]')).toHaveText('2 / 16');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
     await expect(page.locator('[data-work-card]:not([hidden])').first()).not.toHaveAttribute('data-work-id', firstPageId ?? '');
     await page.getByRole('button', { name: '上一页' }).click();
-    await expect(page.locator('[data-page]')).toHaveText('1 / 6');
+    await expect(page.locator('[data-page]')).toHaveText('1 / 16');
   });
 });
