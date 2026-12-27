@@ -6,9 +6,10 @@
 
 ## 1. 结论与使用规则
 
-- **电影**：本轮片库扩展后共有 252 部电影、124 本书（376 部作品）。12 部既有电影中，`breaking-bad`、`fight-club`、`forrest-gump`、`inception`、`interstellar`、`schindlers-list`、`the-dark-knight`、`the-shawshank-redemption` 已补到 5 句，`cinema-paradiso` 有 6 句，`the-godfather` 有 4 句，`leon-the-professional` 和 `lonesome-dove` 各有 3 句。共落库 19 条来自 IMSDb 或 Scriptslug 剧本的英文原句；没有具体发行片源，因此不写时间码。240 部片库电影的主演批次另见缺口报告。指定的 38 个 IMSDb URL 中，37 部片目身份核对通过并各新增 2 条，Frozen 同名错片的 2 条已删除。当前片库分布为 203 部 1 句、37 部 3 句、0 部 5 句，仍缺 886 条达到五句目标的引文。
+- **电影与书**：本轮片库扩展后的内容缺口范围为 252 部电影、124 本书（376 部作品）。12 部既有电影中，`breaking-bad`、`fight-club`、`forrest-gump`、`inception`、`interstellar`、`schindlers-list`、`the-dark-knight`、`the-shawshank-redemption` 已补到 5 句，`cinema-paradiso` 有 6 句，`the-godfather` 有 4 句，`leon-the-professional` 和 `lonesome-dove` 各有 3 句。共落库 19 条来自 IMSDb 或 Scriptslug 剧本的英文原句；没有具体发行片源，因此不写时间码。240 部片库电影的主演批次另见缺口报告。指定的 38 个 IMSDb URL 中，37 部片目身份核对通过并各新增 2 条，Frozen 同名错片的 2 条已删除。当前片库分布为 203 部 1 句、37 部 3 句、0 部 5 句，仍缺 886 条达到五句目标的引文。
+- **音乐**：12 首音乐已进入生产作品池，使用静态版本核对与原创听觉笔记；本调研不把歌词或播放服务当作生产内容。
 - **书**：5 部不足 5 句的记录中，`robinson-crusoe-2026` 已补到 5 句，`deep-work` 与 `island-bookstore` 也已通过 Internet Archive 公开 OCR 原文补到 5 句；`1587` 与 `tokio-2026` 仍各缺 3 条，等待具体版次/电子版。
-- **豆瓣**：全部 376 个作品都保留 `doubanUrl` 缺省时的按媒介搜索兜底。只有在本次检索能把作品名、作者/导演、年份与唯一条目对应时才写直链；其余用豆瓣电影/读书搜索 URL 兜底，并保留“待核”状态。
+- **豆瓣**：电影与书共 376 个作品都保留 `doubanUrl` 缺省时的按媒介搜索兜底。只有在本次检索能把作品名、作者/导演、年份与唯一条目对应时才写直链；其余用豆瓣电影/读书搜索 URL 兜底，并保留“待核”状态。
 - **字段约定**：电影 `timestamp` 必须是 `HH:MM:SS`；当前没有具体片源/字幕版本的，不填猜测时间码。书用 `source`，页码只能针对实际版次。
 
 ## 2. Top250 片库导入缺口（2026-12-27）
@@ -16,7 +17,7 @@
 - 导入的 240 部片库电影首批各有 1 句引文。本轮读取指定的 38 个 IMSDb URL，37 部各新增 2 条逐字可核实短句，`douban-1292224` 重试抓取成功并新增 2 条；`douban-4202982` 的同名页面属于 2010 年恐怖片，错误的 2 条已删除。当前分布和逐部清单见 `missing-data-2026-12.md`。
 - 源片库 240 部中有 230 部没有演员表；本轮以 IMDb 公共数据集（`title.akas`、`title.basics`、`title.principals`、`name.basics`）按片名/原名/年份匹配，补入可获得角色字段的片库电影。匹配和剩余缺口见 `missing-data-2026-12.md`，不以猜测填充。
 - `douban-35426925`（机器人之梦）已收录为第 240 部片库电影。引文是影片反复使用的《September》原声歌词，不冒充角色对白；来源和核实方式见 `missing-data-2026-12.md`。
-- 片库导入记录：[`docs/decisions/2026-12-library-import.md`](../decisions/2026-12-library-import.md)。
+- 片库导入后的逐条结果：[`docs/research/missing-data-2026-12.md`](./missing-data-2026-12.md)。
 
 ## 3. 原有电影（每部 × 5 条）
 
@@ -806,7 +807,7 @@ doubanStatus: "待核；未确认唯一版本时走搜索兜底"
 ## 9. 本轮检索记录
 
 - 规格：[`docs/SPEC.md`](../SPEC.md)，确认目标数量、字段与版权原则。
-- 源数据：252 部电影与 124 本书的原始 Markdown（共 376 部作品；原有内容清理见 [docs/decisions/2026-12-content-cleanup.md](../decisions/2026-12-content-cleanup.md)，片库导入见 [docs/decisions/2026-12-library-import.md](../decisions/2026-12-library-import.md)）。
+- 源数据：252 部电影、124 本书与 12 首音乐的原始 Markdown（共 388 部作品）；逐条核实结果见 [docs/research/missing-data-2026-12.md](./missing-data-2026-12.md)。
 - SearXNG：本地实例用于查询豆瓣搜索结果；查询入口保留在每条 `doubanSearchFallback` 中。
 - 电影脚本线索：部分候选句附 [IMSDb screenplay](https://imsdb.com/) 页面；IMSDb 不是发行字幕，仍必须以选定片源逐帧核对。
 - OpenCLI：已尝试 Reddit 搜索，但当前网络安全策略对 Reddit `/by_id` 返回 403；GitHub adapter 当前仅提供 login/whoami，X adapter 未发现可用命令。因此没有把社交平台结果当作引用证据。

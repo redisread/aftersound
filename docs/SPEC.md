@@ -3,7 +3,7 @@
 > 书、电影与音乐里，仍在回响的句子。
 > 散场之后，还在响的话。
 
-本文件是新仓库 `redisread/aftersound` 的执行真源。完整 UI 设计稿见 [docs/design.html](./design.html)（Eta artifact《余响 · 产品设计（书 + 电影 · 预留音乐）》v2）；tldraw 设计板 id `6hj2vqdw`。
+本文件是仓库 `redisread/aftersound` 的执行真源。完整 UI 设计稿见 [docs/design.html](./design.html)；tldraw 设计板 id `6hj2vqdw`。
 
 ## 1. 产品定位
 
@@ -81,15 +81,15 @@ type Work = {
 
 ## 5. 随机动效（核心体验）
 
-先确定目标，再播放 0 → 2.16 秒落定动画；共享时间轴与按钮状态机，新增音乐只需加第三个适配器。
+先确定目标，再播放 0 → 2.16 秒落定动画；三种媒介共享时间轴与按钮状态机，各自由适配器提供文案与质感。
 
-| 阶段 | 时间 | 共用 / 电影（胶片老虎机 · 片门落定） | 书（卡片目录 · 抽卡落定） |
-| --- | --- | --- | --- |
-| 压暗 · 启动 | 0–180ms | 页面压暗至 35%，片门亮起，按钮变「放映中…」 | 卡片抽屉亮起，按钮变「翻页中…」 |
-| 高速 | 180–900ms | ≈4000px/s 过片，24fps 顿挫，片门抖动 ±0.5px | 卡片 riffle 翻动，24fps 顿挫，纸纹微尘 |
-| 减速 | 900–1450ms | 目标先定，cubic-bezier(.12,.78,.08,1)，模糊 <8 帧消失 | 目标卡先定，两侧卡片退回卡盒 |
-| 落定 | 1450–1500ms | 过冲 6px → 回弹 120ms，闪帧 70ms（0.82→1.0） | 落进卡槽，过冲回弹，轻闪 80ms |
-| 显影 | 1500–2160ms | 海报 8→0 模糊、scale 1.04→1，文案上浮 8px | 封面同上，书名 / 作者 / 书摘上浮 8px |
+| 阶段 | 时间 | 电影（胶片老虎机 · 片门落定） | 书（卡片目录 · 抽卡落定） | 音乐（黑胶落针） |
+| --- | --- | --- | --- | --- |
+| 压暗 · 启动 | 0–180ms | 页面压暗至 35%，片门亮起，按钮变「放映中…」 | 卡片抽屉亮起，按钮变「翻页中…」 | 唱片与唱针亮起，按钮变「落针中…」 |
+| 高速 | 180–900ms | ≈4000px/s 过片，24fps 顿挫，片门抖动 ±0.5px | 卡片 riffle 翻动，24fps 顿挫，纸纹微尘 | 唱片旋转，唱针进入唱片，暖光脉冲 |
+| 减速 | 900–1450ms | 目标先定，cubic-bezier(.12,.78,.08,1)，模糊 <8 帧消失 | 目标卡先定，两侧卡片退回卡盒 | 唱片减速，目标封面先定 |
+| 落定 | 1450–1500ms | 过冲 6px → 回弹 120ms，闪帧 70ms（0.82→1.0） | 落进卡槽，过冲回弹，轻闪 80ms | 唱针落定，圆环收束 |
+| 显影 | 1500–2160ms | 海报 8→0 模糊、scale 1.04→1，文案上浮 8px | 封面同上，书名 / 作者 / 书摘上浮 8px | 方形封面显影，歌名 / 歌手 / 听觉笔记上浮 8px |
 
 - 质感层：电影 = 颗粒 / 片门抖动 / 划痕 / 暗角 / 暖光束；书 = 纸纹 / 卡片边缘阴影 / 墨点 / 灯下微尘。
 - 禁用：CRT 扫描线、色散、整屏高频闪烁、漏光、VHS 故障、打字机、8→1 倒计时、整页抖动。
@@ -105,9 +105,9 @@ type Work = {
 ```
 src/
   components/   # Header / WorkHero / Cover / GuideList / Preview / WorkDetail / Quotes / About
-  data/         # works.ts、works/{film,book}/*.md
+  data/         # works.ts、works/{film,book,music}/*.md
   layouts/      # Layout.astro
-  pages/        # index.astro / browse.astro（或 guide）/ work/[id].astro / about.astro / 404.astro / rss.xml.ts
+  pages/        # index.astro / browse.astro / work/[id].astro / about.astro / 404.astro / rss.xml.ts
   schemas/      # work.ts、__tests__/
   styles/       # tokens.css、global.css
   generated/fonts/ # 构建期按页字体子集缓存
@@ -123,7 +123,7 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 - 页面 CSS 使用 Astro `inlineStylesheets: 'always'` 内联，页面不请求 `/_astro/*.css`。字体子集保存在 `src/generated/fonts/`，构建产物复制到 `dist/fonts/sub/`。
 - `public/_headers` 为字体、海报和 Astro 资源设置一年 immutable 缓存。HTML 保持默认的重新验证策略，`sw.js` 使用 no-cache。
 - Service Worker v3 对导航采用 stale-while-revalidate，对同源字体、海报、Astro 资源、favicon 与 manifest 采用 cache-first。只缓存成功的同源基础响应，离线导航无缓存时返回 503 文本提示。
-- 电影海报自托管为带内容哈希的 WebP，书籍继续使用版式封面。构建只在字体子集缓存缺失时需要联网。
+- 电影海报自托管为带内容哈希的 WebP，书籍继续使用版式封面，音乐使用静态方形版式封面。构建只在字体子集缓存缺失时需要联网。
 
 ## 8. CI / 自动部署
 
@@ -145,8 +145,8 @@ wrangler.jsonc  # name: aftersound；custom domain: aftersound.jiahongw.com；as
 
 版权与引用原则：短句摘录、署名并链接原书/原片豆瓣页；不整段复制正文；台词尽量核对原片字幕来源。
 
-## 10. 里程碑
+## 10. 当前状态
 
-- **P1 产品上线**：脚手架 + 统一模型 + 收录 388 部作品（252 部电影、124 本书、12 首音乐）+ 首页三态 + 导航页 + 详情/摘录 + 三轨动效 + 清理旧 API 与旧文案 + CI 自动部署。
-- **P2 内容补齐**：引文补齐（书 2 本 + 现有电影及片库缺句）与豆瓣链接、RSS 输出（可选）、PWA 复核。
-- **P3 音乐首发**：点亮 `kind: 'music'`、索引筛选、黑胶落针动效、1:1 封面；首发 12 首，3 首备用候选留在研究文档。
+- **产品**：388 部作品已上线（252 部电影、124 本书、12 首音乐）；首页随机、导航筛选、详情摘录与三轨随机动效均支持三种媒介。
+- **架构**：Astro 静态预渲染 + Cloudflare Workers Static Assets；生产部署由 Workers Builds 执行，PR 由 Workers Builds 提供预览，GitHub Actions 只负责校验。
+- **内容**：引文与豆瓣链接仍按核实证据逐步补齐；未核实的时间码、章节、角色与条目不落库。逐条缺口见 `docs/research/missing-data-2026-12.md`。
