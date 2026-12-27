@@ -15,9 +15,105 @@ concurrency:
 
 # 部署由 Cloudflare Workers Builds 负责：push 到 main 后在 Cloudflare 侧
 # 执行 `npm run build` 与 `npx wrangler deploy --strict`。本工作流只做校验。
+# prepare 只安装一次依赖，后续 job 通过 Actions cache 复用 node_modules。
+# build 只生成一次 dist，E2E 和 Wrangler dry-run 复用同一份构建产物。
 jobs:
-  verify:
-    name: Verify
+  prepare:
+    name: Prepare dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Restore node_modules cache
+        id: node-modules-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit
+      - name: Save node_modules cache
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+
+  lint:
+    name: Lint
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Restore node_modules cache
+        id: node-modules-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies on cache miss
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit
+      - run: npm run lint
+
+  typecheck:
+    name: Type checks
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Restore node_modules cache
+        id: node-modules-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies on cache miss
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit
+      - run: npm run typecheck
+      - run: npm run cf-typegen:check
+
+  unit:
+    name: Vitest
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Restore node_modules cache
+        id: node-modules-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies on cache miss
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit
+      - run: npm test
+
+  build:
+    name: Astro build
+    needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,8 +122,117 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run verify
-      - run: npx playwright install --with-deps chromium
+      - name: Restore node_modules cache
+        id: node-modules-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies on cache miss
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit
+      - name: Restore Astro cache
+        id: astro-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .astro
+          key: ${{ runner.os }}-astro-${{ hashFiles('package-lock.json', 'astro.config.mjs', 'src/**', 'public/**', 'scripts/**') }}
+          restore-keys: |
+            ${{ runner.os }}-astro-
+      - run: npm run build
+      - name: Save Astro cache
+        if: steps.astro-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .astro
+          key: ${{ runner.os }}-astro-${{ hashFiles('package-lock.json', 'astro.config.mjs', 'src/**', 'public/**', 'scripts/**') }}
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  e2e:
+    name: Playwright E2E
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Restore node_modules cache
+        id: node-modules-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies on cache miss
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit
+      - name: Restore Playwright browser cache
+        id: playwright-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Save Playwright browser cache
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+      - name: Download build output
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
       - run: npm run test:e2e
+
+  wrangler:
+    name: Wrangler strict dry-run
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Restore node_modules cache
+        id: node-modules-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies on cache miss
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit
+      - name: Download build output
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
       - run: npx wrangler deploy --dry-run --strict
+
+  verify:
+    name: Verify
+    if: always()
+    needs: [lint, typecheck, unit, build, e2e, wrangler]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all quality gates
+        if: >-
+          needs.lint.result != 'success' ||
+          needs.typecheck.result != 'success' ||
+          needs.unit.result != 'success' ||
+          needs.build.result != 'success' ||
+          needs.e2e.result != 'success' ||
+          needs.wrangler.result != 'success'
+        run: exit 1
