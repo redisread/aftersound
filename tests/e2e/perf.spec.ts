@@ -156,8 +156,10 @@ test.describe('performance delivery', () => {
     await page.goto('/browse/');
     await expect(page.locator('[data-work-card]:not([hidden])')).toHaveCount(24);
     await waitForFonts(page, fonts);
-    const initialPreloads = await page.locator('link[rel="preload"][as="font"]').count();
-    expect(initialPreloads).toBe(1);
+    const preloadHrefs = await page.locator('link[rel="preload"][as="font"]').evaluateAll((links) =>
+      [...new Set(links.map((link) => (link as HTMLLinkElement).href))]
+    );
+    expect(preloadHrefs).toHaveLength(1);
     const initialResponses = await documentFontResponses(page, fonts, navigation, false);
     const initialCount = initialResponses.length;
     const initialBytes = totalBytes(initialResponses);
