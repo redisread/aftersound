@@ -29,6 +29,12 @@ quotes:
     speaker: 阿甘
   - text: 我不聪明，但我知道什么是爱。
     speaker: 阿甘
+  - text: "Life was like a box of chocolates. You never know what you're gonna get."
+    speaker: Forrest
+    source: "IMSDb screenplay: https://imsdb.com/scripts/Forrest-Gump.html"
+  - text: "Now, my Momma always told me that miracles happen every day."
+    speaker: Forrest
+    source: "IMSDb screenplay: https://imsdb.com/scripts/Forrest-Gump.html"
 publishedDate: 2026-06-29
 meta:
   duration: 142

@@ -23,8 +23,9 @@
 
 ## 3. 清理后的数据现状
 
-- 作品总数：**136**（电影 12 + 书 124）；`id` 唯一；`kind + title + creator + year` 无重复（有单测守护）。
-- 五句话数量：书 119 本 5 句、1 本 4 句、1 本 3 句、3 本 2 句；不足 5 句的 5 本为 `island-bookstore`（4）、`deep-work`（3）、`1587`（2）、`robinson-crusoe-2026`（2）、`tokio-2026`（2）。电影 12 部均为 3–4 句（`cinema-paradiso` 4 句，其余 3 句）。
+- 清理阶段作品总数：**136**（电影 12 + 书 124）；随后片库导入与本轮《机器人之梦》收录后，当前目录为 **376**（电影 252 + 书 124）。`id` 唯一；`kind + title + creator + year` 无重复（有单测守护）。
+- 五句话补齐结果：`robinson-crusoe-2026` 已由 2 句补到 5 句；既有电影中 `fight-club`、`forrest-gump`、`inception`、`the-shawshank-redemption` 已补到 5 句，`the-godfather` 为 4 句；其余既有电影与 4 本书的缺口逐条记录在 `docs/research/missing-data-2026-12.md`，未写未核占位。
+- 片库主演：239 部原导入片已依据 IMDb 公共数据集补入 2–4 个角色对象；《机器人之梦》按 IMDb 角色记录补入 Dog/Robot。片库当前没有空 `people` 记录。
 - 豆瓣：全部 `doubanUrl` 为空，详情页按钮走按 `kind` 的豆瓣搜索兜底（E2E 断言 `movie/subject_search?...&cat=1002` 与 `book/subject_search?...&cat=1001`）。
 
 ## 4. 后续可选（待用户）

@@ -5,7 +5,7 @@ const { work } = Astro.props;
 ---
 <section class="quote-section" aria-labelledby="quotes-title">
   <div class="page-shell">
-    <p class="eyebrow">THE AFTERSOUND / {work.quotes.length} LINES</p>
+    <p class="eyebrow">THE AFTERSOUND / {work.quotes.length} {work.quotes.length === 1 ? 'LINE' : 'LINES'}</p>
     <h2 id="quotes-title" class="display">五句话，留在心里。</h2>
     <ol class="quote-list">
       {work.quotes.map((quote, index) => (

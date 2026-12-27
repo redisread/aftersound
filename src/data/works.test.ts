@@ -7,11 +7,11 @@ function searchWorks(query: string) {
 }
 
 describe('works loader', () => {
-  it('loads all 375 works and splits films from books', () => {
-    expect(works).toHaveLength(375);
-    expect(films).toHaveLength(251);
+  it('loads all 376 works and splits films from books', () => {
+    expect(works).toHaveLength(376);
+    expect(films).toHaveLength(252);
     expect(books).toHaveLength(124);
-    expect(new Set(works.map((work) => work.id)).size).toBe(375);
+    expect(new Set(works.map((work) => work.id)).size).toBe(376);
     const identities = works.map((work) => `${work.kind}|${work.title}|${work.creator.name}|${work.year}`);
     expect(new Set(identities).size).toBe(works.length);
     expect(films.every((work) => work.kind === 'film')).toBe(true);
@@ -43,8 +43,9 @@ describe('works loader', () => {
       kind: 'film',
       title: '狩猎',
       quotes: [{ text: 'Look into my eyes.', speaker: '卢卡斯' }],
-      people: [],
     });
+    expect(work?.people).toEqual(expect.arrayContaining([{ role: 'Lucas', name: 'Mads Mikkelsen' }]));
+    expect(work?.people.length).toBeGreaterThanOrEqual(2);
     expect(work?.quotes).toHaveLength(1);
     expect(work?.cover.url).toMatch(/^\/covers\/film\/douban-6985810\.[0-9a-f]{8}\.webp$/);
     expect(work?.publishedDate).toBeUndefined();
