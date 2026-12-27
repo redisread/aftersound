@@ -13,7 +13,7 @@ genres:
 rating: 9.4
 synopsis: 12岁的玛蒂尔达全家被恶毒的缉毒警察史丹菲尔杀害，只有外出购物的大女儿幸存。她敲开了邻居——职业杀手里昂的门，请求他教自己杀手技能以报家仇。两人在相处中产生了深厚的感情。
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/0/03/Leon-poster.jpg
+  url: /covers/film/leon-the-professional.d063c3d5.webp
   bg: "linear-gradient(145deg, #1a2a1a, #2a4a2a, #1a2a1a)"
 people:
   - role: 里昂

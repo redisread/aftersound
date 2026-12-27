@@ -13,7 +13,7 @@ genres:
 rating: 9.5
 synopsis: 阿甘是一名智商只有75的低能儿，但在母亲的爱护下，他纯朴善良，凭借专注和执着，在橄榄球、乒乓球、捕虾等多个领域取得成功，并见证了美国历史上的多个重要时刻。
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg
+  url: /covers/film/forrest-gump.b46aa908.webp
   bg: "linear-gradient(145deg, #2a3a4a, #4a6a8a, #2a3a4a)"
 people:
   - role: 阿甘

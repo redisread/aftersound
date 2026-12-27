@@ -14,7 +14,7 @@ genres:
 rating: 9.2
 synopsis: 前德州巡警奥斯科·麦卡斯林和伍德罗·F·卡拉汉决定联手，驱赶三千头牛，从德州一路跋涉到蒙大拿的荒野牧场。这段跨越三千英里的旅程充满艰险，两位老牛仔在风沙与枪火中，重新思考生命的意义。
 cover:
-  url: https://upload.wikimedia.org/wikipedia/en/1/18/Lonesome_Dove.jpg
+  url: /covers/film/lonesome-dove.c7a17cb5.webp
   bg: "linear-gradient(145deg, #4a2c1a, #8b5e3c, #4a2c1a)"
 people:
   - role: 奥斯科·麦卡斯林

@@ -13,7 +13,7 @@ genres:
 rating: 9.6
 synopsis: 一位被诊断出晚期肺癌的高中化学老师沃尔特·怀特，为了保障家庭未来的经济来源，利用自己的化学知识制造冰毒，逐步卷入犯罪世界。
 cover:
-  url: https://m.media-amazon.com/images/M/MV5BMTQ0ODYzODc0OV5BMl5BanBnXkFtZTgwMDk3OTcyMDE@._V1_.jpg
+  url: /covers/film/breaking-bad.dc514229.webp
   bg: "linear-gradient(145deg, #1a3a1a, #2a5a2a, #1a3a1a)"
 people:
   - role: 沃尔特·怀特

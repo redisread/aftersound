@@ -12,7 +12,7 @@ genres:
 rating: 9.7
 synopsis: 1947年，年轻的银行家安迪·杜佛兰因被指控谋杀妻子及其情夫而含冤入狱，被判无期徒刑。在肖申克监狱中，他凭借金融才能帮助狱警和典狱长处理税务，逐渐获得特殊地位，并结识了黑人囚犯瑞德。27年间，安迪始终怀抱希望，用一把小石锤和一幅海报秘密挖掘通道，最终在一个雨夜成功越狱……
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/8/81/ShawshankRedemptionMoviePoster.jpg
+  url: /covers/film/the-shawshank-redemption.990a4381.webp
   bg: "linear-gradient(145deg, #1a2a3a, #2a4a6a, #1a2a3a)"
 people:
   - role: 安迪·杜佛兰

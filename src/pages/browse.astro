@@ -25,7 +25,7 @@ const initialKindLabel = initialWork.kind === 'film' ? '影' : initialWork.kind 
     </div>
     <div class="browse__content">
       <div class="work-list" data-grid>
-        {works.map((work, index) => <WorkCard work={work} index={index} />)}
+        {works.map((work, index) => <WorkCard work={work} index={index} hidden={index >= 24} />)}
       </div>
       <aside class="browse__preview" data-preview aria-label="作品预览" aria-live="polite">
         <p class="eyebrow">SELECTED WORK</p>

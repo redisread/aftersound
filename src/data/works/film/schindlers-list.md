@@ -13,7 +13,7 @@ genres:
 rating: 9.5
 synopsis: 二战期间，德国商人奥斯卡·辛德勒通过雇佣犹太工人到自己的工厂，保护他们免受纳粹迫害，最终拯救了1200多名犹太人的生命。
 cover:
-  url: https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/3/38/Schindler%27s_List_movie.jpg
+  url: /covers/film/schindlers-list.80697a0c.webp
   bg: "linear-gradient(145deg, #1a1a1a, #3a3a3a, #1a1a1a)"
 people:
   - role: 奥斯卡·辛德勒
