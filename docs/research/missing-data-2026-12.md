@@ -9,7 +9,7 @@
 | 《机器人之梦》 | 新增 1 句原声歌词；新增作品记录 | 0 句缺口 | 明确标为歌曲歌词，不冒充角色对白 |
 | 既有 12 部电影 | 新增 19 句：首批 9 条（§2）+追加 10 条（§6），均来自可打开的 IMSDb 或 Scriptslug 剧本 | 5 句缺口（`leon-the-professional` 与 `lonesome-dove` 各 2 句，`the-godfather` 1 句） | 剧本不是指定发行片源，因此不写时间码 |
 | 5 本不足 5 句的书 | `robinson-crusoe-2026` 新增 3 句、`deep-work` 新增 2 句、`island-bookstore` 新增 1 句，三者均达到 5 句 | `1587` 与 `tokio-2026` 共缺 6 句 | 未确认出版社/译者/ISBN 或电子版，不猜章节/页码 |
-| 片库主演 | 240 / 240 部片库电影均有至少 2 个角色记录；《机器人之梦》补入 IMDb 记录的 Dog/Robot 两个角色（同一演员） | 0 个空 `people` 记录 | IMDb `title.basics`/`title.akas` 逐条核对片名与年份，角色取匹配 tt id 的 `title.principals` 字段 |
+| 片库主演 | 239 / 240 部片库电影有至少 2 个角色记录；`douban-1307315` 仅保留 1 位可核实的中文原声 credit | 0 个空 `people` 记录；哪吒原声配音仍缺 1–3 位 | IMDb `title.basics`/`title.akas` 逐条核对片名与年份；哪吒的国际配音 credit 已移除，未猜测中文原声演员 |
 | 片库引文 | 37 部片库电影各新增 2 条 IMSDb 引文，共 74 条；其余 203 部仍保留首句 | 886 条目标缺句；分布为 203 部 1 句、37 部 3 句、0 部达到 5 句 | 只落库逐字可回到剧本角色块的短句，不写时间码 |
 
 ## 1. 《机器人之梦》（`douban-35426925`）
@@ -90,9 +90,9 @@
 
 ### 结果
 
-- 240 / 240 部导入片库电影均获得至少 2 个 `people` 对象。十部原先只有 1 个对象的记录已按最终 tt id 补到 4 个，`douban-1418019` 去除了同一演员的重复角色后保留 3 个。
+- 239 / 240 部导入片库电影获得至少 2 个 `people` 对象。`douban-1307315`（哪吒闹海）仅保留 1 位可核实的中文原声 credit，国际配音 credit 已移除并记录原声配音缺口；其余修复记录按最终 tt id 保留。
 - 《机器人之梦》获得 2 个角色对象：Ivan Labanda — Dog、Ivan Labanda — Robot；这是同一演员的两个 IMDb 角色，不声称存在两位不同演员。
-- 当前 240 部片库电影没有空 `people` 记录。四部曾出现错误或可疑匹配的记录已重新核对。
+- 当前 240 部片库电影没有空 `people` 记录。239 部达到至少 2 个 `people`，哪吒闹海为 1 个，原因与缺口见上文。四部曾出现错误或可疑匹配的记录已重新核对。
 - 由于 `people` 的数据模型没有单独的 per-person source 字段，批次来源统一记录在本报告；数据对象只写姓名和角色，避免把来源字符串混入 UI。
 
 ### IMDb tt id 对照清单（240 部）
@@ -349,54 +349,54 @@
 
 ## 5. 片库引文补句评估
 
-本轮对 Steven 指定的 38 部片库电影逐一读取 IMSDb URL。37 部页面有可读 screenplay 正文，各落库 2 条短句，共新增 74 条。`douban-1292224`（《飞越疯人院》）的指定 URL 返回空 `<pre>`，没有可逐字核实的剧本正文，因此没有写入猜测句。片库 240 部当前分布为 **203 部各 1 句、37 部各 3 句、0 部达到 5 句**，全部仍至少有 1 句。按每部 5 句计算，尚缺 **886 条**。
+本轮对 Steven 指定的 38 部片库电影逐一读取 IMSDb URL。38 个指定 URL 均返回可读 screenplay 正文，其中 37 部片目身份核对通过并各落库 2 条短句，共新增 74 条。`douban-1292224`（《飞越疯人院》）的指定 URL 返回 177,198 字节、`<pre>` 正文约 161,764 字符，补入 2 条。`douban-4202982` 的同名 Frozen 页面经片目身份核对属于 2010 年恐怖片，已删除其 2 条错误来源引文，不将其计入本批。片库 240 部当前分布为 **203 部各 1 句、37 部各 3 句、0 部达到 5 句**，全部仍至少有 1 句。按每部 5 句计算，尚缺 **886 条**。
 
 所有新增句都逐字出现在对应 IMSDb 页面，并按页面角色块记录 `speaker`。剧本没有绑定用户指定的发行片源或字幕版本，因此只写 `source`，不填写 timestamp。
 
 ### 本批逐部落库清单
 
-| douban id | IMDb tt id | IMSDb screenplay | 新增句数 |
-| --- | --- | --- | ---: |
-| `douban-1291545` | `tt0319061` | <https://imsdb.com/scripts/Big-Fish.html> | 2 |
-| `douban-1291548` | `tt0097165` | <https://imsdb.com/scripts/Dead-Poets-Society.html> | 2 |
-| `douban-1291822` | `tt0395169` | <https://imsdb.com/scripts/Hotel-Rwanda.html> | 2 |
-| `douban-1291832` | `tt0110912` | <https://imsdb.com/scripts/Pulp-Fiction.html> | 2 |
-| `douban-1292223` | `tt0114369` | <https://imsdb.com/scripts/Se7en.html> | 2 |
-| `douban-1292224` | `tt0073486` | <https://imsdb.com/scripts/One-Flew-Over-the-Cuckoo's-Nest.html> | 0 |
-| `douban-1292226` | `tt0062622` | <https://imsdb.com/scripts/2001-A-Space-Odyssey.html> | 2 |
-| `douban-1292370` | `tt0099487` | <https://imsdb.com/scripts/Edward-Scissorhands.html> | 2 |
-| `douban-1292656` | `tt0119217` | <https://imsdb.com/scripts/Good-Will-Hunting.html> | 2 |
-| `douban-1292722` | `tt0120338` | <https://imsdb.com/scripts/Titanic.html> | 2 |
-| `douban-1292849` | `tt0120815` | <https://imsdb.com/scripts/Saving-Private-Ryan.html> | 2 |
-| `douban-1293181` | `tt0054215` | <https://imsdb.com/scripts/Psycho.html> | 2 |
-| `douban-1293350` | `tt0120735` | <https://imsdb.com/scripts/Lock,-Stock-and-Two-Smoking-Barrels.html> | 2 |
-| `douban-1294639` | `tt0112573` | <https://imsdb.com/scripts/Braveheart.html> | 2 |
-| `douban-1300117` | `tt0119177` | <https://imsdb.com/scripts/Gattaca.html> | 2 |
-| `douban-1304447` | `tt0209144` | <https://imsdb.com/scripts/Memento.html> | 2 |
-| `douban-1305487` | `tt0264464` | <https://imsdb.com/scripts/Catch-Me-If-You-Can.html> | 2 |
-| `douban-1306861` | `tt0277027` | <https://imsdb.com/scripts/I-am-Sam.html> | 2 |
-| `douban-1417598` | `tt0387564` | <https://imsdb.com/scripts/Saw.html> | 2 |
-| `douban-1418200` | `tt0414387` | <https://imsdb.com/scripts/Pride-and-Prejudice.html> | 2 |
-| `douban-1419936` | `tt0399295` | <https://imsdb.com/scripts/Lord-of-War.html> | 2 |
-| `douban-1438652` | `tt0361748` | <https://imsdb.com/scripts/Inglourious-Basterds.html> | 2 |
-| `douban-1652587` | `tt0499549` | <https://imsdb.com/scripts/Avatar.html> | 2 |
-| `douban-1793929` | `tt0790636` | <https://imsdb.com/scripts/Dallas-Buyers-Club.html> | 2 |
-| `douban-1929463` | `tt0454876` | <https://imsdb.com/scripts/Life-of-Pi.html> | 2 |
-| `douban-1978709` | `tt0947798` | <https://imsdb.com/scripts/Black-Swan.html> | 2 |
-| `douban-20495023` | `tt2380307` | <https://imsdb.com/scripts/Coco.html> | 2 |
-| `douban-2129039` | `tt1049413` | <https://imsdb.com/scripts/Up.html> | 2 |
-| `douban-2131459` | `tt0910970` | <https://imsdb.com/scripts/Wall-E.html> | 2 |
-| `douban-2209573` | `tt1010048` | <https://imsdb.com/scripts/Slumdog-Millionaire.html> | 2 |
-| `douban-2353023` | `tt0892769` | <https://imsdb.com/scripts/How-to-Train-Your-Dragon.html> | 2 |
-| `douban-25662329` | `tt2948356` | <https://imsdb.com/scripts/Zootopia.html> | 2 |
-| `douban-25773932` | `tt2582802` | <https://imsdb.com/scripts/Whiplash.html> | 2 |
-| `douban-25934014` | `tt3783958` | <https://imsdb.com/scripts/La-La-Land.html> | 2 |
-| `douban-27119724` | `tt7286456` | <https://imsdb.com/scripts/Joker.html> | 2 |
-| `douban-3075287` | `tt0945513` | <https://imsdb.com/scripts/Source-Code.html> | 2 |
-| `douban-4202982` | `tt2294629` | <https://imsdb.com/scripts/Frozen.html> | 2 |
-| `douban-6307447` | `tt1853728` | <https://imsdb.com/scripts/Django-Unchained.html> | 2 |
+| douban id | IMDb tt id | IMSDb screenplay | 新增句数 | 片目身份核对 |
+| --- | --- | --- | ---: | --- |
+| `douban-1291545` | `tt0319061` | <https://imsdb.com/scripts/Big-Fish.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1291548` | `tt0097165` | <https://imsdb.com/scripts/Dead-Poets-Society.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1291822` | `tt0395169` | <https://imsdb.com/scripts/Hotel-Rwanda.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1291832` | `tt0110912` | <https://imsdb.com/scripts/Pulp-Fiction.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1292223` | `tt0114369` | <https://imsdb.com/scripts/Se7en.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1292224` | `tt0073486` | <https://imsdb.com/scripts/One-Flew-Over-the-Cuckoo's-Nest.html> | 2 | 通过：标题含 One Flew Over The Cuckoo's Nest，含 McMurphy / Big Nurse 角色 |
+| `douban-1292226` | `tt0062622` | <https://imsdb.com/scripts/2001-A-Space-Odyssey.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1292370` | `tt0099487` | <https://imsdb.com/scripts/Edward-Scissorhands.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1292656` | `tt0119217` | <https://imsdb.com/scripts/Good-Will-Hunting.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1292722` | `tt0120338` | <https://imsdb.com/scripts/Titanic.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1292849` | `tt0120815` | <https://imsdb.com/scripts/Saving-Private-Ryan.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1293181` | `tt0054215` | <https://imsdb.com/scripts/Psycho.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1293350` | `tt0120735` | <https://imsdb.com/scripts/Lock,-Stock-and-Two-Smoking-Barrels.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1294639` | `tt0112573` | <https://imsdb.com/scripts/Braveheart.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1300117` | `tt0119177` | <https://imsdb.com/scripts/Gattaca.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1304447` | `tt0209144` | <https://imsdb.com/scripts/Memento.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1305487` | `tt0264464` | <https://imsdb.com/scripts/Catch-Me-If-You-Can.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1306861` | `tt0277027` | <https://imsdb.com/scripts/I-am-Sam.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1417598` | `tt0387564` | <https://imsdb.com/scripts/Saw.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1418200` | `tt0414387` | <https://imsdb.com/scripts/Pride-and-Prejudice.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1419936` | `tt0399295` | <https://imsdb.com/scripts/Lord-of-War.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1438652` | `tt0361748` | <https://imsdb.com/scripts/Inglourious-Basterds.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1652587` | `tt0499549` | <https://imsdb.com/scripts/Avatar.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1793929` | `tt0790636` | <https://imsdb.com/scripts/Dallas-Buyers-Club.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1929463` | `tt0454876` | <https://imsdb.com/scripts/Life-of-Pi.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-1978709` | `tt0947798` | <https://imsdb.com/scripts/Black-Swan.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-20495023` | `tt2380307` | <https://imsdb.com/scripts/Coco.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-2129039` | `tt1049413` | <https://imsdb.com/scripts/Up.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-2131459` | `tt0910970` | <https://imsdb.com/scripts/Wall-E.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-2209573` | `tt1010048` | <https://imsdb.com/scripts/Slumdog-Millionaire.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-2353023` | `tt0892769` | <https://imsdb.com/scripts/How-to-Train-Your-Dragon.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-25662329` | `tt2948356` | <https://imsdb.com/scripts/Zootopia.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-25773932` | `tt2582802` | <https://imsdb.com/scripts/Whiplash.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-25934014` | `tt3783958` | <https://imsdb.com/scripts/La-La-Land.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-27119724` | `tt7286456` | <https://imsdb.com/scripts/Joker.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-3075287` | `tt0945513` | <https://imsdb.com/scripts/Source-Code.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
+| `douban-4202982` | `tt2294629` | <https://imsdb.com/scripts/Frozen.html> | 0 | 失败：IMSDb Frozen 页面是 2010 年恐怖片（Parker/Dan），不是 2013 年迪士尼动画 |
+| `douban-6307447` | `tt1853728` | <https://imsdb.com/scripts/Django-Unchained.html> | 2 | 通过：IMDb tt 片名/年份与剧本角色块一致 |
 
-- **失败记录**：`douban-1292224` / `tt0073486` / <https://imsdb.com/scripts/One-Flew-Over-the-Cuckoo's-Nest.html> 下载页面存在站点外壳，但 `<pre>` 正文为空，无法确认任何角色对白，因此本批新增 0 条。
+- **来源身份记录**：`douban-4202982` / `tt2294629` 的同名 IMSDb 页面是 2010 年恐怖片，角色为 Parker/Dan，与 2013 年迪士尼《冰雪奇缘》不符，因此删除 2 条，不补猜测台词。`douban-1292224` 已重新抓取成功并补入 2 条。
 - **来源边界**：本批只使用 IMSDb screenplay 正文，不把 IMDb、豆瓣搜索结果、社交平台帖子或未经剧本核验的台词站内容当作片中引文。
 - **后续缺口**：片库剩余 886 条目标缺句仍需更多公开剧本、合法字幕或指定发行片源；当前批次已先落库可直接逐字核实的结果。
 
@@ -415,7 +415,7 @@
 
 ### 片库剧本覆盖
 
-对 240 部片库电影记录逐一查询 IMSDb all-scripts index。42 部命中脚本索引，其中至少 37 部解析出可读 canonical `/scripts/` 页面。本批按指定清单读取 38 个 URL，37 部落库 74 条，1 部因正文为空保留失败记录。
+对 240 部片库电影记录逐一查询 IMSDb all-scripts index。42 部命中脚本索引，其中至少 37 部解析出可读 canonical `/scripts/` 页面。本批按指定清单读取 38 个 URL，38 个返回可读正文，37 部片目身份核对通过并落库 74 条；其中《飞越疯人院》在重试后补入 2 条，Frozen 同名错片的 2 条已删除。
 
 ## 7. SearXNG 与 OpenCLI 记录
 

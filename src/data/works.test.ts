@@ -19,6 +19,13 @@ describe('works loader', () => {
     expect(works.every((work) => work.kind !== 'music')).toBe(true);
   });
 
+  it('keeps quote text unique within each work', () => {
+    for (const work of works) {
+      const quoteTexts = work.quotes.map((quote) => quote.text);
+      expect(new Set(quoteTexts).size, work.id).toBe(quoteTexts.length);
+    }
+  });
+
   it.each([
     ['片名', '天堂电影院', ['cinema-paradiso']],
     ['书名', '1984', ['1984']],
