@@ -52,10 +52,25 @@ async function waitForFonts(page: Page, tracker: FontTracker) {
 }
 
 async function documentFontResponses(page: Page, tracker: FontTracker, generation: number) {
-  const urls = new Set(await page.evaluate(() => performance
-    .getEntriesByType('resource')
-    .map((entry) => entry.name)
-    .filter((name) => name.endsWith('.woff2'))));
+  const urls = new Set(await page.evaluate(() => {
+    const names = new Set<string>();
+    document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]').forEach((link) => {
+      if (link.href.endsWith('.woff2')) names.add(link.href);
+    });
+    for (const sheet of [...document.styleSheets]) {
+      try {
+        for (const rule of [...sheet.cssRules]) {
+          for (const match of rule.cssText.matchAll(/url\(["']?([^)'" ]+)/g)) {
+            const url = new URL(match[1], document.baseURI).href;
+            if (url.endsWith('.woff2')) names.add(url);
+          }
+        }
+      } catch {
+        // Cross-origin stylesheets are not part of this same-origin static build.
+      }
+    }
+    return [...names];
+  }));
   return tracker.responsesFor(generation).filter((response) => urls.has(response.url));
 }
 
