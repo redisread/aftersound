@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('work details', () => {
-  test('film detail renders story, people, five-line attribution, and Douban fallback', async ({ page }) => {
+  test('film detail renders story, people, excerpts, and Douban fallback', async ({ page }) => {
     await page.goto('/work/the-shawshank-redemption/');
     await expect(page.locator('.detail__cover .work-cover')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('肖申克的救赎');
@@ -11,7 +11,8 @@ test.describe('work details', () => {
     await expect(page.locator('.detail__synopsis')).toContainText('年轻的银行家安迪·杜佛兰');
     await expect(page.getByRole('heading', { name: '主演' })).toBeVisible();
     await expect(page.locator('.people li')).toHaveCount(3);
-    await expect(page.getByRole('heading', { name: '五句话，留在心里。' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '留下来的句子。' })).toBeVisible();
+    await expect(page.getByText('THE AFTERSOUND / 5 LINES')).toBeVisible();
     await expect(page.locator('.quote-item')).toHaveCount(5);
     await expect(page.locator('.quote-item').first().locator('p')).toHaveText('安迪 · 01:23:45');
 
@@ -25,6 +26,7 @@ test.describe('work details', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('狩猎');
     await expect(page.getByRole('heading', { name: '主演' })).toBeVisible();
     await expect(page.locator('.people li')).toHaveCount(4);
+    await expect(page.getByText('THE AFTERSOUND / 1 LINE')).toBeVisible();
     await expect(page.locator('.quote-item')).toHaveCount(1);
     await expect(page.locator('.detail__cover img')).toHaveAttribute('src', /^\/covers\/film\/douban-6985810\.[0-9a-f]{8}\.webp$/);
     await expect.poll(() => page.locator('.detail__cover img').evaluate((image) => (image as HTMLImageElement).naturalWidth), { timeout: 10_000 }).toBeGreaterThan(0);

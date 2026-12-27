@@ -377,7 +377,7 @@ footer{padding:40px 0 56px;font-size:12px;color:var(--muted);border-top:1px soli
       <a href="#home">首页</a>
       <a href="#index">导航</a>
       <a href="#detail">详情</a>
-      <a href="#quotes">五句话</a>
+      <a href="#quotes">句子</a>
       <a href="#motion">动效</a>
       <a href="#mobile">移动端</a>
       <a href="#tokens">视觉</a>
@@ -396,7 +396,7 @@ footer{padding:40px 0 56px;font-size:12px;color:var(--muted);border-top:1px soli
         <div class="name">余响<i>“</i></div>
         <div class="en">A F T E R S O U N D</div>
         <div class="tag">散场之后，还在响的话。</div>
-        <div class="desc">书页合上，银幕暗下，音乐停止——总有一两句话还在响。<br>余响收集书、电影（以及将来的音乐）里，值得多想一会儿的五句话。</div>
+        <div class="desc">书页合上，银幕暗下，音乐停止——总有一两句话还在响。<br>余响收集书、电影（以及将来的音乐）里，值得多想一会儿的句子。</div>
         <div class="chips">
           <span class="chip red">书 + 电影 · 预留音乐</span>
           <span class="chip">376 部作品</span>
@@ -447,8 +447,8 @@ footer{padding:40px 0 56px;font-size:12px;color:var(--muted);border-top:1px soli
       </div>
       <div class="card">
         <div class="num">03</div>
-        <h3>五句话，不是五段推荐</h3>
-        <p class="note">只有简介、人物、五句话与豆瓣。不写「为什么看」，不加编者按。</p>
+        <h3>摘录，不是五段推荐</h3>
+        <p class="note">只有简介、人物、摘录与豆瓣。不写「为什么看」，不加编者按。</p>
       </div>
     </div>
     <div class="card" style="margin-top:20px;padding:8px 18px">
@@ -461,13 +461,13 @@ footer{padding:40px 0 56px;font-size:12px;color:var(--muted);border-top:1px soli
         <div><div class="nm">片语</div></div><div>备选</div><div>偏电影（「片」），无法完整覆盖书籍与未来的音乐。</div>
       </div>
     </div>
-    <p class="note" style="margin-top:16px">一句话定位：<strong class="serif" style="font-size:16px;color:var(--ink)">书、电影与音乐里的五句话。</strong></p>
+    <p class="note" style="margin-top:16px">一句话定位：<strong class="serif" style="font-size:16px;color:var(--ink)">书、电影与音乐里，仍在回响的句子。</strong></p>
   </section>
 
   <!-- MODEL -->
   <section id="model">
     <div class="eyebrow">02 / 统一模型</div>
-    <h2>一部作品 = 简介 + 人物 + 五句话 + 豆瓣</h2>
+    <h2>一部作品 = 简介 + 人物 + 摘录 + 豆瓣</h2>
     <p class="lead">电影与书共用同一个 <span class="mono">Work</span> 模型；音乐只是再加一个 <span class="mono">kind</span>，不改结构。</p>
     <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start">
       <div>
@@ -487,7 +487,7 @@ Work {
           <h3 style="font-size:16px">四条硬规则</h3>
           <p class="note" style="margin:0">
             ① 一个内容目录 <span class="mono">src/data/works/{film,book,music}/&lt;id&gt;.md</span>，靠 <span class="mono">kind</span> 区分。<br>
-            ② 五句话是硬约束：每部 5 条；书已有 121 / 129 达标，电影需补齐。<br>
+            ② 摘录按已核实内容收录，每部作品显示实际条数；缺口按来源补齐。<br>
             ③ 署名规则：电影 = 角色 · 时间码；书 = 作者或书中人物 · 章节页码；音乐 = 歌手 · 时间码。<br>
             ④ 删除书籍的 <span class="mono">editorNote</span> 与 <span class="mono">body</span> 渲染，和电影侧删除「为什么看这部」「策展笔记」是同一原则。
           </p>
@@ -529,7 +529,7 @@ Work {
           <blockquote>“希望是好事，也许是人间至善，<br>而美好的事物永不消逝。”</blockquote>
           <div class="attrib">—— 瑞德 · Red</div>
           <div class="lines">05 LINES · 电影《肖申克的救赎》</div>
-          <div class="btns"><span class="btn dark">看简介与五句话 →</span><span class="btn ghost">↻ 换一部</span></div>
+          <div class="btns"><span class="btn dark">看简介与摘录 →</span><span class="btn ghost">↻ 换一部</span></div>
           <div class="hint">点击「换一部」：胶片过片动画（见 06）</div>
         </div>
         <div class="home-side">
@@ -542,7 +542,7 @@ Work {
             <div class="ps">SLIDE 04 / 376</div>
           </div>
           <div class="cap">余响 · SLIDE 04 / 376</div>
-          <div class="cap2">电影 · 5 句话 · 豆瓣 9.7</div>
+          <div class="cap2">电影 · 5 条摘录 · 豆瓣 9.7</div>
         </div>
       </div>
       <div class="home-foot">
@@ -565,7 +565,7 @@ Work {
           <blockquote>“我不是向你下跪，<br>我是向人类的苦难下跪。”</blockquote>
           <div class="attrib">—— 陀思妥耶夫斯基 · 第五章</div>
           <div class="lines">05 LINES · 书《罪与罚》</div>
-          <div class="btns"><span class="btn dark">看简介与五句话 →</span><span class="btn ghost">↻ 换一本</span></div>
+          <div class="btns"><span class="btn dark">看简介与摘录 →</span><span class="btn ghost">↻ 换一本</span></div>
           <div class="hint">点击「换一本」：目录抽卡动画（见 06）</div>
         </div>
         <div class="home-side">
@@ -579,7 +579,7 @@ Work {
             <div class="ps">1866 · 576 PAGES &nbsp;·&nbsp; SLIDE 09 / 376</div>
           </div>
           <div class="cap">余响 · SLIDE 09 / 376</div>
-          <div class="cap2">书 · 5 句话 · 豆瓣 9.3</div>
+          <div class="cap2">书 · 5 条摘录 · 豆瓣 9.3</div>
         </div>
       </div>
       <div class="home-foot">
@@ -599,7 +599,7 @@ Work {
     <div class="desktop-wrap"><div class="desk">
       <div class="dh"><div class="brand">余响<small>AFTERSOUND</small></div><div class="nav"><span>随机</span><span class="on">导航</span><span>关于</span></div></div>
       <div class="ix-top">
-        <div><div class="eyebrow" style="margin-bottom:8px">THE GUIDE / 导航 · 收录 376 部</div><h1>导航</h1><div class="sub">252 部电影 · 124 本书 · 每一部留下五句话。</div></div>
+        <div><div class="eyebrow" style="margin-bottom:8px">THE GUIDE / 导航 · 收录 376 部</div><h1>导航</h1><div class="sub">252 部电影 · 124 本书 · 每一部留下可回响的句子。</div></div>
         <div class="ix-stat"><div class="n">376</div><div class="l">WORKS · 作品</div></div>
       </div>
       <div class="ix-bar">
@@ -641,7 +641,7 @@ Work {
           <div class="pmeta">陀思妥耶夫斯基 · 1866 · 576 页</div>
           <div class="pq"><i>“</i>我不是向你下跪，<br>我是向人类的苦难下跪。</div>
           <div class="pqs">—— 陀思妥耶夫斯基 · 第五章</div>
-          <div class="pbtns"><span class="btn dark">看简介与五句话 →</span><span class="btn ghost">豆瓣 ↗</span></div>
+          <div class="pbtns"><span class="btn dark">看简介与摘录 →</span><span class="btn ghost">豆瓣 ↗</span></div>
           <div class="hint">悬停任一行即预览；点击进入详情。电影行显示海报、导演、主演与台词。</div>
         </div>
       </div>
@@ -653,7 +653,7 @@ Work {
   <section id="detail">
     <div class="eyebrow">05 / 详情</div>
     <h2>电影与书共用一套详情模板</h2>
-    <p class="lead">顺序一致：封面 → 标题与元数据 → 故事 → 人物 → 两个按钮（看五句话 / 豆瓣）。区别只在字段名与署名规则：电影署名角色 + 时间码，书署名作者或人物 + 章节页码。</p>
+    <p class="lead">顺序一致：封面 → 标题与元数据 → 故事 → 人物 → 两个按钮（看摘录 / 豆瓣）。区别只在字段名与署名规则：电影署名角色 + 时间码，书署名作者或人物 + 章节页码。</p>
     <div class="desktop-wrap"><div class="desk">
       <div class="dh"><div class="brand">余响<small>AFTERSOUND</small></div><div class="nav"><span>随机</span><span>导航</span><span>关于</span></div></div>
       <div class="dt-back"><span>← 导航</span><span class="no">NO. 09 / 376</span></div>
@@ -688,10 +688,10 @@ Work {
           <hr>
           <div class="sec-l">作者 / AUTHOR</div>
           <div class="dt-auth"><div class="n">陀思妥耶夫斯基</div><div class="r">作者</div></div>
-          <div class="btns" style="margin-top:26px"><span class="btn dark">看五句话 ↓</span><span class="btn ghost">在豆瓣查看 ↗</span></div>
+          <div class="btns" style="margin-top:26px"><span class="btn dark">看摘录 ↓</span><span class="btn ghost">在豆瓣查看 ↗</span></div>
           <div class="hint">豆瓣读书 · 新窗口打开</div>
           <hr>
-          <div class="dt-next">下一节 · 五句话，和写下它们的人 ↓</div>
+          <div class="dt-next">下一节 · 摘录，和写下它们的人 ↓</div>
         </div>
       </div>
     </div></div>
@@ -700,13 +700,13 @@ Work {
 
   <!-- QUOTES -->
   <section id="quotes">
-    <div class="eyebrow">06 / 五句话</div>
-    <h2>读完还在响的那五句话</h2>
+    <div class="eyebrow">06 / 摘录</div>
+    <h2>读完还在响的句子</h2>
     <p class="lead">详情页第二屏是整站唯一的高对比深色区块，让句子成为主角。书与电影同一版式、同一字级、同一节奏；只有署名行不同。</p>
     <div class="desktop-wrap" style="background:var(--blackout)"><div class="qdesk">
-      <div class="qt"><span>五句话 / FIVE LINES</span><span>05 LINES · 书《罪与罚》</span></div>
+      <div class="qt"><span>句子 / LINES</span><span>05 LINES · 书《罪与罚》</span></div>
       <h2>有些话，值得多停留一会儿。</h2>
-      <div class="qsub">《罪与罚》· 5 句话 · 陀思妥耶夫斯基</div>
+      <div class="qsub">《罪与罚》· 5 条摘录 · 陀思妥耶夫斯基</div>
       <div class="qbar"></div>
       <div class="qrow"><div class="qn">01</div><div><div class="qq">“我不是向你下跪，我是向人类的苦难下跪。”</div><div class="qa">—— 陀思妥耶夫斯基 · 第五章</div></div></div>
       <div class="qrow"><div class="qn">02</div><div><div class="qq">“人只要有良心，就永远不会安宁。”</div><div class="qa">—— 陀思妥耶夫斯基 · 第六章</div></div></div>
@@ -714,10 +714,10 @@ Work {
       <div class="qrow"><div class="qn">04</div><div><div class="qq">“真正的惩罚不在法庭，而在人的内心。”</div><div class="qa">—— 陀思妥耶夫斯基 · 尾声</div></div></div>
       <div class="qrow" style="border-bottom:0"><div class="qn">05</div><div><div class="qq">“人之所以不幸，是因为不知道自己是幸福的。”</div><div class="qa">—— 陀思妥耶夫斯基 · 第四章</div></div></div>
       <div class="qfoot"><span class="btn outline">去豆瓣读书看《罪与罚》↗</span><span class="qrate">豆瓣 9.3 / 10</span></div>
-      <div class="qnote">五句话全部来自原文，标注章节页码；不写推荐语，不加解读。</div>
+      <div class="qnote">摘录全部来自原文，标注章节页码；不写推荐语，不加解读。</div>
       <div class="qfoot2"><span>← 上一本 百年孤独</span><span>导航</span><span class="nx">下一本 1984 →</span></div>
     </div></div>
-    <p class="note" style="margin-top:14px">电影版示例：《肖申克的救赎》五句话署名「—— 瑞德 · Red」「—— 安迪 · Andy」并附时间码；音乐版将是「—— 歌手 · 时间码」。版式完全复用。</p>
+    <p class="note" style="margin-top:14px">电影版示例：《肖申克的救赎》摘录署名「—— 瑞德 · Red」「—— 安迪 · Andy」并附时间码；音乐版将是「—— 歌手 · 时间码」。版式完全复用。</p>
   </section>
 
   <!-- MOTION -->
@@ -766,7 +766,7 @@ Work {
   <section id="mobile">
     <div class="eyebrow">08 / 移动端</div>
     <h2>一列到底，四个关键屏</h2>
-    <p class="lead">书首页 · 导航 · 书详情 · 五句话。结构与桌面端同序，只裁掉次要信息。</p>
+    <p class="lead">书首页 · 导航 · 书详情 · 摘录。结构与桌面端同序，只裁掉次要信息。</p>
     <div class="phones">
       <div>
         <div class="phone">
@@ -779,7 +779,7 @@ Work {
             <div class="mini-cover"><div class="f"></div><div class="t">罪与罚</div><div class="bar"></div><div class="a">陀思妥耶夫斯基</div><div class="s"></div></div>
             <div><div class="q" style="font-family:var(--serif);font-size:16px;line-height:1.55">“我不是向你下跪，我是向人类的苦难下跪。”</div><div class="qs">—— 陀思妥耶夫斯基 · 第五章</div><div class="ql">05 LINES · 书</div></div>
           </div>
-          <div class="btns"><span class="btn dark">看简介与五句话 →</span><span class="btn ghost">↻ 换一本</span></div>
+          <div class="btns"><span class="btn dark">看简介与摘录 →</span><span class="btn ghost">↻ 换一本</span></div>
           <div class="hint">换一本 = 目录抽卡动画</div>
           <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:10px;display:flex;justify-content:space-between;font-family:var(--serif);font-size:11.5px;color:var(--muted)"><span>← 百年孤独</span><span class="mono" style="font-size:9px">09 / 376</span><span style="color:var(--ink)">1984 →</span></div>
         </div>
@@ -826,17 +826,17 @@ Work {
             <div class="serif" style="font-size:17px;font-weight:600">陀思妥耶夫斯基</div>
             <div style="font-size:10px;color:var(--muted)">作者</div>
           </div>
-          <div class="btns"><span class="btn dark">看五句话 ↓</span><span class="btn ghost">豆瓣查看 ↗</span></div>
+          <div class="btns"><span class="btn dark">看摘录 ↓</span><span class="btn ghost">豆瓣查看 ↗</span></div>
           <div class="hint">豆瓣读书 · 新窗口打开</div>
-          <div class="hint" style="font-family:var(--serif)">下一节 · 五句话，和写下它们的人 ↓</div>
+          <div class="hint" style="font-family:var(--serif)">下一节 · 摘录，和写下它们的人 ↓</div>
         </div>
         <div class="ph-caption">M3 · 书详情</div>
       </div>
       <div>
         <div class="phone dark">
-          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#9c9488"><span>五句话 / FIVE LINES</span><span>书《罪与罚》</span></div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#9c9488"><span>句子 / LINES</span><span>书《罪与罚》</span></div>
           <div style="font-family:var(--serif);font-size:25px;line-height:1.3;margin-top:12px;font-weight:600">有些话，值得<br>多停留一会儿。</div>
-          <div style="font-family:var(--serif);font-size:11.5px;color:#9c9488;margin-top:8px">《罪与罚》· 5 句话</div>
+          <div style="font-family:var(--serif);font-size:11.5px;color:#9c9488;margin-top:8px">《罪与罚》· 5 条摘录</div>
           <div style="width:26px;height:2px;background:var(--vermilion);margin:12px 0 4px"></div>
           <div class="ph-quote"><span class="n">01</span><div><div class="q">“我不是向你下跪，我是向人类的苦难下跪。”</div><div class="a">—— 陀思妥耶夫斯基 · 第五章</div></div></div>
           <div class="ph-quote"><span class="n">02</span><div><div class="q">“人只要有良心，就永远不会安宁。”</div><div class="a">—— 陀思妥耶夫斯基 · 第六章</div></div></div>
@@ -846,7 +846,7 @@ Work {
           <div class="btns"><span class="btn outline" style="height:38px;padding:0 18px;border-color:#6a6257;color:var(--paper);background:transparent">去豆瓣读书看《罪与罚》↗</span></div>
           <div style="display:flex;justify-content:space-between;font-family:var(--serif);font-size:11px;color:#9c9488;margin-top:14px"><span>← 百年孤独</span><span style="color:var(--paper)">1984 →</span></div>
         </div>
-        <div class="ph-caption">M4 · 五句话</div>
+        <div class="ph-caption">M4 · 摘录</div>
       </div>
     </div>
   </section>
@@ -876,7 +876,7 @@ Work {
       <div class="card">
         <h3>组件</h3>
         <div class="comp">
-          <span class="btn dark" style="height:42px;font-size:13px">看简介与五句话 →</span>
+          <span class="btn dark" style="height:42px;font-size:13px">看简介与摘录 →</span>
           <span class="btn ghost" style="height:42px;font-size:13px">↻ 换一本</span>
           <span class="btn red" style="height:42px;font-size:13px">在豆瓣查看 ↗</span>
         </div>
@@ -906,16 +906,16 @@ Work {
         <ul>
           <li>统一 <span class="mono">Work</span> 模型与 <span class="mono">works/{film,book}</span> 目录</li>
           <li>收录 252 部电影 + 124 本书，删除书籍 API 与编者按 / 正文渲染</li>
-          <li>首页双态 + 导航页混排 + 统一详情 / 五句话</li>
+          <li>首页双态 + 导航页混排 + 统一详情 / 摘录</li>
           <li>书：目录抽卡动效；电影：胶片过变动效；reduced-motion 兜底</li>
         </ul>
       </div>
       <div class="step">
         <div class="k">P2 · 补齐</div>
-        <h3>五句话达标</h3>
+        <h3>摘录补齐</h3>
         <ul>
-          <li>2 本不足 5 句的书补齐（`1587` 与 `tokio-2026`）</li>
-          <li>现有电影补齐到 5 句，并统一署名（角色 · 时间码）；片库电影逐步补齐缺句</li>
+          <li>2 本仍有缺口的书补齐摘录（`1587` 与 `tokio-2026`）</li>
+          <li>现有电影按核实来源补齐缺句，并统一署名（角色 · 时间码）；片库电影逐步补齐缺句</li>
           <li>为每部作品补 <span class="mono">doubanUrl</span>，缺省走搜索兜底</li>
           <li>书摘补 speaker（人物）时可显示书中说话者</li>
         </ul>
@@ -927,7 +927,7 @@ Work {
           <li><span class="mono">kind: 'music'</span>；方形封面 1:1；豆瓣音乐外链</li>
           <li>导航筛选「音乐 · 即将」点亮为可点</li>
           <li>首页动词「换一首」；动效：黑胶转盘 + 落针</li>
-          <li>不改模型、不改详情模板、不改五句话版式</li>
+          <li>不改模型、不改详情模板、不改摘录版式</li>
         </ul>
       </div>
     </div>
@@ -937,7 +937,7 @@ Work {
       <div class="decisions">
         <div class="dec"><div class="q">产品名</div><div class="o"><b>推荐「余响 / AFTERSOUND」</b>；备选「拾句」「句读」。旧名「片语」偏电影，不再合适。</div></div>
         <div class="dec"><div class="q">随机范围</div><div class="o"><b>推荐全部 376 部混抽</b>（电影与书都可能出现，首页随 <span class="mono">kind</span> 换动词）；备选：先选媒介再随机。混抽更符合「一本书一部电影都值得偶遇」，也提前验证音乐位。</div></div>
-        <div class="dec"><div class="q">导航</div><div class="o"><b>已定「随机 · 导航 · 关于」</b>；关于页写清数据来源、五句话原则与版权说明，不放任何推荐语。</div></div>
+        <div class="dec"><div class="q">导航</div><div class="o"><b>已定「随机 · 导航 · 关于」</b>；关于页写清数据来源、摘录原则与版权说明，不放任何推荐语。</div></div>
         <div class="dec"><div class="q">音乐入口</div><div class="o"><b>推荐导航筛选里保留不可点的「音乐 · 即将」</b>；备选：完全不露出，上线再说。</div></div>
         <div class="dec"><div class="q">下一步</div><div class="o">按以上取舍推进任务板：P1 数据模型 / 页面与动效 / 引索与搜索 / 清理旧 API 与旧文案，P2 内容补齐。</div></div>
       </div>

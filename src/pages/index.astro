@@ -28,7 +28,7 @@ function kindLabel(kind: string) {
   return kind === 'film' ? '影' : kind === 'book' ? '书' : '音乐';
 }
 ---
-<Layout title={`余响 · ${fallback.title}`} description="书、电影与音乐里的五句话。散场之后，还在响的话。" image={fallback.cover.url}>
+<Layout title={`余响 · ${fallback.title}`} description="书、电影与音乐里，仍在回响的句子。" image={fallback.cover.url}>
   <SiteHeader current="random" />
   <script type="application/json" id="random-index" set:html={randomWorksJson}></script>
   <main class="home page-shell" data-random-root data-random-stage="static" data-kind={fallback.kind} data-work-id={fallback.id}>
@@ -71,7 +71,7 @@ function kindLabel(kind: string) {
     </section>
   </main>
   <p class="motion-status" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
-  <footer class="site-footer"><span>© {new Date().getFullYear()} AFTERSOUND</span><span>书 · 电影 · 五句话</span><a href="/about/">关于</a></footer>
+  <footer class="site-footer"><span>© {new Date().getFullYear()} AFTERSOUND</span><span>书 · 电影 · 摘录</span><a href="/about/">关于</a></footer>
 </Layout>
 
 <script>

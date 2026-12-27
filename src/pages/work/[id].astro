@@ -32,7 +32,7 @@ const next = works[(works.indexOf(work) + 1) % works.length];
           <h2>{work.kind === 'film' ? '主演' : '人物'}</h2>
           <ul class="people">{work.people.map((person) => <li><strong>{person.name}</strong><span>{person.role}</span></li>)}</ul>
         </>}
-        <div class="detail__actions"><a class="btn btn--solid" href={getDoubanSearchUrl(work)} target="_blank" rel="noopener noreferrer">去豆瓣看看 ↗</a><a class="btn btn--ghost" href="#quotes">看五句话 ↓</a></div>
+        <div class="detail__actions"><a class="btn btn--solid" href={getDoubanSearchUrl(work)} target="_blank" rel="noopener noreferrer">去豆瓣看看 ↗</a><a class="btn btn--ghost" href="#quotes">看摘录 ↓</a></div>
       </div>
     </section>
     <div id="quotes"><QuoteList work={work} /></div>

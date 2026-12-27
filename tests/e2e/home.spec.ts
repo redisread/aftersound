@@ -16,9 +16,10 @@ test('browse filters works by media kind', async ({ page }) => {
   await expect(page.locator('[data-visible-count]')).toHaveText('252');
 });
 
-test('work detail has five-line section and douban link', async ({ page }) => {
+test('work detail shows the excerpt section and real line count', async ({ page }) => {
   await page.goto('/work/cinema-paradiso/');
-  await expect(page.getByRole('heading', { name: '五句话，留在心里。' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '留下来的句子。' })).toBeVisible();
+  await expect(page.getByText('THE AFTERSOUND / 6 LINES')).toBeVisible();
   await expect(page.locator('.quote-item')).toHaveCount(6);
   await expect(page.getByRole('link', { name: /去豆瓣看看/ })).toHaveAttribute('target', '_blank');
 });
