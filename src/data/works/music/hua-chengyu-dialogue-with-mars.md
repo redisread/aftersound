@@ -29,4 +29,8 @@ meta:
   credits:
     - 表演：华晨宇
   externalUrl: https://music.apple.com/tw/album/%E8%88%87%E7%81%AB%E6%98%9F%E7%9A%84%E5%AD%A9%E5%AD%90%E5%B0%8D%E8%A9%B1/1631473202?i=1631473203
+  player:
+    platform: youtube
+    embedUrl: https://www.youtube.com/embed/FK1C78KnQwU?autoplay=1&playsinline=1&rel=0
+    externalUrl: https://www.youtube.com/watch?v=FK1C78KnQwU
 ---

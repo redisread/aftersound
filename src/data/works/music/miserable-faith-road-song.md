@@ -29,4 +29,8 @@ meta:
   credits:
     - 表演：痛仰乐队
   externalUrl: https://music.apple.com/tw/album/%E5%85%AC%E8%B7%AF%E4%B9%8B%E6%AD%8C/1656209263?i=1656209265
+  player:
+    platform: youtube
+    embedUrl: https://www.youtube.com/embed/ifJzxwyzVvo?autoplay=1&playsinline=1&rel=0
+    externalUrl: https://www.youtube.com/watch?v=ifJzxwyzVvo
 ---

@@ -1,0 +1,45 @@
+---
+import type { Work } from '../schemas/work';
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const player = work.meta?.player;
+const platformLabels = {
+  spotify: 'Spotify',
+  youtube: 'YouTube',
+  soundcloud: 'SoundCloud',
+  bandcamp: 'Bandcamp',
+} as const;
+const platform = player ? platformLabels[player.platform] : undefined;
+---
+{player && <section class="music-player" data-music-player data-platform={player.platform} aria-label={`${work.title} 播放器`}>
+  <div class="music-player__heading">
+    <span class="eyebrow">官方播放器</span>
+    <span class="music-player__platform">{platform}</span>
+  </div>
+  <iframe
+    class="music-player__frame"
+    src={player.embedUrl}
+    title={`${work.title} · ${platform}`}
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    allowfullscreen
+    loading="eager"
+    data-player-frame
+  ></iframe>
+</section>}
+
+<style>
+  .music-player { display: grid; gap: .75rem; margin-top: 2rem; padding: 1rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--white) 42%, transparent); }
+  .music-player__heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .music-player__platform { color: var(--muted); font-family: var(--mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; }
+  .music-player__frame { display: block; width: 100%; min-height: 152px; border: 0; border-radius: 8px; background: var(--blackout); }
+  .music-player[data-platform='youtube'] .music-player__frame { aspect-ratio: 16 / 9; min-height: 0; }
+  @media (max-width: 700px) {
+    .music-player { margin-top: 1.6rem; padding: .8rem; }
+    .music-player__frame { min-height: 132px; }
+    .music-player[data-platform='youtube'] .music-player__frame { min-height: 0; }
+  }
+</style>

@@ -29,4 +29,8 @@ meta:
   credits:
     - 表演：丢火车乐队
   externalUrl: https://music.apple.com/tw/album/%E7%99%BD%E8%98%AD%E9%B4%BF%E5%B7%A1%E9%81%8A%E8%A8%98/1536883186?i=1536883189
+  player:
+    platform: youtube
+    embedUrl: https://www.youtube.com/embed/prkxriteBDs?autoplay=1&playsinline=1&rel=0
+    externalUrl: https://www.youtube.com/watch?v=prkxriteBDs
 ---

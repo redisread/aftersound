@@ -29,4 +29,8 @@ meta:
   credits:
     - 表演：赵雷
   externalUrl: https://music.apple.com/tw/album/%E6%88%91%E8%A8%98%E5%BE%97/1722409787?i=1722409792
+  player:
+    platform: spotify
+    embedUrl: https://open.spotify.com/embed/track/6uX9sbf45j372gZzZjiWm9?autoplay=1
+    externalUrl: https://open.spotify.com/track/6uX9sbf45j372gZzZjiWm9
 ---

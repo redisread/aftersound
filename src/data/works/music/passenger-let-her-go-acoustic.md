@@ -29,4 +29,8 @@ meta:
   credits:
     - 表演：Passenger
   externalUrl: https://music.apple.com/tw/album/let-her-go-acoustic-version/1446508037?i=1446508279
+  player:
+    platform: spotify
+    embedUrl: https://open.spotify.com/embed/track/5K2GJ0o2ep2YYzWhBdogjF?autoplay=1
+    externalUrl: https://open.spotify.com/track/5K2GJ0o2ep2YYzWhBdogjF
 ---
