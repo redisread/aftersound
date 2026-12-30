@@ -29,4 +29,8 @@ meta:
   credits:
     - 表演：梁博
   externalUrl: https://music.apple.com/tw/album/%E6%97%A5%E8%90%BD%E5%A4%A7%E9%81%93/1751781776?i=1751782140
+  player:
+    platform: spotify
+    embedUrl: https://open.spotify.com/embed/track/7qIm3F7GqOrigJsKadawEZ?autoplay=1
+    externalUrl: https://open.spotify.com/track/7qIm3F7GqOrigJsKadawEZ
 ---

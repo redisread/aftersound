@@ -29,4 +29,8 @@ meta:
   credits:
     - 作曲：小濑村晶
   externalUrl: https://music.apple.com/tw/album/summer-ghost/1614858190?i=1614858250
+  player:
+    platform: spotify
+    embedUrl: https://open.spotify.com/embed/track/57DldLQx7nHGaeb3cwBgMp?autoplay=1
+    externalUrl: https://open.spotify.com/track/57DldLQx7nHGaeb3cwBgMp
 ---

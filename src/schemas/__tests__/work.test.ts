@@ -13,6 +13,13 @@ const validWork = {
   cover: { bg: '#111' },
   people: [{ role: '主演', name: '演员' }],
   quotes: [{ text: '一句话' }, { text: '第二句' }, { text: '第三句' }],
+  meta: {
+    player: {
+      platform: 'spotify' as const,
+      embedUrl: 'https://open.spotify.com/embed/track/57DldLQx7nHGaeb3cwBgMp',
+      externalUrl: 'https://open.spotify.com/track/57DldLQx7nHGaeb3cwBgMp',
+    },
+  },
 };
 
 describe('WorkSchema', () => {

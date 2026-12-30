@@ -5,6 +5,8 @@ const urlOrPath = z.string().refine(
   'Must be an absolute URL or a path starting with /',
 );
 
+export const PlayerPlatformSchema = z.enum(['spotify', 'youtube', 'soundcloud', 'bandcamp']);
+
 export const WorkKindSchema = z.enum(['film', 'book', 'music']);
 
 export const QuoteSchema = z.object({
@@ -50,6 +52,11 @@ export const WorkSchema = z.object({
     trackId: z.number().int().positive().optional(),
     credits: z.array(z.string().min(1)).min(1).max(8).optional(),
     externalUrl: urlOrPath.optional(),
+    player: z.object({
+      platform: PlayerPlatformSchema,
+      embedUrl: urlOrPath,
+      externalUrl: urlOrPath,
+    }).optional(),
   }).optional(),
 }).superRefine((work, ctx) => {
   if (work.kind !== 'music' && work.rating === undefined) {
@@ -57,6 +64,7 @@ export const WorkSchema = z.object({
   }
 });
 
+export type PlayerPlatform = z.infer<typeof PlayerPlatformSchema>;
 export type WorkKind = z.infer<typeof WorkKindSchema>;
 export type Quote = z.infer<typeof QuoteSchema>;
 export type Work = z.infer<typeof WorkSchema>;

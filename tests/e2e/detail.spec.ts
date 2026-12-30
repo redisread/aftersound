@@ -32,15 +32,43 @@ test.describe('work details', () => {
     await expect.poll(() => page.locator('.detail__cover img').evaluate((image) => (image as HTMLImageElement).naturalWidth), { timeout: 10_000 }).toBeGreaterThan(0);
   });
 
-  test('music detail renders static version metadata and original listening-note label', async ({ page }) => {
+  test('music detail renders the verified player and keeps fallback hidden', async ({ page }) => {
     await page.goto('/work/passenger-let-her-go-acoustic/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let Her Go');
     await expect(page.locator('.detail__top .meta')).toHaveText('静态记录');
     await expect(page.locator('.detail__meta')).toContainText('04:27');
     await expect(page.locator('.detail__meta')).toContainText('Acoustic Version');
-    await expect(page.locator('.detail__music-source')).toHaveText('版本核对 · Apple Music / TW · 不提供播放');
-    await expect(page.getByRole('link', { name: /在 Apple Music 打开/ })).toHaveAttribute('href', /music\.apple\.com\/tw\/album\/.*i=1446508279/);
+    await expect(page.locator('.detail__music-source')).toHaveText('版本核对 · Apple Music / TW');
+    await expect(page.locator('[data-music-player]')).toBeVisible();
+    await expect(page.locator('[data-music-player] .music-player__platform')).toHaveText('Spotify');
+    await expect(page.locator('[data-player-frame]')).toHaveAttribute('src', /open\.spotify\.com\/embed\/track\/5K2GJ0o2ep2YYzWhBdogjF\?autoplay=1/);
+    await expect(page.locator('[data-player-fallback]')).toBeHidden();
+    await expect(page.getByRole('link', { name: /在 Apple Music 打开/ })).toHaveCount(0);
     await expect(page.locator('.quote-item').first().locator('p')).toHaveText('AFTERSOUND 原创听觉笔记');
+  });
+
+  test('music detail without a verified embed shows one platform fallback', async ({ page }) => {
+    await page.goto('/work/steve-chou-qing-hua/');
+    await expect(page.locator('[data-music-player]')).toBeVisible();
+    await expect(page.locator('[data-player-frame]')).toHaveCount(0);
+    await expect(page.locator('[data-player-fallback]')).toBeVisible();
+    await expect(page.locator('[data-player-fallback]')).toHaveAttribute('href', /music\.apple\.com\/tw\/album\/.*i=1682903740/);
+    await expect(page.getByRole('link', { name: '在平台打开 ↗' })).toHaveCount(1);
+  });
+
+  test('music detail player fits the mobile viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/work/passenger-let-her-go-acoustic/');
+    const player = page.locator('[data-music-player]');
+    const frame = page.locator('[data-player-frame]');
+    await expect(player).toBeVisible();
+    const playerBox = await player.boundingBox();
+    const frameBox = await frame.boundingBox();
+    expect(playerBox).not.toBeNull();
+    expect(frameBox).not.toBeNull();
+    expect(playerBox!.x).toBeGreaterThanOrEqual(0);
+    expect(playerBox!.x + playerBox!.width).toBeLessThanOrEqual(390);
+    expect(frameBox!.width).toBeLessThanOrEqual(playerBox!.width);
   });
 
   test('book detail renders book metadata, people, source attribution, and fallback', async ({ page }) => {

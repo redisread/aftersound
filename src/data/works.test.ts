@@ -21,10 +21,28 @@ describe('works loader', () => {
     expect(music.every((work) => work.quotes.every((quote) => !quote.text.includes('歌词')))).toBe(true);
   });
 
-  it('keeps music as static, versioned notes without playback fields', () => {
+  it('keeps music as static, versioned notes with only verified playback fields', () => {
     expect(music.every((work) => work.rating === undefined)).toBe(true);
     expect(music.every((work) => work.meta?.trackId && work.meta.storefront && work.meta.version && work.meta.album && work.meta.externalUrl)).toBe(true);
     expect(music.every((work) => work.quotes.every((quote) => !quote.timestamp))).toBe(true);
+
+    const playableIds = music.filter((work) => work.meta?.player).map((work) => work.id).sort();
+    expect(playableIds).toEqual([
+      'akira-kosemura-summer-ghost',
+      'chen-hongyu-ideal-thirty',
+      'hua-chengyu-dialogue-with-mars',
+      'liang-bo-sunset-boulevard',
+      'lost-train-palomas-blancos',
+      'miserable-faith-road-song',
+      'passenger-let-her-go-acoustic',
+      'zhao-lei-i-remember',
+    ].sort());
+    expect(music.filter((work) => !work.meta?.player).map((work) => work.id).sort()).toEqual([
+      'jay-chou-cant-open-mouth',
+      'khalil-fong-three-person-tour',
+      'steve-chou-qing-hua',
+      'yoga-lin-lying',
+    ].sort());
   });
 
 

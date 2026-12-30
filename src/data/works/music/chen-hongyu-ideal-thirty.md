@@ -29,4 +29,8 @@ meta:
   credits:
     - 表演：陈鸿宇
   externalUrl: https://music.apple.com/tw/album/%E7%90%86%E6%83%B3%E4%B8%89%E6%97%AC/1756890122?i=1756890132
+  player:
+    platform: spotify
+    embedUrl: https://open.spotify.com/embed/track/0pCx1pXDddmuhcsMXGurwD?autoplay=1
+    externalUrl: https://open.spotify.com/track/0pCx1pXDddmuhcsMXGurwD
 ---
