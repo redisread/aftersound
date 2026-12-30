@@ -17,4 +17,4 @@
 | `yoga-lin-lying` | 说谎 / 林宥嘉 / 感官/世界 / Original | 未写入 | 只找到现场演出或无法确认版本的结果；未写入 Live Embed |
 | `zhao-lei-i-remember` | 我记得 / 赵雷 / 署前街少年 / Original | 已核验 | [Spotify track](https://open.spotify.com/track/6uX9sbf45j372gZzZjiWm9) · [Spotify oEmbed](https://open.spotify.com/oembed?url=https://open.spotify.com/track/6uX9sbf45j372gZzZjiWm9) |
 
-共核验 12 首，写入 8 首，保留 4 首无 `player` 配置。未核验条目仍展示播放器卡片，但只显示现有 Apple Music 版本链接；不会猜测 ID、伪造 Embed URL 或改成不匹配的 Live / 翻唱录音。
+共核验 12 首，写入 8 首，保留 4 首无 `player` 配置。未核验条目不展示播放器或外链按钮；不会猜测 ID、伪造 Embed URL、使用 Apple Music 兜底或改成不匹配的 Live / 翻唱录音。

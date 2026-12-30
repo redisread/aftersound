@@ -38,7 +38,7 @@ const primaryLabel = '去豆瓣看看';
         <p class="detail__meta">{creatorLabel} · {work.creator.name}<br />{work.genres.join(' / ')}{durationLabel ? ` · ${durationLabel}` : ''}{work.meta?.pages ? ` · ${work.meta.pages} 页` : ''}{work.meta?.version ? <><br />版本 · {work.meta.version}</> : ''}{work.meta?.album ? <><br />专辑 · {work.meta.album}</> : ''}</p>
         {work.kind === 'music' && work.meta?.storefront && <p class="detail__music-source">版本核对 · Apple Music / {work.meta.storefront}</p>}
         {work.kind === 'music' && work.meta?.credits && <p class="detail__credits">{work.meta.credits.join(' · ')}</p>}
-        {work.kind === 'music' && <MusicPlayer work={work} />}
+        {work.kind === 'music' && work.meta?.player && <MusicPlayer work={work} />}
         <div class="detail__rule"></div>
         <h2>简介</h2>
         <p class="detail__synopsis">{work.synopsis}</p>

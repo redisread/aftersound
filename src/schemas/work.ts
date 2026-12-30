@@ -7,6 +7,36 @@ const urlOrPath = z.string().refine(
 
 export const PlayerPlatformSchema = z.enum(['spotify', 'youtube', 'soundcloud', 'bandcamp']);
 
+type PlayerUrlField = 'embed' | 'external';
+const playerHostnames: Record<z.infer<typeof PlayerPlatformSchema>, Record<PlayerUrlField, readonly string[]>> = {
+  spotify: { embed: ['open.spotify.com'], external: ['open.spotify.com'] },
+  youtube: { embed: ['www.youtube.com', 'www.youtube-nocookie.com'], external: ['www.youtube.com', 'youtu.be'] },
+  soundcloud: { embed: ['w.soundcloud.com'], external: ['soundcloud.com', 'www.soundcloud.com'] },
+  bandcamp: { embed: ['bandcamp.com'], external: ['bandcamp.com'] },
+};
+
+const playerUrl = z.url().refine((value) => value.startsWith('https://'), 'Player URLs must use HTTPS');
+
+function isAllowedPlayerHost(value: string, platform: z.infer<typeof PlayerPlatformSchema>, field: PlayerUrlField) {
+  try {
+    return playerHostnames[platform][field].includes(new URL(value).hostname);
+  } catch {
+    return false;
+  }
+}
+
+export const MusicPlayerSchema = z.object({
+  platform: PlayerPlatformSchema,
+  embedUrl: playerUrl,
+  externalUrl: playerUrl,
+}).superRefine((player, ctx) => {
+  for (const [field, value] of [['embed', player.embedUrl], ['external', player.externalUrl]] as const) {
+    if (!isAllowedPlayerHost(value, player.platform, field)) {
+      ctx.addIssue({ code: 'custom', path: [`${field}Url`], message: `URL host is not allowed for ${player.platform}` });
+    }
+  }
+});
+
 export const WorkKindSchema = z.enum(['film', 'book', 'music']);
 
 export const QuoteSchema = z.object({
@@ -52,11 +82,7 @@ export const WorkSchema = z.object({
     trackId: z.number().int().positive().optional(),
     credits: z.array(z.string().min(1)).min(1).max(8).optional(),
     externalUrl: urlOrPath.optional(),
-    player: z.object({
-      platform: PlayerPlatformSchema,
-      embedUrl: urlOrPath,
-      externalUrl: urlOrPath,
-    }).optional(),
+    player: MusicPlayerSchema.optional(),
   }).optional(),
 }).superRefine((work, ctx) => {
   if (work.kind !== 'music' && work.rating === undefined) {
@@ -65,6 +91,7 @@ export const WorkSchema = z.object({
 });
 
 export type PlayerPlatform = z.infer<typeof PlayerPlatformSchema>;
+export type MusicPlayer = z.infer<typeof MusicPlayerSchema>;
 export type WorkKind = z.infer<typeof WorkKindSchema>;
 export type Quote = z.infer<typeof QuoteSchema>;
 export type Work = z.infer<typeof WorkSchema>;

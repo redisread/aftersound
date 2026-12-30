@@ -45,6 +45,24 @@ describe('WorkSchema', () => {
     ['an invalid id', { id: 'Not A Slug' }],
     ['a non-integral year', { year: 2020.5 }],
     ['a rating over ten', { rating: 10.1 }],
+    ['an embed on an untrusted host', {
+      meta: {
+        player: {
+          platform: 'youtube',
+          embedUrl: 'https://open.spotify.com/embed/track/57DldLQx7nHGaeb3cwBgMp',
+          externalUrl: 'https://www.youtube.com/watch?v=FK1C78KnQwU',
+        },
+      },
+    }],
+    ['an insecure player URL', {
+      meta: {
+        player: {
+          platform: 'spotify',
+          embedUrl: 'http://open.spotify.com/embed/track/57DldLQx7nHGaeb3cwBgMp',
+          externalUrl: 'https://open.spotify.com/track/57DldLQx7nHGaeb3cwBgMp',
+        },
+      },
+    }],
   ])('rejects %s', (_label, patch) => {
     expect(WorkSchema.safeParse({ ...validWork, ...patch }).success).toBe(false);
   });

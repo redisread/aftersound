@@ -47,13 +47,12 @@ test.describe('work details', () => {
     await expect(page.locator('.quote-item').first().locator('p')).toHaveText('AFTERSOUND 原创听觉笔记');
   });
 
-  test('music detail without a verified embed shows one platform fallback', async ({ page }) => {
+  test('music detail without a verified embed shows no player or external button', async ({ page }) => {
     await page.goto('/work/steve-chou-qing-hua/');
-    await expect(page.locator('[data-music-player]')).toBeVisible();
+    await expect(page.locator('[data-music-player]')).toHaveCount(0);
     await expect(page.locator('[data-player-frame]')).toHaveCount(0);
-    await expect(page.locator('[data-player-fallback]')).toBeVisible();
-    await expect(page.locator('[data-player-fallback]')).toHaveAttribute('href', /music\.apple\.com\/tw\/album\/.*i=1682903740/);
-    await expect(page.getByRole('link', { name: '在平台打开 ↗' })).toHaveCount(1);
+    await expect(page.getByRole('link', { name: '在平台打开 ↗' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /在 Apple Music 打开/ })).toHaveCount(0);
   });
 
   test('music detail player fits the mobile viewport', async ({ page }) => {
